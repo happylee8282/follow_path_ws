@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>작업 화면 뷰</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; color: #121722;">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch;">
+
+<sc-if value="{{ showOv }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; flex: 0 1 420px; min-width: 0; max-width: 100%; aspect-ratio: 184 / 244; border-radius: 16px; overflow: hidden; background: #F7F9FC; border: 1px solid #E2E7EE;">
+<svg viewBox="-92 -122 184 244" preserveAspectRatio="xMidYMid meet" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none;" aria-hidden="true">
+<path d="{{ plateD }}" fill="#E7EBF0" fill-rule="evenodd" stroke="#C3CCD7" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+<path d="{{ magD }}" fill="none" stroke="#C9D0DA" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<sc-if value="{{ scan.on }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; bottom: 0; left: 0; width: {{ scan.left }}; background: rgba(31, 95, 214, 0.07); pointer-events: none;"></div>
+</sc-if>
+<sc-for list="{{ ov }}" as="p" hint-placeholder-count="5">
+<svg viewBox="-92 -122 184 244" preserveAspectRatio="xMidYMid meet" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none;" aria-hidden="true">
+<g opacity="{{ p.op }}">
+<path d="{{ p.scanD }}" fill="none" stroke="#6B7A90" stroke-opacity="0.6" stroke-width="2.4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<g transform="{{ p.tf }}" opacity="{{ p.cadOp }}">
+<path d="{{ p.coarse }}" fill="{{ p.face }}" fill-rule="evenodd" stroke="{{ p.edge }}" stroke-width="{{ p.ew }}" stroke-dasharray="{{ p.edash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</g>
+<path d="{{ p.corrD }}" fill="none" stroke="#EB6834" stroke-opacity="0.8" stroke-width="1" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.vWait }}" fill="none" stroke="#B8C1CD" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.vOk }}" fill="none" stroke="#0CA30C" stroke-width="3.4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.vWarn }}" fill="none" stroke="#FAB219" stroke-width="3.8" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.vBad }}" fill="none" stroke="#D03B3B" stroke-width="4.2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.rest }}" fill="none" stroke="#98A4B3" stroke-width="1.3" stroke-dasharray="3 3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.travel }}" fill="none" stroke="#A3AEBC" stroke-width="1" stroke-dasharray="1.5 3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.path }}" fill="none" stroke="{{ p.pathColor }}" stroke-width="{{ p.pw }}" stroke-dasharray="{{ p.pdash }}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.dotD }}" fill="none" stroke="#FFFFFF" stroke-width="{{ p.dotW2 }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ p.dotD }}" fill="none" stroke="#1F5FD6" stroke-width="{{ p.dotW }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</g>
+</svg>
+</sc-for>
+<sc-for list="{{ ov }}" as="p" hint-placeholder-count="5">
+<button type="button" onClick="{{ p.click }}" disabled="{{ p.noClick }}" aria-pressed="{{ p.on }}" aria-label="{{ p.aria }}" style="position: absolute; margin: 0; padding: 0; border: none; border-radius: 12px; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; left: {{ p.bl }}; top: {{ p.bt }}; width: {{ p.bw }}; height: {{ p.bh }}; background: {{ p.hl }}; box-shadow: {{ p.ring }}; cursor: {{ p.cursor }};"></button>
+</sc-for>
+<sc-for list="{{ ov }}" as="p" hint-placeholder-count="5">
+<span style="position: absolute; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 8px; background: rgba(255, 255, 255, 0.88); font-size: 12px; line-height: 16px; white-space: nowrap; pointer-events: none; left: {{ p.lx }}; top: {{ p.ly }};">
+<sc-if value="{{ p.check }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B7A55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg></sc-if>
+<sc-if value="{{ p.warn }}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.3"></path></svg></sc-if>
+<span style="font-weight: 700; color: #5B6573;">#{{ p.no }}</span>
+<span style="font-weight: {{ p.labelW }}; color: {{ p.labelFg }};">{{ p.name }}</span>
+<span style="font-weight: 600; color: {{ p.statusFg }};">{{ p.status }}</span>
+</span>
+<sc-if value="{{ p.hasBadge }}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #FFFFFF; box-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px -4px rgba(16, 24, 40, 0.4); pointer-events: none; left: {{ p.bx }}; top: {{ p.by }}; background: {{ p.badgeBg }};">{{ p.badge }}</span>
+</sc-if>
+</sc-for>
+<sc-if value="{{ scan.on }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #1F5FD6; box-shadow: 0 0 0 4px rgba(31, 95, 214, 0.10), 0 0 18px 3px rgba(31, 95, 214, 0.28); pointer-events: none; left: {{ scan.left }};"></div>
+<div style="position: absolute; top: 10px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; background: #1F5FD6; color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; left: {{ scan.left }};">스캔 {{ scan.pct }}</div>
+</sc-if>
+<sc-if value="{{ hasCaption }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.96); border: 1px solid #E2E7EE; box-shadow: 0 10px 28px -16px rgba(16, 24, 40, 0.35); font-size: 14px; font-weight: 600; color: #121722; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;">{{ caption }}</div>
+</sc-if>
+<div style="position: absolute; left: 10px; top: 10px; padding: 3px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.9); font-size: 12px; font-weight: 600; color: #4A5565; pointer-events: none;">지그 전체 · 위에서 본 모습</div>
+</div>
+</sc-if>
+
+<div style="position: relative; flex: 1 1 420px; min-width: 0; min-height: {{ dMinH }}; border-radius: 16px; overflow: hidden; border: 1px solid #E2E7EE; background-color: #F7F9FC; background-image: radial-gradient(circle, #DDE3EA 1px, transparent 1.4px); background-size: 22px 22px;">
+<svg viewBox="{{ d.vb }}" preserveAspectRatio="xMidYMid meet" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;" aria-hidden="true">
+<path d="{{ d.plateD }}" fill="{{ d.plateFill }}" fill-rule="evenodd" stroke="{{ d.plateEdge }}" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd0.d }}" fill="none" stroke="{{ d.pcd0.color }}" stroke-width="{{ d.pcd0.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd1.d }}" fill="none" stroke="{{ d.pcd1.color }}" stroke-width="{{ d.pcd1.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd2.d }}" fill="none" stroke="{{ d.pcd2.color }}" stroke-width="{{ d.pcd2.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd3.d }}" fill="none" stroke="{{ d.pcd3.color }}" stroke-width="{{ d.pcd3.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd4.d }}" fill="none" stroke="{{ d.pcd4.color }}" stroke-width="{{ d.pcd4.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.pcd5.d }}" fill="none" stroke="{{ d.pcd5.color }}" stroke-width="{{ d.pcd5.w }}" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<g transform="{{ d.cad0.tf }}"><path d="{{ d.cad0.d }}" fill="{{ d.cad0.face }}" fill-rule="evenodd" stroke="{{ d.cad0.edge }}" stroke-width="{{ d.cad0.ew }}" stroke-dasharray="{{ d.cad0.dash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></g>
+<g transform="{{ d.cad1.tf }}"><path d="{{ d.cad1.d }}" fill="{{ d.cad1.face }}" fill-rule="evenodd" stroke="{{ d.cad1.edge }}" stroke-width="{{ d.cad1.ew }}" stroke-dasharray="{{ d.cad1.dash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></g>
+<g transform="{{ d.cad2.tf }}"><path d="{{ d.cad2.d }}" fill="{{ d.cad2.face }}" fill-rule="evenodd" stroke="{{ d.cad2.edge }}" stroke-width="{{ d.cad2.ew }}" stroke-dasharray="{{ d.cad2.dash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></g>
+<g transform="{{ d.cad3.tf }}"><path d="{{ d.cad3.d }}" fill="{{ d.cad3.face }}" fill-rule="evenodd" stroke="{{ d.cad3.edge }}" stroke-width="{{ d.cad3.ew }}" stroke-dasharray="{{ d.cad3.dash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></g>
+<g transform="{{ d.cad4.tf }}"><path d="{{ d.cad4.d }}" fill="{{ d.cad4.face }}" fill-rule="evenodd" stroke="{{ d.cad4.edge }}" stroke-width="{{ d.cad4.ew }}" stroke-dasharray="{{ d.cad4.dash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></g>
+<path d="{{ d.sceneCorrD }}" fill="none" stroke="#EB6834" stroke-opacity="0.9" stroke-width="1.2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<text x="{{ d.tag0.x }}" y="{{ d.tag0.y }}" text-anchor="middle" font-size="{{ d.tag0.fs }}" font-weight="700" fill="{{ d.tag0.fg }}" stroke="#FFFFFF" stroke-width="{{ d.tag0.sw }}" stroke-linejoin="round" paint-order="stroke" style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">{{ d.tag0.t }}</text>
+<text x="{{ d.tag1.x }}" y="{{ d.tag1.y }}" text-anchor="middle" font-size="{{ d.tag1.fs }}" font-weight="700" fill="{{ d.tag1.fg }}" stroke="#FFFFFF" stroke-width="{{ d.tag1.sw }}" stroke-linejoin="round" paint-order="stroke" style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">{{ d.tag1.t }}</text>
+<text x="{{ d.tag2.x }}" y="{{ d.tag2.y }}" text-anchor="middle" font-size="{{ d.tag2.fs }}" font-weight="700" fill="{{ d.tag2.fg }}" stroke="#FFFFFF" stroke-width="{{ d.tag2.sw }}" stroke-linejoin="round" paint-order="stroke" style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">{{ d.tag2.t }}</text>
+<text x="{{ d.tag3.x }}" y="{{ d.tag3.y }}" text-anchor="middle" font-size="{{ d.tag3.fs }}" font-weight="700" fill="{{ d.tag3.fg }}" stroke="#FFFFFF" stroke-width="{{ d.tag3.sw }}" stroke-linejoin="round" paint-order="stroke" style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">{{ d.tag3.t }}</text>
+<text x="{{ d.tag4.x }}" y="{{ d.tag4.y }}" text-anchor="middle" font-size="{{ d.tag4.fs }}" font-weight="700" fill="{{ d.tag4.fg }}" stroke="#FFFFFF" stroke-width="{{ d.tag4.sw }}" stroke-linejoin="round" paint-order="stroke" style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">{{ d.tag4.t }}</text>
+<path d="{{ d.outline }}" fill="{{ d.face }}" fill-rule="evenodd" stroke="{{ d.edge }}" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.features }}" fill="#DCE2EA" fill-rule="evenodd" stroke="#B8C1CD" stroke-width="0.8" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.tape }}" fill="#F8DCC4" fill-rule="evenodd" stroke="#D9995B" stroke-width="0.8" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.scanD }}" fill="none" stroke="#6B7A90" stroke-opacity="{{ d.scanOp }}" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<g transform="{{ d.cadTf }}" opacity="{{ d.cadOp }}">
+<path d="{{ d.cadD }}" fill="{{ d.cadFace }}" fill-rule="evenodd" stroke="{{ d.cadEdge }}" stroke-width="1.8" stroke-dasharray="{{ d.cadDash }}" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+</g>
+<path d="{{ d.corrD }}" fill="none" stroke="#EB6834" stroke-opacity="0.85" stroke-width="1.3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.scanLineD }}" fill="none" stroke="#1F5FD6" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.preview }}" fill="none" stroke="{{ d.previewColor }}" stroke-width="2.4" stroke-dasharray="{{ d.previewDash }}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.rest }}" fill="none" stroke="#98A4B3" stroke-width="2.2" stroke-dasharray="7 6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.travel }}" fill="none" stroke="#9AA5B4" stroke-width="1.6" stroke-dasharray="1.5 5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.done }}" fill="none" stroke="{{ d.doneColor }}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vRing }}" fill="none" stroke="#FFFFFF" stroke-width="10.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vWait }}" fill="none" stroke="#B8C1CD" stroke-width="6.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vWait }}" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vOk }}" fill="none" stroke="#0CA30C" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vWarn }}" fill="none" stroke="#FAB219" stroke-width="7.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vBad }}" fill="none" stroke="#D03B3B" stroke-width="8.5" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vHead }}" fill="none" stroke="#0E7C66" stroke-opacity="0.22" stroke-width="28" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vHead }}" fill="none" stroke="#0E7C66" stroke-width="15" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.vHead }}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.startD }}" fill="none" stroke="{{ d.doneColor }}" stroke-width="13" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.startD }}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.dotD }}" fill="none" stroke="#1F5FD6" stroke-opacity="0.3" stroke-width="24" stroke-linecap="round" vector-effect="non-scaling-stroke">
+<animate attributeName="stroke-width" values="20;50" dur="1.4s" repeatCount="indefinite"></animate>
+<animate attributeName="stroke-opacity" values="0.35;0" dur="1.4s" repeatCount="indefinite"></animate>
+</path>
+<path d="{{ d.dotD }}" fill="none" stroke="#FFFFFF" stroke-width="23" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+<path d="{{ d.dotD }}" fill="none" stroke="#1F5FD6" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+</svg>
+<div style="position: absolute; left: 12px; top: 12px; display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; border-radius: 12px; background: rgba(255, 255, 255, 0.92); border: 1px solid #E2E7EE; pointer-events: none; max-width: calc(100% - 24px);">
+<span style="font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"><span style="color: #5B6573;">{{ d.noTxt }}</span> {{ d.name }} <span style="font-weight: 600; color: {{ d.modeFg }};">{{ d.mode }}</span></span>
+<span style="font-size: 12.5px; color: #4A5565; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ d.sub }}</span>
+</div>
+<sc-if value="{{ capDet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; top: 76px; max-width: calc(100% - 24px); padding: 6px 12px; border-radius: 999px; background: #FFF7EA; border: 1px solid #F3DDB5; color: #6B3B00; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;">{{ caption }}</div>
+</sc-if>
+<sc-if value="{{ d.hasSteps }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; top: 78px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 24px); pointer-events: none;">
+<sc-for list="{{ d.steps }}" as="st" hint-placeholder-count="4">
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; background: {{ st.bg }}; color: {{ st.fg }}; box-shadow: {{ st.ring }};">{{ st.t }}</span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ d.hasAlert }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100% - 32px)); display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E3A8A3; box-shadow: 0 16px 36px -18px rgba(16, 24, 40, 0.45); color: #7A1A12; font-size: 14px; line-height: 1.5;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px;"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.3"></path></svg>
+<span><strong style="color: #B42318;">정합 실패</strong><br>부품이 지그에 없거나 제자리에 놓이지 않았어요. 부품을 확인한 뒤 다시 정합해 주세요. 그 전까지 로봇팔은 움직이지 않아요.</span>
+</div>
+</sc-if>
+<sc-if value="{{ d.hasVAlert }}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #FFFFFF; border: 1.5px solid #E3A8A3; box-shadow: 0 16px 36px -18px rgba(16, 24, 40, 0.45); color: #7A1A12; font-size: 14px; line-height: 1.5;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px;"><path d="M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.3"></path></svg>
+<span><strong style="color: #B42318;">검증 실패</strong><br>본딩 경로 일부가 부품 표면과 맞지 않아요. 부품이 들떠 있거나 이물질이 없는지 확인한 뒤 다시 촬영·정합해 주세요. 그 전까지 로봇팔은 움직이지 않아요.</span>
+</div>
+</sc-if>
+<sc-if value="{{ hasLegend }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; max-width: calc(100% - 24px); padding: 7px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.92); border: 1px solid #E2E7EE; font-size: 12.5px; color: #4A5565; pointer-events: none;">
+<sc-for list="{{ legend }}" as="lg" hint-placeholder-count="3">
+<span style="display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;"><span style="display: inline-block; flex: none; {{ lg.sw }}"></span>{{ lg.t }}</span>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ showCoords }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.92); border: 1px solid #E2E7EE; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12.5px; color: #121722; font-variant-numeric: tabular-nums; pointer-events: none;">
+<span style="color: #5B6573; font-family: 'IBM Plex Sans KR', system-ui, sans-serif;">지그 좌표</span><span>X {{ co.x }}</span><span>Y {{ co.y }}</span><span>Z {{ co.z }}</span><span style="color: #5B6573;">mm</span>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["idle","scan","align","verify","bond","done"],"default":"bond"},"part":{"editor":"enum","options":["frame","speakerL","speakerR","templeL","templeR"],"default":"frame"},"progress":{"editor":"range","min":0,"max":1,"step":0.01,"default":0.38},"demo":{"editor":"boolean","default":true},"coords":{"editor":"boolean","default":true},"align":{"editor":null},"fail":{"editor":null},"sel":{"editor":null},"order":{"editor":null},"bonded":{"editor":null},"picker":{"editor":null},"caption":{"editor":null},"overview":{"editor":"boolean","default":true},"scene":{"editor":"boolean","default":false},"missing":{"editor":null},"vfail":{"editor":null},"tol":{"editor":null},"detailH":{"editor":null},"$preview":{"width":1000,"height":560}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { demoT: 0.38 };
+    this.last = Date.now();
+  }
+
+  componentDidMount() {
+    this.last = Date.now();
+    this.timer = setInterval(() => {
+      const now = Date.now();
+      const dt = Math.min(0.25, (now - this.last) / 1000);
+      this.last = now;
+      if (!(this.props.demo ?? true)) return;
+      this.setState({ demoT: (this.state.demoT + dt / 12) % 1 });
+    }, 50);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  // Jig + part geometry taken from BONDING_FIXING_JIG_1028_1.step (top view, mm), shown rotated 180 deg
+  // to match how the parts sit on the real jig: svg x = -CAD X, svg y = CAD Z. Bonding paths = rim (lip) centerlines found on each part;
+  // speakers = centerline of the AG_TAPE_SPEAKER ring. Path points carry the CAD height (Y).
+  jig() {
+    if (this._jig) return this._jig;
+    // 2026-11-05: 좌우 거울상 고침 — 지그 1028 CAD x 를 SVG(y 아래)에 그대로 그려 L 부품이 오른쪽에 보였다. x 부호를 바꿔 위에서 본 모습(커버·로봇 쪽 위, L 안경다리·L 스피커 왼쪽)으로. 그 전: backup/before_mirror_20261105/
+        const J = {"order":["frame","speakerL","speakerR","templeL","templeR"],"view":[-92,-122,184,244],"plate":{"outline":"M-85.00 114.47 L-84.50 114.97 L84.50 114.97 L85.00 114.47 L85.00 -114.53 L84.50 -115.03 L-84.50 -115.03 L-85.00 -114.53ZM71.53 -105.55 L72.09 -106.98 L73.20 -108.03 L74.50 -108.49 L75.68 -108.47 L77.08 -107.84 L77.81 -107.12 L78.43 -105.72 L78.48 -104.69 L78.23 -103.69 L77.35 -102.44 L76.01 -101.68 L74.50 -101.57 L73.10 -102.09 L72.05 -103.14 L71.53 -104.53ZM71.65 -46.05 L72.40 -47.38 L73.20 -48.03 L74.65 -48.52 L75.87 -48.41 L77.08 -47.84 L78.08 -46.68 L78.43 -45.72 L78.39 -44.18 L78.00 -43.23 L76.94 -42.12 L75.51 -41.57 L74.01 -41.67 L72.71 -42.39 L71.81 -43.58 L71.50 -45.03ZM71.65 43.95 L72.40 42.62 L73.20 41.97 L74.65 41.48 L75.87 41.59 L77.08 42.16 L78.08 43.32 L78.43 44.28 L78.39 45.82 L77.70 47.19 L76.94 47.88 L75.51 48.43 L74.01 48.33 L72.71 47.61 L71.81 46.42 L71.50 44.97ZM71.50 104.97 L71.83 103.47 L72.42 102.60 L73.66 101.73 L75.17 101.47 L76.17 101.67 L77.47 102.49 L78.14 103.46 L78.49 104.79 L78.23 106.31 L77.35 107.56 L76.01 108.32 L75.00 108.47 L73.54 108.15 L72.35 107.26 L71.64 105.95ZM69.25 80.03 L69.52 79.34 L70.10 79.12 L70.67 79.34 L70.94 79.90 L70.76 80.50 L70.10 80.82 L69.52 80.59ZM68.97 -71.67 L69.13 -72.39 L69.67 -72.70 L70.27 -72.56 L70.63 -72.05 L70.53 -71.43 L69.92 -71.02 L69.32 -71.16ZM50.00 -79.88 L50.66 -79.56 L50.84 -78.97 L50.58 -78.41 L50.00 -78.18 L49.33 -78.50 L49.15 -79.10 L49.42 -79.66ZM47.01 -5.22 L47.06 -5.96 L47.55 -6.34 L48.16 -6.30 L48.59 -5.84 L48.59 -5.22 L48.05 -4.72 L47.43 -4.77ZM44.50 18.43 L43.10 17.91 L42.05 16.86 L41.53 15.47 L41.53 14.45 L42.09 13.02 L43.02 12.09 L44.15 11.57 L45.68 11.53 L46.65 11.88 L47.81 12.88 L48.43 14.28 L48.48 15.31 L48.03 16.71 L47.35 17.56 L46.01 18.32ZM45.00 45.52 L44.33 45.20 L44.15 44.60 L44.42 44.04 L45.00 43.82 L45.57 44.04 L45.84 44.73 L45.58 45.29ZM44.12 -46.30 L44.74 -46.35 L45.23 -45.96 L45.32 -45.34 L44.86 -44.77 L44.24 -44.72 L43.76 -45.11 L43.66 -45.72ZM20.13 -78.27 L19.67 -78.84 L19.76 -79.46 L20.25 -79.84 L20.86 -79.80 L21.33 -79.22 L21.23 -78.61 L20.75 -78.22ZM19.76 0.39 L19.71 -0.34 L20.13 -0.80 L20.75 -0.85 L21.23 -0.46 L21.33 0.16 L20.87 0.73 L20.25 0.78ZM13.99 -101.68 L12.71 -102.39 L11.81 -103.58 L11.50 -105.03 L11.65 -106.05 L12.40 -107.38 L13.66 -108.27 L15.17 -108.53 L16.17 -108.33 L17.47 -107.51 L18.08 -106.68 L18.46 -105.46 L18.39 -104.18 L17.70 -102.81 L16.94 -102.12 L15.51 -101.57ZM12.05 106.86 L11.53 105.47 L11.65 103.95 L12.23 102.84 L13.20 101.97 L14.65 101.48 L15.68 101.53 L16.65 101.88 L17.81 102.88 L18.43 104.28 L18.42 105.66 L18.00 106.77 L16.94 107.88 L16.01 108.32 L14.50 108.43 L13.10 107.91ZM-0.13 -71.02 L-0.74 -71.43 L-0.83 -72.05 L-0.48 -72.56 L0.12 -72.70 L0.66 -72.39 L0.83 -71.67 L0.48 -71.16ZM-15.99 -101.67 L-17.29 -102.39 L-18.19 -103.58 L-18.50 -105.03 L-18.35 -106.05 L-17.60 -107.38 L-16.34 -108.27 L-15.35 -108.52 L-13.83 -108.33 L-12.89 -107.82 L-11.92 -106.68 L-11.57 -105.72 L-11.61 -104.18 L-12.30 -102.81 L-13.06 -102.12 L-14.49 -101.57ZM-16.01 108.32 L-17.29 107.61 L-18.19 106.42 L-18.50 104.97 L-18.35 103.95 L-17.70 102.75 L-16.80 101.97 L-15.35 101.48 L-13.83 101.67 L-12.89 102.18 L-11.92 103.32 L-11.51 104.79 L-11.61 105.82 L-12.30 107.19 L-13.06 107.88 L-14.49 108.43ZM-19.93 -78.41 L-20.63 -78.19 L-21.17 -78.50 L-21.35 -79.10 L-21.08 -79.66 L-20.38 -79.87 L-19.84 -79.56 L-19.66 -78.97ZM-19.93 0.59 L-20.63 0.81 L-21.17 0.50 L-21.35 -0.10 L-21.08 -0.66 L-20.50 -0.88 L-19.84 -0.56 L-19.66 0.03ZM-46.34 11.73 L-45.17 11.48 L-43.83 11.67 L-42.53 12.49 L-41.75 13.69 L-41.51 14.79 L-41.77 16.31 L-42.33 17.22 L-43.51 18.13 L-44.49 18.43 L-45.99 18.33 L-47.29 17.61 L-48.19 16.42 L-48.50 14.97 L-48.17 13.47 L-47.60 12.62ZM-44.63 -46.37 L-43.92 -46.16 L-43.65 -45.60 L-43.83 -45.00 L-44.37 -44.69 L-44.98 -44.83 L-45.35 -45.47 L-45.16 -46.06ZM-45.58 45.29 L-45.85 44.60 L-45.58 44.04 L-45.00 43.82 L-44.43 44.04 L-44.16 44.73 L-44.42 45.29 L-45.00 45.52ZM-47.93 -4.69 L-48.54 -5.11 L-48.63 -5.72 L-48.28 -6.23 L-47.68 -6.37 L-47.14 -6.06 L-46.97 -5.34 L-47.32 -4.83ZM-50.79 -79.34 L-50.25 -79.84 L-49.64 -79.80 L-49.21 -79.34 L-49.21 -78.72 L-49.63 -78.27 L-50.37 -78.27 L-50.79 -78.72ZM-70.17 -71.09 L-70.63 -71.67 L-70.54 -72.28 L-70.05 -72.67 L-69.44 -72.62 L-68.97 -72.05 L-69.07 -71.43 L-69.55 -71.05ZM-70.58 80.67 L-70.95 80.03 L-70.77 79.44 L-70.23 79.13 L-69.63 79.26 L-69.27 79.78 L-69.44 80.50 L-69.98 80.81ZM-75.99 -101.67 L-77.29 -102.39 L-78.19 -103.58 L-78.50 -105.03 L-78.35 -106.05 L-77.60 -107.38 L-76.46 -108.21 L-75.35 -108.52 L-73.83 -108.33 L-72.77 -107.71 L-71.92 -106.68 L-71.57 -105.72 L-71.61 -104.18 L-72.00 -103.23 L-73.06 -102.12 L-74.49 -101.57ZM-72.47 -42.63 L-73.51 -41.87 L-75.00 -41.53 L-76.23 -41.76 L-77.29 -42.39 L-78.19 -43.58 L-78.50 -45.03 L-78.17 -46.53 L-77.60 -47.38 L-76.34 -48.27 L-74.83 -48.53 L-73.72 -48.28 L-72.53 -47.51 L-71.92 -46.68 L-71.51 -45.21 L-71.77 -43.69ZM-72.30 47.19 L-73.51 48.13 L-74.49 48.43 L-75.99 48.33 L-77.29 47.61 L-78.19 46.42 L-78.50 44.97 L-78.17 43.47 L-77.60 42.62 L-76.80 41.97 L-75.35 41.48 L-73.83 41.67 L-72.59 42.44 L-71.92 43.32 L-71.51 44.79 L-71.76 46.28ZM-72.51 107.41 L-73.51 108.13 L-75.00 108.47 L-75.99 108.33 L-77.29 107.61 L-78.19 106.42 L-78.50 104.97 L-78.17 103.47 L-77.60 102.62 L-76.52 101.82 L-75.35 101.48 L-73.83 101.67 L-72.53 102.49 L-71.84 103.50 L-71.51 104.79 L-71.77 106.31Z","bbox":[-85.0,-115.03,85.0,114.97]},"magnets":[[-69.8,-71.82],[69.8,-71.82],[-20.5,-79.0],[20.5,-79.0],[-50.0,-79.0],[50.0,-79.0],[44.5,-45.5],[-44.5,-45.5],[47.8,-5.5],[-47.8,-5.5],[45.0,44.7],[-45.0,44.7],[70.1,80.0],[-70.1,80.0],[20.5,0.0],[-20.5,0.0],[0,-71.82],[-70.1,80.0],[-47.8,-5.5],[-44.5,-45.5],[0,-71.82],[44.5,-45.5],[47.8,-5.5],[70.1,80.0]],"parts":{"frame":{"no":1,"name":"안경테","cad":"AG_COVER_REAR","bbox":[-73.48,-82.98,73.47,-41.35],"badge":[0,-56],"label":[0,-93],"outline":"M-73.42 -67.32 L-73.21 -66.75 L-72.70 -66.41 L-69.16 -66.26 L-69.54 -65.91 L-69.52 -65.23 L-68.91 -65.16 L-68.41 -64.99 L-67.41 -64.59 L-66.57 -64.15 L-65.28 -63.23 L-64.43 -62.30 L-63.90 -61.31 L-63.23 -58.87 L-62.91 -58.76 L-62.29 -58.71 L-60.85 -58.77 L-61.62 -63.16 L-62.01 -65.90 L-62.08 -66.96 L-62.01 -68.02 L-61.40 -70.39 L-60.59 -72.67 L-59.58 -74.45 L-58.70 -75.55 L-57.85 -76.37 L-56.28 -76.70 L-54.54 -77.59 L-53.18 -78.01 L-51.77 -78.24 L-50.32 -78.35 L-44.46 -78.68 L-38.56 -78.81 L-32.35 -78.72 L-25.34 -78.36 L-20.19 -77.86 L-18.85 -77.38 L-17.22 -76.58 L-15.55 -76.42 L-12.95 -74.73 L-12.13 -74.06 L-11.42 -73.30 L-10.77 -72.37 L-10.27 -71.36 L-9.92 -70.28 L-9.74 -69.16 L-9.73 -68.02 L-9.88 -66.89 L-10.64 -63.70 L-11.77 -62.31 L-12.89 -58.86 L-14.30 -55.32 L-15.21 -53.32 L-16.01 -51.86 L-17.97 -51.57 L-18.47 -51.04 L-19.25 -48.35 L-18.84 -47.57 L-20.27 -45.84 L-21.99 -44.49 L-22.86 -43.90 L-24.68 -42.86 L-24.69 -42.73 L-23.56 -41.35 L-20.03 -43.49 L-19.31 -43.28 L-19.08 -43.34 L-17.82 -44.43 L-16.64 -45.61 L-16.64 -45.69 L-16.86 -45.77 L-13.41 -50.38 L-13.23 -50.25 L-12.19 -52.28 L-11.59 -53.65 L-11.02 -54.32 L-9.66 -57.58 L-9.88 -57.67 L-8.30 -61.75 L-8.31 -61.83 L-8.73 -62.04 L-8.31 -63.10 L-8.38 -63.56 L-8.33 -64.00 L-8.17 -64.41 L-7.95 -64.70 L-7.36 -65.22 L-6.74 -65.60 L-5.26 -66.31 L-4.31 -66.67 L-2.63 -67.13 L-1.16 -67.34 L0.03 -67.39 L1.36 -67.32 L2.59 -67.14 L4.31 -66.68 L5.30 -66.30 L6.70 -65.62 L7.84 -64.82 L8.16 -64.42 L8.33 -64.00 L8.38 -63.56 L8.31 -63.10 L8.73 -62.04 L8.31 -61.83 L8.30 -61.75 L9.88 -57.67 L9.66 -57.58 L11.02 -54.32 L11.59 -53.65 L12.19 -52.28 L13.23 -50.25 L13.41 -50.38 L16.86 -45.77 L16.64 -45.69 L16.64 -45.61 L17.82 -44.43 L19.08 -43.34 L19.31 -43.28 L20.03 -43.49 L23.56 -41.35 L24.69 -42.73 L24.68 -42.86 L22.17 -44.35 L20.63 -45.53 L20.26 -45.86 L18.84 -47.57 L19.25 -48.35 L18.49 -51.02 L17.96 -51.57 L16.00 -51.86 L15.33 -53.09 L14.40 -55.09 L12.89 -58.85 L11.77 -62.31 L10.64 -63.70 L9.88 -66.90 L9.73 -68.02 L9.74 -69.16 L9.92 -70.28 L10.27 -71.36 L10.77 -72.37 L11.42 -73.30 L12.13 -74.06 L12.95 -74.73 L15.54 -76.42 L17.22 -76.58 L18.84 -77.38 L20.19 -77.86 L22.39 -78.11 L26.81 -78.46 L30.51 -78.66 L35.67 -78.80 L42.99 -78.74 L47.39 -78.54 L51.77 -78.24 L53.18 -78.01 L54.53 -77.59 L56.28 -76.70 L57.90 -76.33 L58.70 -75.55 L59.58 -74.45 L60.59 -72.67 L60.97 -71.70 L61.79 -69.06 L62.01 -68.02 L62.08 -66.96 L62.01 -65.90 L61.62 -63.16 L60.85 -58.77 L62.37 -58.71 L63.23 -58.87 L63.81 -61.07 L64.09 -61.76 L64.43 -62.30 L65.28 -63.23 L66.57 -64.15 L67.35 -64.56 L68.91 -65.16 L69.52 -65.23 L69.54 -65.91 L69.16 -66.26 L72.58 -66.38 L73.13 -66.66 L73.38 -67.08 L73.47 -70.00 L73.23 -70.33 L72.87 -70.33 L72.85 -68.93 L72.66 -68.42 L72.31 -68.04 L71.84 -67.80 L67.65 -67.64 L67.25 -67.75 L66.75 -68.10 L66.53 -68.44 L66.41 -68.88 L66.41 -74.91 L66.47 -75.31 L66.64 -75.67 L67.08 -76.09 L67.65 -76.28 L71.69 -76.15 L72.23 -75.94 L72.64 -75.52 L72.84 -74.99 L72.85 -74.43 L73.46 -74.43 L73.41 -76.27 L73.21 -76.84 L72.80 -77.21 L72.47 -77.37 L69.54 -77.50 L69.51 -78.12 L68.42 -78.91 L66.14 -80.10 L64.67 -80.55 L61.11 -81.26 L57.21 -81.79 L51.00 -82.43 L45.71 -82.78 L39.14 -82.98 L33.44 -82.90 L27.18 -82.60 L19.79 -81.98 L17.30 -81.56 L14.89 -80.83 L13.69 -80.34 L10.70 -78.78 L6.95 -76.51 L6.50 -76.36 L6.06 -76.32 L2.90 -76.59 L0.00 -76.68 L-2.90 -76.59 L-6.06 -76.32 L-6.50 -76.36 L-7.18 -76.64 L-10.70 -78.78 L-13.69 -80.34 L-14.89 -80.83 L-17.30 -81.56 L-19.79 -81.98 L-27.18 -82.60 L-34.13 -82.92 L-41.33 -82.94 L-47.89 -82.66 L-52.56 -82.29 L-57.21 -81.79 L-61.11 -81.26 L-63.79 -80.75 L-65.79 -80.25 L-67.73 -79.30 L-68.94 -78.57 L-69.51 -78.12 L-69.54 -77.50 L-72.22 -77.41 L-72.70 -77.28 L-73.21 -76.84 L-73.41 -76.27 L-73.48 -71.79ZM16.70 -50.65 L17.27 -50.56 L17.50 -50.39 L17.99 -48.72 L17.94 -48.70 L17.29 -49.61ZM-17.95 -48.67 L-17.50 -50.39 L-17.27 -50.56 L-16.69 -50.65 L-17.24 -49.66ZM-72.85 -68.93 L-72.85 -74.79 L-72.73 -75.35 L-72.52 -75.68 L-72.06 -76.03 L-71.50 -76.17 L-67.65 -76.28 L-67.26 -76.18 L-66.91 -75.97 L-66.54 -75.50 L-66.41 -74.91 L-66.41 -69.04 L-66.52 -68.71 L-66.76 -68.37 L-67.09 -68.10 L-67.60 -67.88 L-68.48 -67.67 L-71.51 -67.77 L-72.08 -67.91 L-72.40 -68.12 L-72.65 -68.42Z","coarse":"M-73.42 -67.32 L-72.70 -66.41 L-69.16 -66.26 L-69.54 -65.91 L-69.52 -65.23 L-66.57 -64.15 L-64.43 -62.30 L-63.23 -58.87 L-60.85 -58.77 L-62.01 -65.90 L-62.01 -68.02 L-60.59 -72.67 L-59.58 -74.45 L-57.85 -76.37 L-56.28 -76.70 L-53.18 -78.01 L-44.46 -78.68 L-32.35 -78.72 L-20.19 -77.86 L-17.22 -76.58 L-15.55 -76.42 L-12.13 -74.06 L-10.27 -71.36 L-9.73 -68.02 L-10.64 -63.70 L-11.77 -62.31 L-15.21 -53.32 L-16.01 -51.86 L-17.97 -51.57 L-18.47 -51.04 L-19.25 -48.35 L-18.84 -47.57 L-20.27 -45.84 L-24.68 -42.86 L-23.56 -41.35 L-20.03 -43.49 L-19.08 -43.34 L-16.64 -45.61 L-16.86 -45.77 L-13.41 -50.38 L-13.23 -50.25 L-11.02 -54.32 L-9.66 -57.58 L-9.88 -57.67 L-8.30 -61.75 L-8.73 -62.04 L-7.95 -64.70 L-6.74 -65.60 L-4.31 -66.67 L0.03 -67.39 L4.31 -66.68 L7.84 -64.82 L8.33 -64.00 L8.31 -63.10 L8.73 -62.04 L8.30 -61.75 L9.88 -57.67 L9.66 -57.58 L11.02 -54.32 L13.23 -50.25 L13.41 -50.38 L16.86 -45.77 L16.64 -45.61 L19.08 -43.34 L20.03 -43.49 L23.56 -41.35 L24.68 -42.86 L20.63 -45.53 L18.84 -47.57 L19.25 -48.35 L18.49 -51.02 L17.96 -51.57 L16.00 -51.86 L14.40 -55.09 L11.77 -62.31 L10.64 -63.70 L9.73 -68.02 L9.92 -70.28 L10.77 -72.37 L12.95 -74.73 L15.54 -76.42 L17.22 -76.58 L20.19 -77.86 L26.81 -78.46 L42.99 -78.74 L51.77 -78.24 L54.53 -77.59 L56.28 -76.70 L57.90 -76.33 L59.58 -74.45 L60.59 -72.67 L61.79 -69.06 L62.08 -66.96 L60.85 -58.77 L62.37 -58.71 L63.23 -58.87 L64.09 -61.76 L65.28 -63.23 L67.35 -64.56 L69.52 -65.23 L69.54 -65.91 L69.16 -66.26 L72.58 -66.38 L73.38 -67.08 L73.47 -70.00 L73.23 -70.33 L72.87 -70.33 L72.66 -68.42 L71.84 -67.80 L67.65 -67.64 L66.75 -68.10 L66.41 -68.88 L66.41 -74.91 L66.64 -75.67 L67.65 -76.28 L71.69 -76.15 L72.64 -75.52 L72.85 -74.43 L73.46 -74.43 L73.41 -76.27 L73.21 -76.84 L72.47 -77.37 L69.54 -77.50 L69.51 -78.12 L68.42 -78.91 L64.67 -80.55 L57.21 -81.79 L45.71 -82.78 L33.44 -82.90 L19.79 -81.98 L17.30 -81.56 L13.69 -80.34 L6.95 -76.51 L6.06 -76.32 L0.00 -76.68 L-6.50 -76.36 L-13.69 -80.34 L-17.30 -81.56 L-19.79 -81.98 L-34.13 -82.92 L-47.89 -82.66 L-57.21 -81.79 L-63.79 -80.75 L-65.79 -80.25 L-67.73 -79.30 L-69.51 -78.12 L-69.54 -77.50 L-72.70 -77.28 L-73.41 -76.27ZM16.70 -50.65 L17.50 -50.39 L17.99 -48.72 L17.29 -49.61ZM-17.95 -48.67 L-17.50 -50.39 L-16.69 -50.65 L-17.24 -49.66ZM-72.85 -68.93 L-72.85 -74.79 L-72.52 -75.68 L-71.50 -76.17 L-67.65 -76.28 L-66.91 -75.97 L-66.41 -74.91 L-66.41 -69.04 L-66.76 -68.37 L-68.48 -67.67 L-71.51 -67.77 L-72.40 -68.12Z","features":"M-69.58 -66.23 L-70.38 -66.23 L-70.48 -66.33 L-72.68 -66.33 L-73.13 -66.58 L-73.43 -67.08 L-73.43 -69.98 L-73.53 -70.08 L-73.43 -76.48 L-73.23 -76.88 L-72.48 -77.43 L-69.38 -77.53 L-69.33 -77.88 L-69.53 -78.08 L-69.28 -78.33 L-69.08 -78.13 L-68.48 -78.53 L-68.28 -78.53 L-67.08 -79.13 L-66.93 -79.28 L-66.93 -79.48 L-67.03 -79.58 L-66.78 -79.83 L-65.68 -80.33 L-65.43 -80.18 L-65.73 -79.88 L-65.78 -79.63 L-65.28 -79.73 L-65.18 -79.83 L-64.38 -79.93 L-64.28 -80.03 L-63.88 -80.03 L-63.78 -80.13 L-62.38 -80.33 L-62.28 -80.43 L-61.18 -80.53 L-61.08 -80.63 L-60.58 -80.63 L-60.18 -80.43 L-59.38 -80.73 L-58.58 -80.83 L-58.48 -80.93 L-57.88 -80.93 L-57.78 -81.03 L-56.68 -81.03 L-56.58 -81.13 L-55.48 -81.13 L-55.38 -81.23 L-54.08 -81.23 L-53.98 -81.33 L-52.68 -81.33 L-52.58 -81.43 L-51.08 -81.43 L-50.98 -81.53 L-49.48 -81.53 L-49.38 -81.63 L-45.38 -81.73 L-45.28 -81.83 L-42.78 -81.83 L-42.68 -81.93 L-38.98 -81.93 L-38.88 -82.03 L-30.48 -82.03 L-30.38 -81.93 L-26.48 -81.83 L-26.38 -81.73 L-25.18 -81.73 L-25.08 -81.63 L-23.98 -81.63 L-23.88 -81.53 L-22.98 -81.53 L-22.88 -81.43 L-21.08 -81.33 L-20.98 -81.23 L-19.48 -81.13 L-19.38 -81.03 L-18.78 -81.03 L-18.68 -80.93 L-18.08 -80.93 L-17.98 -80.83 L-17.38 -80.83 L-17.28 -80.73 L-16.68 -80.73 L-16.58 -80.63 L-15.78 -80.53 L-15.38 -80.33 L-15.18 -80.33 L-14.08 -79.73 L-11.98 -78.03 L-11.08 -77.43 L-10.23 -76.68 L-10.23 -76.48 L-10.48 -76.33 L-11.28 -76.93 L-11.33 -75.78 L-11.48 -75.63 L-11.83 -75.98 L-11.83 -77.38 L-14.18 -79.23 L-15.78 -80.03 L-16.58 -80.13 L-16.68 -80.23 L-17.08 -80.23 L-17.13 -79.28 L-17.28 -79.13 L-17.48 -79.13 L-17.63 -79.28 L-17.68 -80.33 L-18.68 -80.43 L-18.78 -80.53 L-19.38 -80.53 L-19.48 -80.63 L-20.18 -80.63 L-20.28 -80.73 L-20.98 -80.73 L-21.08 -80.83 L-21.88 -80.83 L-21.98 -80.93 L-22.78 -80.93 L-22.88 -81.03 L-23.08 -81.03 L-23.13 -79.98 L-23.38 -79.83 L-23.63 -80.08 L-23.68 -81.03 L-23.88 -81.03 L-23.98 -81.13 L-24.98 -81.13 L-25.08 -81.23 L-29.08 -81.43 L-29.13 -80.48 L-29.28 -80.33 L-29.48 -80.33 L-29.63 -80.48 L-29.68 -81.43 L-30.28 -81.43 L-30.38 -81.53 L-35.08 -81.53 L-35.13 -80.48 L-35.28 -80.33 L-35.48 -80.33 L-35.63 -80.48 L-35.68 -81.53 L-39.18 -81.53 L-39.28 -81.43 L-41.08 -81.43 L-41.13 -80.28 L-41.28 -80.13 L-41.48 -80.13 L-41.63 -80.28 L-41.68 -81.43 L-47.08 -81.23 L-47.13 -79.98 L-47.28 -79.83 L-47.48 -79.83 L-47.63 -79.98 L-47.68 -81.13 L-49.48 -81.13 L-49.58 -81.03 L-52.68 -80.93 L-52.78 -80.83 L-53.13 -80.78 L-53.13 -79.48 L-53.28 -79.33 L-53.48 -79.33 L-53.63 -79.48 L-53.68 -80.83 L-58.58 -80.43 L-58.68 -80.33 L-58.98 -80.33 L-59.13 -80.18 L-59.13 -78.68 L-59.28 -78.53 L-59.53 -78.68 L-59.58 -80.13 L-60.08 -79.93 L-60.68 -79.93 L-60.78 -79.83 L-61.28 -79.83 L-61.38 -79.73 L-61.88 -79.73 L-61.98 -79.63 L-62.38 -79.63 L-62.48 -79.53 L-63.88 -79.33 L-64.38 -79.13 L-64.78 -79.13 L-64.88 -79.03 L-65.58 -78.93 L-65.98 -78.53 L-67.48 -78.33 L-68.18 -78.03 L-68.38 -78.03 L-68.53 -77.78 L-68.33 -77.28 L-68.18 -77.13 L-67.98 -77.33 L-67.78 -77.33 L-67.68 -77.23 L-67.48 -77.23 L-67.23 -76.98 L-67.38 -76.73 L-67.78 -76.73 L-67.83 -76.58 L-68.28 -76.23 L-70.48 -76.23 L-70.58 -76.13 L-71.78 -76.13 L-71.88 -76.03 L-72.08 -76.03 L-72.53 -75.68 L-72.83 -75.08 L-72.83 -68.78 L-72.63 -68.38 L-72.28 -68.03 L-71.88 -67.83 L-71.38 -67.83 L-71.28 -67.73 L-68.18 -67.73 L-68.08 -67.83 L-67.68 -67.83 L-67.58 -67.93 L-67.43 -67.78 L-67.78 -67.53 L-68.18 -67.43 L-68.53 -67.08 L-68.53 -66.88 L-68.68 -66.73 L-69.08 -66.63 L-69.58 -66.23ZM73.32 -74.43 L73.02 -74.43 L72.87 -74.58 L72.77 -75.28 L72.22 -75.93 L71.82 -76.13 L68.32 -76.23 L67.87 -76.58 L68.27 -76.88 L68.37 -77.78 L68.22 -77.93 L67.02 -78.03 L66.92 -78.13 L66.32 -78.13 L66.22 -78.23 L65.62 -78.23 L65.47 -78.38 L65.32 -78.93 L64.82 -79.03 L64.72 -79.13 L64.42 -79.13 L64.32 -79.23 L63.92 -79.23 L63.42 -79.43 L62.92 -79.43 L62.82 -79.53 L62.42 -79.53 L62.32 -79.63 L61.42 -79.73 L61.32 -79.83 L60.82 -79.83 L60.72 -79.93 L60.32 -79.93 L60.22 -80.03 L59.82 -80.03 L59.62 -80.13 L59.57 -79.08 L59.32 -78.93 L59.17 -79.08 L59.17 -80.18 L59.02 -80.33 L58.62 -80.33 L58.52 -80.43 L53.62 -80.83 L53.57 -79.88 L53.42 -79.73 L53.17 -79.98 L53.17 -80.78 L52.72 -80.83 L52.62 -80.93 L49.52 -81.03 L49.42 -81.13 L47.62 -81.13 L47.57 -80.38 L47.32 -80.23 L47.17 -80.38 L47.12 -81.23 L42.92 -81.33 L42.82 -81.43 L41.62 -81.43 L41.57 -80.78 L41.42 -80.63 L41.17 -80.78 L41.12 -81.43 L39.32 -81.43 L39.22 -81.53 L35.62 -81.53 L35.57 -80.98 L35.32 -80.83 L35.17 -80.98 L35.12 -81.53 L30.32 -81.53 L30.22 -81.43 L29.62 -81.43 L29.57 -80.88 L29.42 -80.73 L29.17 -80.88 L29.12 -81.43 L28.02 -81.43 L27.92 -81.33 L26.42 -81.33 L26.32 -81.23 L23.92 -81.13 L23.57 -80.98 L23.57 -80.48 L23.42 -80.33 L23.17 -80.48 L23.12 -81.03 L22.92 -81.03 L22.82 -80.93 L21.92 -80.93 L21.82 -80.83 L21.12 -80.83 L21.02 -80.73 L20.22 -80.73 L20.12 -80.63 L18.72 -80.53 L18.62 -80.43 L18.02 -80.43 L17.92 -80.33 L17.57 -80.28 L17.57 -79.68 L17.42 -79.53 L17.17 -79.68 L17.12 -80.23 L16.72 -80.23 L16.62 -80.13 L15.82 -80.03 L14.62 -79.53 L13.52 -78.73 L13.12 -78.33 L12.22 -77.73 L11.77 -77.28 L11.77 -76.48 L11.42 -76.13 L11.27 -76.28 L11.22 -76.93 L10.52 -76.33 L10.17 -76.58 L10.17 -76.68 L14.22 -79.83 L15.22 -80.33 L16.02 -80.53 L16.12 -80.63 L16.62 -80.63 L16.72 -80.73 L17.32 -80.73 L17.42 -80.83 L17.92 -80.83 L18.02 -80.93 L18.62 -80.93 L18.72 -81.03 L19.42 -81.03 L19.52 -81.13 L20.12 -81.13 L20.22 -81.23 L21.92 -81.33 L22.02 -81.43 L22.82 -81.43 L22.92 -81.53 L23.92 -81.53 L24.02 -81.63 L25.02 -81.63 L25.12 -81.73 L26.42 -81.73 L26.52 -81.83 L28.12 -81.83 L28.22 -81.93 L30.42 -81.93 L30.52 -82.03 L38.92 -82.03 L39.02 -81.93 L42.62 -81.93 L42.72 -81.83 L45.32 -81.83 L45.42 -81.73 L47.42 -81.73 L47.52 -81.63 L51.02 -81.53 L51.12 -81.43 L52.52 -81.43 L52.62 -81.33 L54.02 -81.33 L54.12 -81.23 L55.32 -81.23 L55.42 -81.13 L57.82 -81.03 L57.92 -80.93 L59.02 -80.83 L60.12 -80.43 L61.62 -80.53 L61.72 -80.43 L62.72 -80.33 L62.82 -80.23 L63.82 -80.13 L63.92 -80.03 L64.72 -79.93 L65.22 -79.73 L65.37 -79.78 L64.97 -80.28 L65.12 -80.43 L65.32 -80.43 L65.42 -80.33 L65.72 -80.33 L66.42 -79.93 L66.62 -79.93 L67.22 -79.63 L67.42 -79.43 L68.12 -79.13 L68.37 -78.88 L68.27 -78.78 L68.37 -78.58 L69.22 -78.03 L69.27 -78.08 L69.07 -78.28 L69.22 -78.43 L69.57 -78.08 L69.37 -77.88 L69.42 -77.53 L72.42 -77.43 L72.52 -77.33 L72.72 -77.33 L73.37 -76.68 L73.37 -76.48 L73.47 -76.38 L73.47 -74.58 L73.32 -74.43ZM-61.88 -58.63 L-62.28 -58.83 L-62.48 -58.73 L-62.98 -58.73 L-63.33 -59.08 L-63.33 -59.38 L-63.53 -59.78 L-63.63 -60.48 L-63.73 -60.58 L-63.73 -60.88 L-64.23 -62.08 L-65.68 -63.63 L-66.83 -64.38 L-66.68 -64.53 L-66.08 -64.53 L-65.38 -64.03 L-64.23 -62.88 L-63.43 -61.58 L-63.23 -60.48 L-62.83 -59.38 L-62.83 -59.08 L-62.48 -59.03 L-62.38 -58.93 L-62.33 -59.98 L-62.23 -60.08 L-62.23 -61.38 L-62.43 -61.88 L-62.33 -61.98 L-62.33 -62.18 L-62.03 -62.48 L-62.03 -62.68 L-62.13 -62.78 L-62.23 -63.88 L-62.63 -64.38 L-62.63 -64.58 L-62.73 -64.68 L-62.93 -66.68 L-63.18 -66.83 L-63.48 -66.83 L-63.83 -67.28 L-63.83 -68.98 L-63.38 -69.53 L-62.98 -69.33 L-62.83 -69.58 L-62.98 -69.73 L-63.08 -69.63 L-63.18 -69.73 L-63.28 -69.63 L-63.43 -69.78 L-63.03 -70.08 L-62.73 -71.28 L-62.33 -72.08 L-62.33 -72.38 L-61.63 -73.68 L-60.23 -75.58 L-58.98 -76.73 L-58.68 -76.73 L-58.28 -76.93 L-57.18 -77.13 L-56.38 -77.53 L-56.18 -77.73 L-55.48 -77.93 L-55.18 -78.13 L-54.08 -78.33 L-53.98 -78.43 L-53.58 -78.43 L-53.48 -78.53 L-52.98 -78.43 L-52.68 -78.63 L-49.98 -78.73 L-49.88 -78.83 L-48.88 -78.83 L-48.78 -78.93 L-46.88 -78.93 L-46.78 -79.03 L-44.48 -79.03 L-44.38 -79.13 L-44.18 -79.03 L-33.48 -79.03 L-33.33 -78.88 L-33.48 -78.73 L-43.68 -78.73 L-43.78 -78.63 L-46.58 -78.63 L-46.68 -78.53 L-49.18 -78.43 L-49.28 -78.33 L-51.98 -78.23 L-52.08 -78.13 L-52.68 -78.13 L-52.78 -78.03 L-53.18 -78.03 L-53.28 -77.93 L-54.28 -77.73 L-55.98 -76.83 L-57.78 -76.53 L-59.13 -75.18 L-60.23 -73.58 L-60.83 -72.28 L-61.03 -71.48 L-61.43 -70.48 L-61.43 -70.08 L-61.73 -69.38 L-61.83 -68.68 L-61.93 -68.58 L-61.93 -68.18 L-62.03 -68.08 L-62.03 -65.58 L-61.93 -65.48 L-61.93 -64.88 L-61.83 -64.78 L-61.83 -64.18 L-61.73 -64.08 L-61.73 -63.48 L-61.63 -63.38 L-61.63 -62.88 L-61.53 -62.78 L-61.53 -62.28 L-61.43 -62.18 L-61.43 -61.68 L-61.33 -61.58 L-61.33 -61.08 L-61.23 -60.98 L-61.23 -60.48 L-61.13 -60.38 L-61.13 -59.98 L-60.93 -59.48 L-60.93 -58.98 L-60.83 -58.88 L-60.98 -58.73 L-61.78 -58.73 L-61.88 -58.63ZM62.12 -58.73 L61.02 -58.73 L60.87 -58.88 L60.97 -59.78 L61.17 -60.08 L61.17 -60.48 L61.27 -60.58 L61.37 -61.68 L61.47 -61.78 L61.47 -62.28 L61.57 -62.38 L61.57 -62.98 L61.67 -63.08 L61.67 -63.58 L61.77 -63.68 L61.77 -64.28 L61.87 -64.38 L61.87 -64.98 L61.97 -65.08 L61.97 -65.68 L62.07 -65.78 L61.97 -65.98 L62.07 -66.18 L62.07 -67.68 L61.97 -67.78 L61.97 -68.38 L61.87 -68.48 L61.67 -69.58 L61.37 -70.28 L61.37 -70.58 L60.97 -71.58 L60.97 -71.88 L60.27 -73.48 L59.27 -74.98 L57.92 -76.43 L56.92 -76.63 L56.82 -76.73 L55.92 -76.83 L55.02 -77.33 L54.82 -77.53 L54.32 -77.63 L54.02 -77.83 L53.72 -77.83 L53.22 -78.03 L52.82 -78.03 L52.72 -78.13 L52.12 -78.13 L52.02 -78.23 L49.22 -78.33 L49.12 -78.43 L46.72 -78.53 L46.62 -78.63 L43.92 -78.63 L43.82 -78.73 L33.52 -78.73 L33.37 -78.88 L33.52 -79.03 L44.12 -79.03 L44.22 -79.13 L44.52 -79.13 L44.62 -79.03 L46.82 -79.03 L46.92 -78.93 L48.62 -78.93 L48.72 -78.83 L51.22 -78.73 L51.32 -78.63 L52.72 -78.63 L53.02 -78.43 L53.52 -78.53 L53.62 -78.43 L54.02 -78.43 L54.12 -78.33 L54.82 -78.23 L55.52 -77.93 L55.72 -77.93 L56.72 -77.43 L57.12 -77.13 L57.82 -77.03 L57.92 -76.93 L58.32 -76.93 L58.62 -76.73 L59.12 -76.63 L60.57 -75.18 L60.77 -74.78 L61.37 -74.08 L61.97 -73.08 L62.57 -71.68 L62.82 -71.73 L63.12 -72.13 L63.27 -71.98 L63.27 -69.98 L63.42 -69.93 L63.72 -70.33 L63.97 -70.08 L63.97 -67.08 L63.82 -66.93 L63.42 -67.03 L63.37 -66.78 L63.07 -66.48 L63.17 -66.28 L63.17 -65.78 L63.27 -65.68 L63.17 -65.58 L63.27 -64.98 L63.17 -64.88 L63.17 -64.28 L62.87 -63.58 L62.87 -63.18 L62.67 -62.98 L62.67 -62.78 L62.47 -62.48 L62.47 -61.98 L62.17 -61.18 L62.17 -60.68 L62.27 -60.58 L62.27 -58.88 L62.12 -58.73ZM-30.38 -78.63 L-30.48 -78.73 L-30.58 -78.63 L-32.68 -78.63 L-32.83 -78.78 L-32.68 -78.93 L-30.58 -78.93 L-30.48 -78.83 L-30.38 -78.93 L-30.23 -78.78 L-30.38 -78.63ZM32.72 -78.63 L30.52 -78.63 L30.37 -78.78 L30.52 -78.93 L32.72 -78.93 L32.87 -78.78 L32.72 -78.63ZM-20.78 -77.93 L-21.08 -77.93 L-21.18 -78.03 L-22.18 -78.03 L-22.33 -78.28 L-22.18 -78.43 L-21.98 -78.43 L-21.88 -78.33 L-21.18 -78.33 L-20.68 -78.13 L-20.63 -78.08 L-20.78 -77.93ZM21.02 -77.93 L20.82 -77.93 L20.67 -78.08 L20.82 -78.23 L21.82 -78.33 L21.92 -78.43 L22.22 -78.43 L22.37 -78.28 L22.22 -78.03 L21.12 -78.03 L21.02 -77.93ZM65.12 -77.33 L64.62 -77.33 L64.17 -77.68 L64.62 -78.03 L65.02 -78.03 L65.12 -78.13 L65.27 -77.98 L65.27 -77.48 L65.12 -77.33ZM17.22 -76.53 L17.12 -76.63 L16.22 -76.63 L16.12 -76.53 L16.02 -76.63 L15.92 -76.53 L15.77 -76.68 L15.92 -76.83 L16.02 -76.73 L16.32 -76.93 L17.02 -76.93 L17.12 -77.03 L17.62 -77.03 L17.77 -76.88 L17.22 -76.53ZM-15.88 -76.53 L-16.08 -76.53 L-16.18 -76.63 L-17.18 -76.63 L-17.28 -76.73 L-17.38 -76.63 L-17.53 -76.78 L-17.38 -76.93 L-17.28 -76.83 L-17.18 -76.93 L-16.28 -76.93 L-16.18 -76.83 L-15.88 -76.83 L-15.73 -76.68 L-15.88 -76.53ZM-65.48 -75.03 L-66.28 -75.03 L-66.43 -75.18 L-66.43 -75.78 L-66.18 -75.93 L-65.98 -75.73 L-65.78 -75.73 L-65.48 -75.53 L-65.18 -75.53 L-65.08 -75.43 L-64.93 -75.68 L-64.93 -76.28 L-64.78 -76.43 L-64.63 -76.18 L-64.13 -75.78 L-64.23 -75.68 L-64.23 -75.38 L-64.38 -75.23 L-64.98 -75.23 L-65.08 -75.33 L-65.48 -75.03ZM65.22 -75.33 L64.92 -75.33 L64.47 -75.68 L65.22 -76.43 L65.37 -76.28 L65.37 -75.48 L65.22 -75.33ZM-10.88 -72.73 L-11.73 -73.78 L-11.58 -73.93 L-11.38 -73.83 L-11.28 -73.93 L-10.83 -73.68 L-10.73 -72.88 L-10.88 -72.73ZM10.82 -72.73 L10.67 -72.88 L10.77 -72.98 L10.77 -73.38 L10.67 -73.48 L11.02 -73.83 L11.42 -73.83 L11.52 -73.93 L11.67 -73.78 L11.57 -73.58 L10.82 -72.73ZM-66.28 -69.73 L-66.43 -69.88 L-66.43 -70.38 L-66.28 -70.53 L-65.68 -70.53 L-65.53 -70.38 L-66.28 -69.73ZM-64.28 -69.53 L-64.73 -69.58 L-64.93 -69.78 L-64.93 -70.18 L-64.68 -70.43 L-63.98 -70.43 L-63.88 -70.53 L-63.43 -69.88 L-63.78 -69.63 L-64.18 -69.63 L-64.28 -69.53ZM70.32 -66.23 L69.52 -66.23 L69.32 -66.43 L68.92 -66.53 L68.47 -66.98 L68.17 -67.48 L68.32 -67.63 L68.82 -67.63 L68.92 -67.73 L71.62 -67.73 L72.32 -68.03 L72.77 -68.58 L72.77 -68.78 L72.87 -68.88 L72.87 -70.18 L73.02 -70.33 L73.22 -70.33 L73.47 -70.08 L73.47 -67.28 L73.37 -67.18 L73.37 -66.88 L72.92 -66.43 L72.72 -66.43 L72.62 -66.33 L70.42 -66.33 L70.32 -66.23ZM-5.58 -67.73 L-6.08 -67.73 L-6.33 -67.98 L-6.33 -68.18 L-6.43 -68.28 L-6.33 -68.38 L-6.33 -68.68 L-5.88 -69.03 L-5.48 -68.93 L-5.23 -68.58 L-5.23 -68.08 L-5.58 -67.73ZM6.02 -67.73 L5.52 -67.73 L5.27 -67.98 L5.27 -68.18 L5.17 -68.28 L5.27 -68.68 L5.72 -69.03 L6.12 -68.93 L6.37 -68.48 L6.37 -68.08 L6.02 -67.73ZM9.72 -64.33 L9.52 -64.33 L9.37 -64.48 L8.37 -67.68 L8.27 -67.78 L8.27 -67.98 L8.52 -68.23 L8.77 -67.88 L9.77 -64.68 L9.87 -64.58 L9.72 -64.33ZM-17.88 -44.33 L-18.03 -44.48 L-18.03 -44.78 L-17.93 -44.88 L-18.03 -44.98 L-18.03 -45.28 L-18.43 -45.78 L-17.78 -46.23 L-17.08 -47.03 L-16.88 -47.03 L-16.58 -47.23 L-16.28 -47.23 L-16.08 -47.33 L-15.93 -47.58 L-16.08 -47.73 L-16.28 -47.73 L-16.38 -47.63 L-16.98 -47.63 L-17.08 -47.53 L-17.48 -47.53 L-17.58 -47.43 L-17.98 -47.43 L-18.28 -47.23 L-18.58 -47.23 L-18.83 -46.98 L-18.73 -46.88 L-19.38 -46.23 L-19.68 -46.13 L-19.83 -46.28 L-19.33 -46.78 L-19.23 -47.08 L-18.83 -47.58 L-19.23 -48.18 L-19.23 -48.58 L-19.13 -48.68 L-19.13 -48.98 L-18.93 -49.38 L-18.93 -49.68 L-18.73 -50.08 L-18.73 -50.38 L-18.53 -50.78 L-18.53 -50.98 L-18.28 -51.33 L-17.88 -51.63 L-17.38 -51.63 L-17.28 -51.73 L-16.68 -51.73 L-16.58 -51.83 L-15.93 -51.88 L-15.93 -52.08 L-15.63 -52.48 L-14.83 -54.08 L-14.83 -54.28 L-14.33 -55.18 L-14.13 -55.88 L-13.93 -56.18 L-13.73 -56.88 L-13.53 -57.18 L-13.53 -57.38 L-13.33 -57.68 L-13.13 -58.38 L-12.73 -59.18 L-12.73 -59.38 L-12.23 -60.68 L-12.23 -60.98 L-11.93 -61.68 L-11.83 -62.28 L-10.63 -63.68 L-10.43 -64.78 L-10.18 -64.93 L-9.93 -64.58 L-9.83 -64.58 L-9.33 -66.18 L-9.23 -66.28 L-9.23 -66.48 L-9.13 -66.58 L-9.13 -66.78 L-9.03 -66.88 L-9.03 -67.08 L-8.93 -67.18 L-8.93 -67.38 L-8.83 -67.48 L-8.83 -67.68 L-8.73 -67.78 L-8.73 -67.98 L-8.58 -68.13 L-8.38 -68.13 L-8.23 -67.98 L-8.83 -66.38 L-8.83 -66.08 L-8.93 -65.98 L-9.33 -64.58 L-9.63 -64.28 L-8.98 -64.03 L-8.48 -64.23 L-8.33 -64.08 L-8.33 -62.98 L-8.53 -62.78 L-8.63 -62.18 L-8.73 -62.08 L-8.33 -61.78 L-8.33 -61.58 L-8.53 -61.28 L-8.63 -60.78 L-8.83 -60.48 L-9.13 -59.48 L-9.33 -59.18 L-9.63 -58.18 L-9.83 -57.88 L-9.73 -57.28 L-9.93 -56.98 L-9.93 -56.78 L-10.33 -55.98 L-10.33 -55.78 L-10.63 -55.28 L-10.63 -55.08 L-11.13 -54.08 L-11.63 -53.58 L-11.93 -52.98 L-11.93 -52.78 L-12.63 -51.48 L-12.63 -51.28 L-12.83 -51.08 L-13.13 -50.38 L-13.28 -50.23 L-13.38 -50.33 L-13.73 -49.98 L-14.93 -48.28 L-15.23 -47.98 L-15.53 -47.38 L-16.83 -45.78 L-16.63 -45.58 L-17.88 -44.33ZM67.12 -64.43 L66.97 -64.68 L67.67 -65.08 L67.67 -65.38 L67.77 -65.48 L67.67 -65.58 L67.67 -65.88 L67.52 -66.13 L66.62 -66.33 L66.37 -66.58 L66.52 -66.73 L68.32 -66.73 L68.47 -66.58 L68.52 -65.63 L68.62 -65.63 L69.02 -66.03 L69.32 -65.83 L69.42 -65.93 L69.57 -65.78 L69.57 -65.38 L69.42 -65.23 L68.22 -64.93 L67.12 -64.43ZM64.22 -64.83 L63.72 -64.83 L63.37 -65.28 L63.47 -65.78 L63.82 -66.13 L64.32 -66.03 L64.57 -65.58 L64.57 -65.18 L64.22 -64.83ZM-67.08 -64.43 L-67.48 -64.63 L-67.68 -64.63 L-67.98 -64.83 L-68.48 -64.93 L-68.78 -65.13 L-69.48 -65.23 L-69.63 -65.38 L-69.63 -65.88 L-69.48 -66.03 L-69.28 -65.83 L-69.08 -66.03 L-68.88 -65.93 L-68.38 -65.33 L-68.18 -65.33 L-67.18 -64.83 L-66.93 -64.58 L-67.08 -64.43ZM-65.18 -64.73 L-65.38 -64.73 L-65.83 -65.28 L-65.73 -65.68 L-65.38 -66.03 L-64.98 -66.03 L-64.63 -65.58 L-64.63 -65.18 L-64.73 -64.98 L-65.18 -64.73ZM63.02 -58.73 L62.77 -58.88 L62.77 -59.08 L62.87 -59.18 L63.07 -60.18 L63.17 -60.28 L63.37 -61.28 L63.87 -62.38 L64.57 -63.18 L64.57 -63.28 L65.52 -64.13 L66.12 -64.53 L66.72 -64.53 L66.87 -64.38 L66.72 -64.23 L66.22 -64.03 L65.52 -63.53 L64.67 -62.68 L64.17 -61.98 L63.67 -60.68 L63.37 -59.18 L63.02 -58.73ZM17.92 -44.43 L17.82 -44.43 L16.67 -45.58 L16.77 -45.78 L16.67 -45.98 L15.47 -47.48 L15.47 -47.68 L15.07 -48.08 L13.57 -50.18 L13.07 -50.48 L11.97 -52.68 L11.97 -52.88 L11.57 -53.68 L11.07 -54.18 L10.67 -54.98 L10.67 -55.18 L10.37 -55.68 L10.37 -55.88 L9.77 -57.18 L9.67 -57.58 L9.87 -57.78 L9.47 -58.58 L9.37 -59.08 L9.17 -59.38 L8.87 -60.38 L8.67 -60.68 L8.67 -60.88 L8.47 -61.18 L8.37 -61.68 L8.27 -61.78 L8.57 -61.98 L8.82 -62.33 L9.02 -62.13 L9.42 -62.03 L9.67 -61.78 L9.77 -61.28 L9.37 -60.98 L9.37 -60.78 L9.57 -60.48 L9.77 -59.78 L9.92 -59.63 L10.32 -59.73 L10.57 -59.48 L10.77 -59.08 L10.77 -58.88 L10.97 -58.58 L11.07 -58.08 L11.37 -57.48 L11.47 -56.98 L11.87 -56.18 L11.97 -55.68 L12.17 -55.38 L12.47 -54.38 L12.67 -54.08 L12.77 -53.58 L12.97 -53.28 L13.07 -52.78 L13.27 -52.48 L13.37 -51.98 L13.52 -51.73 L13.72 -51.73 L13.87 -51.98 L13.27 -53.28 L13.17 -53.78 L12.97 -54.08 L12.57 -55.38 L12.37 -55.68 L11.97 -56.98 L11.77 -57.28 L11.57 -58.08 L11.37 -58.48 L11.37 -58.78 L11.17 -59.18 L11.07 -59.88 L11.37 -60.18 L11.37 -60.38 L11.17 -60.78 L11.07 -61.38 L10.42 -62.43 L9.82 -62.13 L9.67 -62.28 L10.27 -63.18 L10.37 -63.48 L10.62 -63.73 L11.87 -62.18 L12.07 -61.18 L12.57 -59.88 L12.87 -58.78 L13.07 -58.48 L13.07 -58.28 L13.67 -56.98 L13.67 -56.78 L13.87 -56.48 L13.87 -56.28 L14.07 -55.98 L14.07 -55.78 L14.37 -55.28 L14.37 -55.08 L15.87 -51.98 L16.02 -51.83 L16.62 -51.83 L16.72 -51.73 L17.22 -51.73 L17.32 -51.63 L17.92 -51.63 L18.57 -50.88 L18.67 -50.28 L18.87 -49.88 L18.87 -49.58 L19.07 -49.18 L19.07 -48.88 L19.27 -48.48 L19.27 -48.28 L18.97 -47.88 L18.87 -47.48 L19.17 -47.18 L19.47 -46.58 L19.77 -46.28 L19.62 -46.13 L19.42 -46.23 L18.77 -46.88 L18.87 -46.98 L18.62 -47.23 L18.32 -47.23 L17.52 -47.53 L16.42 -47.63 L16.32 -47.73 L15.97 -47.68 L16.02 -47.33 L16.62 -47.23 L16.82 -47.03 L17.02 -47.03 L18.37 -45.78 L18.07 -45.28 L18.07 -44.98 L17.97 -44.88 L18.07 -44.78 L18.07 -44.58 L17.92 -44.43ZM-13.53 -51.68 L-13.43 -52.08 L-13.23 -52.38 L-13.23 -52.58 L-13.03 -52.88 L-12.93 -53.38 L-12.73 -53.68 L-12.63 -54.18 L-12.43 -54.48 L-12.33 -54.98 L-12.13 -55.28 L-12.03 -55.78 L-11.63 -56.58 L-11.53 -57.08 L-11.33 -57.38 L-10.83 -58.98 L-10.38 -59.73 L-9.98 -59.63 L-9.73 -59.88 L-9.73 -60.08 L-9.43 -60.68 L-9.43 -61.08 L-9.73 -61.28 L-9.63 -61.88 L-10.48 -62.23 L-10.83 -61.88 L-10.83 -61.68 L-11.03 -61.48 L-11.13 -60.88 L-11.33 -60.48 L-11.33 -60.08 L-11.13 -59.88 L-11.13 -59.38 L-11.23 -59.28 L-11.23 -58.98 L-11.43 -58.58 L-11.43 -58.28 L-11.73 -57.58 L-11.73 -57.38 L-11.93 -57.08 L-12.03 -56.58 L-12.23 -56.28 L-12.33 -55.78 L-12.53 -55.48 L-12.63 -54.98 L-12.83 -54.68 L-12.93 -54.18 L-13.33 -53.38 L-13.63 -52.38 L-13.83 -51.98 L-14.13 -51.78 L-13.78 -51.63 L-13.53 -51.68ZM17.17 -48.08 L17.82 -48.23 L17.87 -48.38 L17.77 -48.48 L17.97 -48.78 L17.77 -49.28 L17.67 -49.88 L17.57 -49.98 L17.57 -50.28 L17.32 -50.53 L17.12 -50.53 L17.02 -50.63 L16.42 -50.63 L16.32 -50.73 L15.72 -50.73 L15.52 -50.83 L15.47 -50.28 L15.62 -50.13 L15.82 -50.43 L15.97 -50.28 L16.17 -49.28 L16.47 -48.98 L16.37 -48.78 L16.67 -48.58 L16.37 -48.18 L16.82 -48.13 L16.92 -48.03 L17.17 -48.08ZM-16.93 -48.08 L-16.48 -48.13 L-16.33 -48.28 L-16.63 -48.58 L-16.43 -48.78 L-16.53 -48.88 L-16.53 -49.18 L-16.03 -49.88 L-15.93 -50.48 L-15.83 -50.58 L-15.88 -50.73 L-16.98 -50.63 L-17.08 -50.53 L-17.38 -50.53 L-17.53 -50.38 L-17.63 -49.78 L-17.83 -49.38 L-17.83 -49.08 L-18.03 -48.68 L-17.73 -48.48 L-17.83 -48.38 L-17.78 -48.23 L-17.28 -48.13 L-17.18 -48.03 L-17.08 -48.13 L-16.98 -48.03 L-16.93 -48.08ZM-23.58 -41.33 L-24.73 -42.78 L-22.08 -44.43 L-21.08 -45.23 L-20.93 -45.08 L-20.93 -44.88 L-21.03 -44.78 L-20.93 -44.68 L-20.83 -44.18 L-20.13 -43.48 L-20.98 -42.83 L-21.28 -42.73 L-21.48 -42.53 L-21.78 -42.43 L-21.98 -42.23 L-23.58 -41.33ZM23.52 -41.33 L22.82 -41.83 L22.62 -41.83 L22.42 -42.03 L22.12 -42.13 L20.07 -43.48 L20.77 -44.18 L20.87 -44.68 L20.97 -44.78 L20.87 -44.88 L20.87 -45.08 L21.02 -45.23 L21.12 -45.23 L21.92 -44.53 L23.12 -43.73 L23.42 -43.63 L23.92 -43.23 L24.42 -43.03 L24.67 -42.78 L24.47 -42.38 L23.52 -41.33Z","tape":"","pieces":[{"draw":true,"pts":[[-68.9,-77.07,19.35],[-68.87,-77.66,19.92],[-68.8,-77.84,20.62],[-67.45,-78.69,22.03],[-65.84,-79.5,23.11],[-65.28,-79.7,23.41],[-63.72,-80.08,23.98],[-60.97,-80.61,24.67],[-55.62,-81.3,25.96],[-49.24,-81.89,27.24],[-43.45,-82.21,27.01],[-39.25,-82.31,27.61],[-36.65,-82.3,29.17],[-31.66,-82.16,29.69],[-25.47,-81.81,30.18],[-19.89,-81.32,30.43],[-17.52,-80.92,31.28],[-15.22,-80.24,30.57],[-13.92,-79.71,30.63],[-11.09,-78.23,29.54],[-7.32,-75.95,29.76],[-6.57,-75.69,29.82],[-5.97,-75.65,29.82],[-2.79,-75.93,29.82],[0.01,-76.01,29.82],[2.81,-75.93,29.83],[6.2,-75.65,29.82],[6.79,-75.74,29.8],[7.35,-75.96,29.76],[11.11,-78.24,29.53],[13.95,-79.72,30.63],[15.24,-80.25,30.57],[17.55,-80.92,31.21],[19.91,-81.32,30.43],[27.29,-81.93,30.04],[33.28,-82.22,29.54],[39.08,-82.31,28.86],[45.68,-82.11,26.64],[50.86,-81.77,26.94],[57.03,-81.14,25.62],[61.78,-80.47,24.45],[64.52,-79.9,23.74],[65.86,-79.49,23.15],[67.47,-78.68,22.05],[68.82,-77.82,20.25],[68.92,-77.24,19.32],[68.89,-77.05,19.35]]},{"draw":false,"pts":[[68.89,-77.05],[73.16,-74.78]]},{"draw":true,"pts":[[73.16,-74.78,19.18],[73.05,-75.75,19.07],[72.91,-76.11,19.02],[72.51,-76.52,18.95],[72.17,-76.7,18.93],[71.79,-76.79,18.93],[70.44,-76.81,18.9],[69.4,-76.34,19.18],[68.89,-77.05,19.35],[68.73,-76.94,19.35],[67.53,-76.94,18.76],[66.78,-76.69,18.81],[66.45,-76.46,18.85],[66.06,-76.01,18.94],[65.82,-75.46,19.03],[65.74,-74.87,19.13],[65.74,-68.87,20.27],[65.8,-68.47,20.27],[66.16,-67.76,20.38],[66.76,-67.24,20.47],[67.52,-66.99,22.28],[68.51,-66.94,20.96]]},{"draw":false,"pts":[[68.51,-66.94],[73.08,-70.02]]},{"draw":true,"pts":[[73.08,-70.02,20.1],[73.16,-69.43,20.2],[73.1,-68.44,20.36],[72.97,-67.86,20.47],[72.65,-67.37,20.55],[72.31,-67.18,20.57],[71.92,-67.09,20.57],[70.32,-67.04,20.49],[69.96,-67.15,20.49],[69.46,-67.46,20.44],[69.08,-67.58,20.42],[68.51,-66.94,20.96],[68.62,-66.78,20.91],[68.51,-66.4,21.14],[68.53,-65.82,21.25],[68.38,-65.69,21.43],[67.08,-65.18,22.99],[66.2,-64.71,23.78],[64.75,-63.64,24.22],[63.94,-62.76,24.45],[63.5,-62.09,24.58],[63.2,-61.35,24.66],[62.73,-59.61,24.82],[62.64,-59.44,24.82],[62.45,-59.39,24.53],[61.85,-59.4,24.7],[61.71,-59.54,24.72],[61.71,-59.74,24.72],[62.28,-63.09,24.5],[62.68,-65.86,24.28],[62.75,-67.06,24.22],[62.68,-68.06,24.16],[62.48,-69.04,24.16],[61.61,-71.91,24.2],[61.16,-73.02,24.25],[60.71,-73.91,24.27],[59.7,-75.4,24.39],[59.18,-76.01,24.46],[58.16,-76.96,24.63],[56.6,-77.32,24.97],[54.81,-78.2,25.3],[53.48,-78.62,25.55],[51.9,-78.89,25.86],[45.91,-79.29,26.99],[38.52,-79.48,28.1],[34.32,-79.45,28.59],[30.32,-79.32,28.98],[25.33,-79.03,29.34],[20.94,-78.65,29.53],[19.96,-78.49,29.57],[19.19,-78.26,29.61],[17.03,-77.23,29.75],[15.63,-77.11,29.76],[15.24,-77.02,29.77],[12.56,-75.28,29.9],[11.79,-74.65,29.94],[10.95,-73.78,30.0],[10.16,-72.64,30.06],[9.63,-71.56,30.13],[9.33,-70.6,30.2],[9.08,-69.23,30.28],[9.06,-68.03,30.67],[9.25,-66.64,30.82],[9.99,-63.53,30.59],[10.07,-63.35,30.59],[11.18,-61.94,30.67],[12.3,-58.51,30.73],[13.79,-54.8,30.74],[14.72,-52.81,30.7],[15.51,-51.42,30.65],[16.02,-51.13,30.7],[16.09,-50.95,30.6],[16.04,-50.55,29.82],[16.1,-50.36,29.74],[16.68,-49.32,25.43],[17.37,-48.34,27.58],[17.68,-48.08,28.21],[18.06,-48.0,29.12],[18.18,-47.84,29.19],[18.18,-47.45,28.84],[18.24,-47.26,28.67],[19.77,-45.4,30.29],[21.0,-44.38,30.19],[22.13,-43.57,30.09],[22.19,-43.38,30.07],[22.1,-43.21,30.06],[21.92,-43.15,30.06],[20.18,-44.14,30.19],[19.99,-44.16,30.19],[19.4,-44.02,30.18],[19.23,-44.1,30.19],[18.32,-44.89,30.27],[17.61,-45.59,30.3],[17.41,-46.14,29.81],[13.94,-50.78,29.68],[13.51,-51.18,30.38],[12.78,-52.6,30.65],[12.22,-53.88,30.67],[11.6,-54.66,30.67],[10.53,-57.25,30.67],[10.53,-57.83,30.66],[9.17,-61.38,30.59],[9.39,-61.92,30.59],[9.39,-62.12,30.59],[9.02,-63.26,30.55],[9.04,-63.86,30.53],[8.96,-64.25,30.51],[8.81,-64.62,30.5],[8.47,-65.12,30.46],[8.05,-65.54,30.42],[7.04,-66.19,30.34],[5.61,-66.89,30.43],[4.48,-67.32,30.5],[2.55,-67.82,30.58],[1.36,-67.99,30.6],[-0.04,-68.06,30.6],[-1.24,-68.01,30.6],[-2.62,-67.81,30.58],[-4.56,-67.3,30.49],[-5.49,-66.94,30.44],[-7.11,-66.15,30.34],[-7.79,-65.74,30.4],[-8.39,-65.21,30.45],[-8.75,-64.73,30.49],[-8.98,-64.18,30.52],[-9.04,-63.78,30.53],[-9.03,-63.19,30.55],[-9.39,-62.05,30.59],[-9.37,-61.85,30.59],[-9.18,-61.5,30.58],[-9.19,-61.31,30.59],[-10.49,-57.95,30.66],[-10.54,-57.76,30.67],[-10.5,-57.36,30.69],[-10.56,-57.18,30.69],[-11.63,-54.59,30.67],[-12.16,-53.99,30.67],[-12.81,-52.53,30.65],[-13.54,-51.11,30.28],[-13.99,-50.72,29.57],[-17.34,-46.24,29.64],[-17.45,-46.08,29.98],[-17.54,-45.69,30.32],[-18.23,-44.97,30.28],[-19.29,-44.05,30.19],[-19.48,-44.03,30.18],[-20.06,-44.16,30.19],[-20.26,-44.12,30.18],[-21.8,-43.2,30.07],[-21.99,-43.14,30.06],[-22.16,-43.23,30.06],[-22.22,-43.41,30.07],[-22.12,-43.58,30.09],[-20.83,-44.52,30.2],[-19.75,-45.42,30.29],[-18.24,-47.28,28.71],[-18.16,-47.86,29.16],[-18.02,-47.99,29.09],[-17.63,-48.08,28.19],[-17.35,-48.36,27.56],[-16.65,-49.34,25.46],[-16.07,-50.39,29.72],[-16.03,-50.58,29.79],[-16.08,-50.97,30.53],[-15.99,-51.15,30.68],[-15.63,-51.31,30.66],[-15.48,-51.45,30.66],[-14.61,-53.02,30.7],[-13.7,-55.02,30.74],[-12.29,-58.55,30.73],[-11.17,-61.97,30.67],[-10.17,-63.22,30.6],[-9.98,-63.57,30.58],[-9.24,-66.68,30.83],[-9.06,-68.07,30.35],[-9.08,-69.27,30.27],[-9.24,-70.25,30.21],[-9.64,-71.59,30.14],[-10.28,-72.84,30.05],[-10.85,-73.66,30.0],[-11.66,-74.54,29.95],[-12.59,-75.3,29.9],[-15.28,-77.04,29.75],[-17.06,-77.24,29.74],[-18.67,-78.04,29.64],[-19.99,-78.5,29.57],[-20.98,-78.65,29.53],[-25.37,-79.03,29.34],[-32.36,-79.4,28.79],[-38.55,-79.48,28.09],[-44.55,-79.35,27.21],[-50.54,-79.01,26.13],[-51.94,-78.89,25.85],[-53.32,-78.67,25.59],[-54.85,-78.19,25.29],[-55.75,-77.77,25.12],[-56.45,-77.37,25.0],[-58.19,-76.94,24.62],[-59.07,-76.12,24.49],[-59.6,-75.53,24.42],[-60.2,-74.73,24.34],[-60.73,-73.88,24.26],[-61.18,-72.99,24.23],[-61.55,-72.06,24.2],[-62.45,-69.2,24.17],[-62.68,-68.02,24.18],[-62.75,-67.02,24.21],[-62.68,-65.82,24.3],[-61.7,-59.7,24.74],[-61.73,-59.51,24.71],[-61.89,-59.39,24.68],[-62.09,-59.38,24.63],[-62.49,-59.39,24.51],[-62.66,-59.47,24.83],[-63.21,-61.39,24.67],[-63.52,-62.12,24.57],[-63.96,-62.79,24.43],[-64.78,-63.67,24.2],[-66.23,-64.73,23.8],[-67.12,-65.2,23.0],[-68.42,-65.7,21.5],[-68.55,-65.85,21.14],[-68.5,-66.24,21.24],[-68.63,-66.81,20.81],[-68.52,-66.97,21.11],[-67.35,-67.26,22.19],[-66.63,-67.6,22.14],[-66.07,-68.16,22.03],[-65.76,-68.89,21.91],[-65.74,-74.89,20.5],[-65.82,-75.48,20.71],[-66.08,-76.03,20.66],[-66.47,-76.47,20.57],[-66.8,-76.7,20.54],[-67.56,-76.94,20.45],[-68.76,-76.94,19.35],[-68.9,-77.07,19.35],[-69.44,-76.34,19.17],[-70.49,-76.82,18.91],[-71.67,-76.8,18.9],[-72.23,-76.67,18.91],[-72.72,-76.35,18.97],[-72.95,-76.04,19.02],[-73.07,-75.67,19.09],[-73.14,-75.1,19.2],[-73.16,-69.1,20.25],[-73.01,-67.93,20.45],[-72.7,-67.44,20.54],[-72.21,-67.15,20.59],[-71.62,-67.08,20.6],[-70.24,-67.07,20.59],[-69.2,-67.58,20.52],[-68.52,-66.97,21.11]]}],"lenMM":505.2,"travelMM":10.4,"segs":3,"pts":322,"sec":20.3,"speed":25.0},"speakerL":{"no":2,"name":"L 스피커","cad":"AG_BRACKET_SPK_UPPER_L + L01603F-001 + AG_TAPE_SPEAKER","bbox":[-27.04,-11.29,-13.32,10.33],"badge":[-20,17.5],"label":[-24,-19],"outline":"M-27.04 10.08 L-26.81 10.08 L-26.67 10.33 L-25.68 10.20 L-25.55 10.09 L-23.48 9.83 L-23.32 9.90 L-13.58 8.68 L-13.56 8.48 L-13.32 8.44 L-16.22 -11.27 L-16.44 -11.25 L-16.47 -11.29 L-23.52 -10.69 L-23.62 -10.63 L-24.70 -5.65 L-25.48 -1.27 L-26.22 3.59ZM-22.96 6.44 L-23.12 6.01 L-23.18 5.50 L-23.18 -3.50 L-23.14 -3.91 L-23.03 -4.28 L-22.76 -4.78 L-22.37 -5.19 L-22.10 -4.91 L-21.74 -4.77 L-21.00 -4.88 L-19.00 -4.88 L-18.43 -4.76 L-18.10 -4.54 L-17.84 -4.25 L-17.68 -3.89 L-17.62 -3.50 L-17.62 5.50 L-17.74 6.07 L-17.96 6.40 L-18.25 6.66 L-18.61 6.82 L-19.00 6.88 L-21.19 6.87 L-21.73 6.67 L-22.13 6.36Z","coarse":"M-27.04 10.08 L-26.81 10.08 L-26.67 10.33 L-13.58 8.68 L-13.56 8.48 L-13.32 8.44 L-16.22 -11.27 L-23.62 -10.63 L-25.48 -1.27ZM-22.96 6.44 L-23.18 5.50 L-23.18 -3.50 L-23.03 -4.28 L-22.37 -5.19 L-21.74 -4.77 L-19.00 -4.88 L-18.43 -4.76 L-17.84 -4.25 L-17.62 -3.50 L-17.62 5.50 L-17.74 6.07 L-18.25 6.66 L-19.00 6.88 L-21.19 6.87 L-22.13 6.36Z","features":"M-23.25 -3.50 L-23.25 5.50 L-23.23 5.82 L-23.05 6.43 L-22.89 6.72 L-22.47 7.20 L-21.93 7.55 L-21.63 7.66 L-21.00 7.75 L-19.00 7.75 L-18.68 7.73 L-18.07 7.55 L-17.53 7.20 L-17.11 6.72 L-16.84 6.13 L-16.77 5.82 L-16.75 -3.50 L-16.77 -3.82 L-16.95 -4.43 L-17.30 -4.97 L-17.53 -5.20 L-17.78 -5.39 L-18.37 -5.66 L-19.00 -5.75 L-21.32 -5.73 L-21.93 -5.55 L-22.47 -5.20 L-22.70 -4.97 L-23.05 -4.43 L-23.16 -4.13Z","tape":"M-22.90 -3.77 L-22.91 5.50 L-22.89 5.78 L-22.73 6.30 L-22.44 6.76 L-22.24 6.95 L-21.78 7.25 L-21.26 7.40 L-18.99 7.42 L-18.45 7.34 L-18.19 7.24 L-17.73 6.95 L-17.37 6.53 L-17.15 6.04 L-17.09 5.77 L-17.08 -3.50 L-17.10 -3.78 L-17.26 -4.30 L-17.55 -4.76 L-17.74 -4.95 L-18.20 -5.25 L-18.46 -5.34 L-19.00 -5.42 L-21.28 -5.40 L-21.80 -5.24 L-22.26 -4.95 L-22.45 -4.75 L-22.75 -4.29ZM-21.28 6.11 L-21.51 5.91 L-21.67 5.66 L-21.75 5.38 L-21.76 5.23 L-21.76 -3.37 L-21.68 -3.66 L-21.52 -3.91 L-21.29 -4.11 L-21.02 -4.23 L-20.73 -4.27 L-19.13 -4.27 L-18.98 -4.23 L-18.71 -4.11 L-18.48 -3.92 L-18.32 -3.66 L-18.24 -3.38 L-18.23 5.37 L-18.31 5.66 L-18.47 5.91 L-18.70 6.11 L-18.97 6.23 L-19.26 6.27 L-20.71 6.27 L-21.01 6.23Z","pieces":[{"draw":true,"pts":[[-22.32,-3.69,30.55],[-22.33,5.48,30.55],[-22.27,5.88,30.55],[-22.11,6.22,30.55],[-21.86,6.51,30.55],[-21.54,6.71,30.55],[-21.36,6.78,30.55],[-20.97,6.84,30.55],[-19.01,6.83,30.55],[-18.61,6.78,30.55],[-18.27,6.62,30.55],[-17.98,6.37,30.55],[-17.77,6.05,30.55],[-17.67,5.69,30.55],[-17.66,-3.48,30.55],[-17.72,-3.88,30.55],[-17.88,-4.22,30.55],[-18.13,-4.51,30.55],[-18.45,-4.72,30.55],[-18.63,-4.78,30.55],[-19.02,-4.84,30.55],[-20.98,-4.84,30.55],[-21.38,-4.78,30.55],[-21.72,-4.62,30.55],[-21.88,-4.51,30.55],[-22.12,-4.22,30.55],[-22.28,-3.87,30.55],[-22.32,-3.69,30.55]]}],"lenMM":30.4,"travelMM":0.0,"segs":1,"pts":28,"sec":3.0,"speed":10.0},"speakerR":{"no":3,"name":"R 스피커","cad":"AG_BRACKET_SPK_UPPER + L01603F-001 + AG_TAPE_SPEAKER","bbox":[13.32,-11.29,27.04,10.33],"badge":[20,17.5],"label":[24,-19],"outline":"M13.32 8.44 L13.56 8.47 L13.58 8.68 L19.51 9.42 L19.51 8.82 L23.19 9.28 L23.19 9.89 L26.67 10.33 L26.81 10.08 L27.04 10.08 L26.22 3.59 L25.30 -2.35 L24.64 -5.94 L23.62 -10.63 L23.52 -10.69 L16.47 -11.29 L16.44 -11.25 L16.22 -11.27ZM21.00 -4.88 L21.64 -4.77 L21.93 -4.81 L22.11 -4.91 L22.37 -5.19 L22.69 -4.87 L22.89 -4.59 L23.14 -3.91 L23.18 -3.50 L23.18 5.50 L23.12 6.01 L22.96 6.44 L22.13 6.36 L21.74 6.67 L21.19 6.87 L19.00 6.88 L18.61 6.82 L18.25 6.66 L17.96 6.40 L17.75 6.07 L17.63 5.70 L17.62 -3.50 L17.68 -3.89 L17.96 -4.40 L18.25 -4.66 L18.61 -4.82 L19.00 -4.88Z","coarse":"M13.32 8.44 L13.56 8.47 L13.58 8.68 L19.51 9.42 L19.51 8.82 L23.19 9.28 L23.19 9.89 L26.67 10.33 L26.81 10.08 L27.04 10.08 L25.30 -2.35 L24.64 -5.94 L23.52 -10.69 L16.22 -11.27ZM18.61 -4.82 L21.93 -4.81 L22.37 -5.19 L22.89 -4.59 L23.14 -3.91 L23.12 6.01 L22.96 6.44 L22.13 6.36 L21.19 6.87 L18.61 6.82 L17.96 6.40 L17.63 5.70 L17.68 -3.89 L17.96 -4.40Z","features":"M16.75 5.50 L16.84 6.13 L17.11 6.72 L17.30 6.97 L17.78 7.39 L18.37 7.66 L18.68 7.73 L21.00 7.75 L21.63 7.66 L21.93 7.55 L22.47 7.20 L22.70 6.97 L23.05 6.43 L23.23 5.82 L23.25 5.50 L23.23 -3.82 L23.05 -4.43 L22.89 -4.72 L22.47 -5.20 L21.93 -5.55 L21.32 -5.73 L21.00 -5.75 L19.00 -5.75 L18.37 -5.66 L18.07 -5.55 L17.53 -5.20 L17.30 -4.97 L16.95 -4.43 L16.77 -3.82 L16.75 -3.50Z","tape":"M17.08 5.50 L17.16 6.04 L17.38 6.54 L17.55 6.76 L17.74 6.95 L18.20 7.25 L18.73 7.40 L21.00 7.42 L21.54 7.34 L21.80 7.25 L22.26 6.95 L22.45 6.76 L22.75 6.30 L22.90 5.77 L22.92 5.50 L22.90 -3.77 L22.84 -4.04 L22.61 -4.54 L22.26 -4.95 L21.80 -5.25 L21.54 -5.34 L21.00 -5.42 L18.73 -5.40 L18.20 -5.25 L17.74 -4.95 L17.55 -4.76 L17.25 -4.30 L17.10 -3.77 L17.08 -3.50ZM18.24 -3.37 L18.32 -3.66 L18.39 -3.79 L18.59 -4.02 L18.84 -4.18 L18.98 -4.23 L19.27 -4.27 L20.72 -4.28 L21.02 -4.23 L21.16 -4.18 L21.41 -4.02 L21.61 -3.79 L21.73 -3.52 L21.77 -3.23 L21.76 5.37 L21.68 5.66 L21.52 5.91 L21.29 6.11 L21.02 6.23 L20.73 6.27 L19.28 6.28 L18.98 6.23 L18.71 6.11 L18.48 5.91 L18.39 5.79 L18.27 5.52 L18.23 5.23Z","pieces":[{"draw":true,"pts":[[17.68,-3.69,30.55],[17.66,5.48,30.55],[17.72,5.88,30.55],[17.88,6.22,30.55],[18.13,6.51,30.55],[18.45,6.71,30.55],[18.62,6.78,30.55],[19.02,6.84,30.55],[20.98,6.84,30.55],[21.38,6.78,30.55],[21.72,6.62,30.55],[22.01,6.37,30.55],[22.21,6.05,30.55],[22.32,5.69,30.55],[22.34,-3.48,30.55],[22.28,-3.88,30.55],[22.12,-4.22,30.55],[21.87,-4.51,30.55],[21.55,-4.71,30.55],[21.38,-4.78,30.55],[20.98,-4.84,30.55],[19.02,-4.84,30.55],[18.62,-4.78,30.55],[18.45,-4.71,30.55],[18.13,-4.51,30.55],[17.88,-4.22,30.55],[17.72,-3.88,30.55],[17.68,-3.69,30.55]]}],"lenMM":30.4,"travelMM":0.0,"segs":1,"pts":28,"sec":3.0,"speed":10.0},"templeL":{"no":4,"name":"L 안경다리","cad":"AG_TEMPLE_LOWER_LEFT","bbox":[-74.03,-50.29,-37.35,83.94],"badge":[-46.5,-10],"label":[-57,93],"outline":"M-74.03 81.00 L-73.92 81.71 L-73.61 82.26 L-72.15 83.48 L-71.69 83.76 L-71.29 83.89 L-70.77 83.94 L-70.20 83.85 L-69.63 83.56 L-62.19 78.09 L-61.06 77.19 L-59.64 75.77 L-58.13 73.78 L-46.81 57.70 L-45.51 55.19 L-44.34 52.30 L-43.23 48.80 L-42.55 46.11 L-41.98 43.38 L-41.31 39.12 L-41.09 37.18 L-40.54 28.63 L-39.43 8.47 L-38.59 -9.95 L-37.84 -31.06 L-37.35 -50.24 L-37.71 -50.24 L-37.75 -50.29 L-39.93 -50.18 L-49.94 -50.19 L-50.35 -50.13 L-50.36 -46.96 L-54.61 -3.07 L-55.18 3.36 L-55.24 6.71 L-55.05 10.28 L-54.65 13.58 L-54.02 16.85 L-51.92 25.80 L-50.88 29.68 L-48.67 37.07 L-48.27 39.00 L-47.96 41.98 L-48.00 43.70 L-48.25 45.36 L-48.72 47.05 L-49.38 48.65 L-50.18 50.13 L-51.10 51.52 L-52.69 53.50 L-66.46 67.78 L-67.72 69.13 L-68.84 70.59 L-69.77 72.18 L-73.84 80.23Z","coarse":"M-74.03 81.00 L-73.61 82.26 L-72.15 83.48 L-71.29 83.89 L-70.20 83.85 L-62.19 78.09 L-59.64 75.77 L-46.81 57.70 L-44.34 52.30 L-43.23 48.80 L-41.31 39.12 L-40.54 28.63 L-38.59 -9.95 L-37.35 -50.24 L-50.35 -50.13 L-50.36 -46.96 L-54.61 -3.07 L-55.24 6.71 L-55.05 10.28 L-54.02 16.85 L-51.92 25.80 L-48.27 39.00 L-48.00 43.70 L-48.72 47.05 L-50.18 50.13 L-52.69 53.50 L-66.46 67.78 L-68.84 70.59Z","features":"M-70.03 83.36 L-70.13 83.26 L-70.83 83.16 L-70.98 83.01 L-70.83 82.86 L-70.43 82.86 L-69.93 82.56 L-68.03 81.06 L-67.63 80.86 L-65.03 78.86 L-64.63 78.66 L-63.93 78.06 L-62.23 76.86 L-60.68 75.41 L-60.28 74.81 L-59.88 74.41 L-58.88 72.91 L-58.58 72.61 L-58.18 71.91 L-57.88 71.61 L-56.98 70.21 L-56.18 69.21 L-55.08 67.51 L-54.78 67.21 L-53.58 65.41 L-53.28 65.11 L-53.08 64.71 L-51.28 62.31 L-50.88 61.61 L-50.58 61.31 L-50.38 60.91 L-49.08 59.21 L-48.68 58.51 L-47.98 57.61 L-47.78 57.11 L-47.58 56.91 L-47.28 56.31 L-47.28 56.01 L-46.98 55.51 L-47.08 55.41 L-46.88 55.11 L-46.98 55.01 L-46.98 54.71 L-46.83 54.56 L-46.73 54.66 L-46.68 54.61 L-46.88 54.41 L-45.98 52.51 L-45.88 52.01 L-45.28 50.71 L-45.28 50.51 L-45.08 50.21 L-44.78 49.11 L-44.48 48.61 L-44.48 48.41 L-44.28 48.01 L-43.98 47.61 L-43.88 46.91 L-43.78 46.81 L-43.68 46.11 L-43.58 46.01 L-43.58 45.61 L-43.48 45.51 L-43.48 45.21 L-43.28 44.71 L-43.28 44.31 L-43.18 44.21 L-43.18 43.81 L-43.08 43.71 L-43.08 43.31 L-42.98 43.21 L-42.98 42.81 L-42.88 42.71 L-42.78 41.61 L-42.68 41.51 L-42.78 41.41 L-42.88 40.41 L-42.98 40.31 L-42.98 39.21 L-42.88 39.11 L-42.78 38.21 L-42.48 37.71 L-42.48 37.51 L-42.28 37.21 L-42.28 36.81 L-42.18 36.71 L-42.18 32.81 L-41.78 32.51 L-41.78 32.01 L-42.18 31.41 L-42.18 29.01 L-42.08 28.91 L-42.08 28.41 L-41.88 27.91 L-41.98 27.81 L-42.08 26.61 L-41.98 26.51 L-41.98 25.71 L-41.88 25.61 L-41.88 25.21 L-41.78 25.11 L-41.78 24.71 L-41.68 24.61 L-41.68 24.21 L-41.58 24.11 L-41.58 22.51 L-41.48 22.41 L-41.48 21.51 L-41.38 21.41 L-41.38 20.81 L-41.28 20.71 L-41.28 20.11 L-41.18 20.01 L-41.18 18.91 L-40.98 18.41 L-40.98 16.61 L-40.88 16.51 L-40.98 15.51 L-40.78 15.21 L-40.83 14.96 L-41.33 14.76 L-41.58 14.51 L-41.48 14.41 L-41.38 13.61 L-41.28 13.51 L-41.28 13.11 L-41.08 12.61 L-41.08 10.21 L-41.23 9.96 L-52.13 9.96 L-52.28 9.81 L-51.98 9.61 L-52.08 9.51 L-51.83 9.16 L-51.48 9.11 L-51.48 8.61 L-51.33 8.46 L-50.73 8.46 L-50.58 8.61 L-50.53 9.16 L-48.98 9.11 L-48.98 5.61 L-48.83 5.46 L-48.53 5.46 L-48.08 5.81 L-48.03 6.96 L-46.13 7.06 L-45.93 7.36 L-44.83 7.36 L-44.43 6.96 L-43.98 6.91 L-43.98 5.81 L-43.33 5.06 L-42.73 4.76 L-42.48 5.11 L-42.63 5.26 L-43.08 5.31 L-43.08 6.91 L-42.13 6.96 L-41.98 7.11 L-42.08 7.21 L-42.03 7.26 L-41.73 7.26 L-41.43 7.56 L-41.18 7.21 L-41.18 6.91 L-40.98 6.71 L-41.18 6.41 L-41.08 6.31 L-41.08 4.61 L-40.98 4.51 L-40.88 1.81 L-40.78 1.71 L-40.88 1.21 L-40.78 1.11 L-40.78 -1.89 L-40.68 -1.99 L-40.58 -9.69 L-40.48 -9.79 L-40.48 -12.49 L-40.38 -12.59 L-40.38 -14.99 L-40.28 -15.09 L-40.28 -17.49 L-40.18 -17.59 L-40.18 -19.59 L-40.08 -19.69 L-40.08 -23.49 L-39.98 -23.59 L-39.98 -26.19 L-39.88 -26.29 L-39.88 -28.79 L-39.78 -28.89 L-39.68 -34.09 L-39.58 -34.19 L-39.58 -36.89 L-39.48 -36.99 L-39.38 -43.09 L-39.28 -43.19 L-39.28 -43.99 L-39.78 -44.39 L-39.78 -44.79 L-39.08 -45.99 L-39.08 -47.29 L-40.83 -47.34 L-40.98 -47.49 L-40.98 -48.29 L-40.83 -48.44 L-38.73 -48.44 L-38.78 -48.79 L-39.08 -49.09 L-39.08 -50.09 L-38.93 -50.24 L-37.73 -50.34 L-37.38 -50.09 L-37.38 -46.19 L-37.48 -46.09 L-37.48 -41.99 L-37.58 -41.89 L-37.58 -38.09 L-37.68 -37.99 L-37.78 -30.99 L-37.88 -30.89 L-37.88 -27.99 L-37.98 -27.89 L-38.08 -21.89 L-38.18 -21.79 L-38.18 -19.19 L-38.28 -19.09 L-38.28 -16.59 L-38.38 -16.49 L-38.38 -13.89 L-38.48 -13.79 L-38.48 -11.29 L-38.58 -11.19 L-38.68 -6.39 L-38.78 -6.29 L-38.88 -1.99 L-38.98 -1.89 L-38.98 0.21 L-39.08 0.31 L-39.08 2.31 L-39.18 2.41 L-39.18 4.41 L-39.28 4.51 L-39.28 6.51 L-39.38 6.61 L-39.38 8.51 L-39.48 8.61 L-39.48 10.51 L-39.58 10.61 L-39.58 12.41 L-39.68 12.51 L-39.68 14.31 L-39.78 14.41 L-39.88 18.11 L-39.98 18.21 L-40.08 21.81 L-40.18 21.91 L-40.18 23.51 L-40.28 23.61 L-40.28 25.21 L-40.38 25.31 L-40.38 27.01 L-40.48 27.11 L-40.48 28.61 L-40.58 28.71 L-40.58 30.21 L-40.68 30.31 L-40.68 31.91 L-40.78 32.01 L-40.88 35.01 L-41.03 35.16 L-41.23 34.86 L-41.28 35.31 L-41.38 35.41 L-41.38 36.71 L-41.48 36.81 L-41.48 37.81 L-41.58 37.91 L-41.68 39.41 L-41.78 39.51 L-41.78 40.11 L-41.88 40.21 L-41.88 40.71 L-41.98 40.81 L-41.98 41.31 L-42.08 41.41 L-42.08 41.91 L-42.18 42.01 L-42.18 42.51 L-42.28 42.61 L-42.28 43.11 L-42.38 43.21 L-42.38 43.61 L-42.48 43.71 L-42.48 44.11 L-42.58 44.21 L-42.58 44.61 L-42.68 44.71 L-42.68 45.11 L-42.88 45.61 L-42.88 46.01 L-43.08 46.51 L-43.08 46.81 L-43.18 46.91 L-43.28 47.61 L-43.38 47.71 L-43.58 48.81 L-43.88 49.51 L-43.88 49.81 L-44.48 51.41 L-44.78 52.51 L-44.98 52.81 L-45.28 53.81 L-45.68 54.51 L-45.68 54.71 L-46.88 57.11 L-48.48 59.51 L-49.08 60.21 L-49.48 60.91 L-50.78 62.61 L-51.18 63.31 L-51.98 64.31 L-53.18 66.11 L-53.48 66.41 L-53.88 67.11 L-54.18 67.41 L-54.58 68.11 L-55.88 69.81 L-56.28 70.51 L-56.58 70.81 L-56.98 71.51 L-57.78 72.51 L-58.68 73.91 L-59.58 75.11 L-60.08 75.61 L-60.08 75.71 L-61.73 77.26 L-70.03 83.36ZM-45.63 -47.34 L-49.13 -47.34 L-49.28 -47.49 L-49.33 -48.14 L-49.83 -47.64 L-49.98 -47.79 L-49.98 -49.49 L-50.03 -49.54 L-50.23 -49.34 L-50.38 -49.49 L-50.38 -49.99 L-49.93 -50.24 L-49.33 -50.24 L-49.18 -50.09 L-49.38 -49.79 L-49.33 -48.34 L-49.23 -48.44 L-45.63 -48.44 L-45.48 -48.29 L-45.48 -47.49 L-45.63 -47.34ZM-71.33 83.06 L-71.43 82.96 L-72.43 82.76 L-72.83 82.36 L-72.93 82.36 L-73.58 81.61 L-73.68 80.71 L-71.48 76.41 L-71.53 76.36 L-71.83 76.76 L-71.98 76.51 L-69.88 72.31 L-69.68 72.11 L-69.08 70.91 L-67.98 69.41 L-67.38 68.81 L-67.38 68.71 L-53.38 54.31 L-53.38 54.21 L-52.48 53.31 L-52.48 53.21 L-51.58 52.21 L-51.38 51.81 L-50.78 51.11 L-50.48 50.51 L-50.08 50.01 L-49.78 49.31 L-49.58 49.11 L-49.28 48.51 L-49.28 48.31 L-48.98 47.81 L-48.98 47.61 L-48.78 47.31 L-48.78 47.11 L-48.48 46.41 L-48.48 46.11 L-48.28 45.61 L-48.28 45.21 L-48.18 45.11 L-48.18 44.71 L-48.08 44.61 L-48.08 43.91 L-47.98 43.81 L-47.98 40.81 L-48.08 40.71 L-48.08 39.91 L-48.18 39.81 L-48.28 38.71 L-48.38 38.61 L-48.38 38.21 L-48.58 37.71 L-48.68 36.91 L-48.78 36.81 L-48.88 36.21 L-49.08 35.81 L-49.08 35.51 L-49.28 35.11 L-49.28 34.81 L-49.68 33.81 L-49.68 33.51 L-50.08 32.51 L-50.08 32.21 L-50.28 31.81 L-50.38 31.21 L-50.48 31.11 L-50.58 30.61 L-50.68 30.51 L-50.68 30.21 L-50.88 29.81 L-50.73 29.56 L-50.48 29.51 L-50.88 28.41 L-51.08 27.31 L-51.28 26.91 L-51.38 26.21 L-51.48 26.11 L-51.58 25.41 L-51.68 25.31 L-51.68 25.01 L-51.88 24.51 L-51.88 24.21 L-51.98 24.11 L-51.98 23.81 L-52.18 23.31 L-52.18 23.01 L-52.28 22.91 L-52.38 22.21 L-52.58 21.71 L-52.58 21.31 L-52.68 21.21 L-52.68 20.91 L-52.88 20.41 L-52.88 20.01 L-52.98 19.91 L-53.08 19.11 L-53.28 18.61 L-53.28 18.21 L-53.48 17.71 L-53.48 17.41 L-53.58 17.31 L-53.58 16.91 L-53.68 16.81 L-53.68 16.41 L-53.78 16.31 L-53.88 15.41 L-53.98 15.31 L-53.98 14.91 L-54.08 14.81 L-54.08 14.31 L-54.18 14.21 L-54.18 13.71 L-54.28 13.61 L-54.38 12.11 L-54.48 12.01 L-54.48 11.31 L-54.58 11.21 L-54.58 10.31 L-54.68 10.21 L-54.68 9.31 L-54.78 9.21 L-54.78 7.21 L-54.88 7.11 L-54.88 4.51 L-54.78 4.41 L-54.78 2.41 L-54.68 2.31 L-54.68 1.21 L-54.58 1.11 L-54.48 -0.79 L-54.38 -0.89 L-54.28 -2.79 L-54.18 -2.89 L-54.18 -3.89 L-54.08 -3.99 L-53.98 -5.89 L-53.88 -5.99 L-53.88 -6.99 L-53.78 -7.09 L-53.78 -7.99 L-53.68 -8.09 L-53.68 -8.99 L-53.58 -9.09 L-53.58 -10.09 L-53.48 -10.19 L-53.48 -11.09 L-53.38 -11.19 L-53.38 -12.19 L-53.28 -12.29 L-53.28 -13.19 L-53.18 -13.29 L-53.18 -14.29 L-53.08 -14.39 L-52.98 -16.29 L-52.88 -16.39 L-52.88 -17.29 L-52.78 -17.39 L-52.78 -18.39 L-52.68 -18.49 L-52.68 -19.39 L-52.58 -19.49 L-52.58 -20.39 L-52.48 -20.49 L-52.48 -21.39 L-52.38 -21.49 L-52.38 -22.39 L-52.28 -22.49 L-52.28 -23.49 L-52.18 -23.59 L-52.18 -24.49 L-52.08 -24.59 L-52.08 -25.59 L-51.98 -25.69 L-51.98 -26.59 L-51.88 -26.69 L-51.78 -28.59 L-51.68 -28.69 L-51.68 -29.69 L-51.58 -29.79 L-51.48 -31.69 L-51.38 -31.79 L-51.38 -32.69 L-51.28 -32.79 L-51.28 -33.79 L-51.18 -33.89 L-51.18 -34.79 L-51.08 -34.89 L-50.98 -36.79 L-50.88 -36.89 L-50.88 -37.89 L-50.78 -37.99 L-50.78 -38.89 L-50.68 -38.99 L-50.68 -39.89 L-50.58 -39.99 L-50.58 -40.99 L-50.48 -41.09 L-50.48 -41.99 L-50.38 -42.09 L-50.38 -42.99 L-50.28 -43.09 L-50.18 -44.29 L-49.73 -44.54 L-49.53 -44.34 L-48.73 -44.34 L-48.58 -44.09 L-48.68 -43.99 L-48.78 -41.89 L-48.88 -41.79 L-48.88 -40.99 L-48.98 -40.89 L-49.08 -39.09 L-49.18 -38.99 L-49.18 -37.99 L-49.28 -37.89 L-49.38 -35.99 L-49.48 -35.89 L-49.48 -34.89 L-49.58 -34.79 L-49.58 -33.89 L-49.68 -33.79 L-49.68 -32.89 L-49.78 -32.79 L-49.88 -30.89 L-49.98 -30.79 L-49.98 -29.89 L-50.08 -29.79 L-50.08 -28.79 L-50.18 -28.69 L-50.18 -27.89 L-50.28 -27.79 L-50.28 -26.79 L-50.38 -26.69 L-50.38 -25.79 L-50.48 -25.69 L-50.58 -23.79 L-50.68 -23.69 L-50.68 -22.69 L-50.83 -22.54 L-51.13 -22.54 L-51.28 -22.39 L-51.28 -21.89 L-51.38 -21.79 L-51.38 -20.19 L-50.98 -19.89 L-50.98 -19.29 L-51.08 -19.19 L-51.08 -18.39 L-51.18 -18.29 L-51.18 -17.39 L-51.28 -17.29 L-51.38 -15.39 L-51.48 -15.29 L-51.58 -13.39 L-51.68 -13.29 L-51.68 -12.39 L-51.78 -12.29 L-51.78 -11.39 L-51.88 -11.29 L-51.88 -10.59 L-51.98 -10.49 L-52.08 -8.89 L-52.18 -8.79 L-52.18 -7.89 L-52.28 -7.79 L-52.38 -6.09 L-52.48 -5.99 L-52.48 -5.09 L-52.58 -4.99 L-52.58 -4.39 L-52.68 -4.29 L-52.78 -2.89 L-52.88 -2.79 L-52.88 -1.29 L-52.78 -1.19 L-52.78 -0.79 L-52.68 -0.69 L-52.68 -0.29 L-52.48 -0.09 L-52.63 0.06 L-53.33 0.06 L-53.58 0.31 L-53.58 8.21 L-54.08 8.71 L-54.08 9.81 L-53.98 9.91 L-53.98 11.01 L-53.88 11.11 L-53.88 11.81 L-53.78 11.91 L-53.68 12.91 L-52.78 14.01 L-53.13 14.26 L-53.43 14.26 L-53.48 14.51 L-53.38 14.61 L-53.28 15.51 L-53.18 15.61 L-53.18 16.01 L-53.08 16.11 L-53.08 16.51 L-52.88 17.01 L-52.78 17.91 L-52.58 18.41 L-52.58 18.81 L-52.38 19.31 L-52.38 19.71 L-52.18 20.21 L-52.18 20.51 L-52.08 20.61 L-52.08 21.01 L-51.88 21.51 L-51.88 21.81 L-51.68 22.31 L-51.68 22.61 L-51.58 22.71 L-51.48 23.41 L-51.38 23.51 L-51.38 23.81 L-51.18 24.31 L-51.18 24.61 L-51.08 24.71 L-50.98 25.41 L-50.88 25.51 L-50.68 26.61 L-50.58 26.71 L-50.48 27.41 L-50.08 28.51 L-49.88 29.51 L-49.28 30.41 L-49.18 30.71 L-48.98 30.91 L-48.48 31.91 L-48.48 32.41 L-48.58 32.61 L-48.28 33.21 L-48.28 33.41 L-47.98 33.91 L-47.98 34.11 L-47.48 35.41 L-47.38 36.11 L-47.28 36.21 L-47.28 36.81 L-47.18 36.91 L-47.18 37.31 L-47.08 37.41 L-47.08 38.01 L-46.88 38.51 L-46.88 38.81 L-46.78 38.91 L-46.68 40.81 L-46.58 40.91 L-46.58 44.01 L-46.68 44.11 L-46.78 45.21 L-46.98 45.71 L-46.98 46.01 L-47.08 46.11 L-47.08 46.51 L-47.28 46.81 L-47.38 47.41 L-47.68 48.01 L-47.68 48.31 L-47.78 48.41 L-47.88 48.91 L-48.88 50.91 L-49.48 51.61 L-49.58 51.91 L-50.18 52.51 L-50.68 53.31 L-52.08 54.71 L-52.08 54.81 L-54.18 56.91 L-54.18 57.01 L-56.28 59.11 L-56.28 59.21 L-60.58 63.61 L-60.58 63.71 L-62.88 66.11 L-62.78 66.21 L-62.88 66.31 L-62.78 66.41 L-62.98 66.61 L-62.88 66.81 L-62.73 66.86 L-62.53 66.76 L-62.38 66.91 L-63.78 68.31 L-61.93 69.86 L-59.33 67.16 L-59.08 67.31 L-59.03 67.46 L-58.73 67.36 L-58.58 67.51 L-58.58 67.61 L-61.28 70.41 L-60.33 71.36 L-59.83 71.66 L-58.98 70.41 L-58.03 69.26 L-57.88 69.41 L-57.88 69.71 L-57.98 69.81 L-57.78 70.21 L-57.88 70.41 L-58.18 70.71 L-58.38 71.11 L-58.98 71.81 L-59.18 72.21 L-59.78 72.91 L-60.28 73.71 L-61.58 75.31 L-61.58 75.41 L-62.53 76.16 L-63.33 76.46 L-63.63 76.46 L-63.73 76.56 L-64.73 76.56 L-64.83 76.46 L-65.13 76.46 L-65.53 76.26 L-65.73 76.26 L-66.53 75.76 L-66.98 75.31 L-67.48 74.51 L-67.48 74.31 L-67.68 74.01 L-67.68 73.61 L-67.78 73.51 L-67.78 72.21 L-67.68 72.11 L-67.68 71.81 L-67.28 70.91 L-67.08 70.71 L-67.13 70.66 L-67.43 70.86 L-67.63 70.86 L-67.68 70.91 L-67.48 71.11 L-67.68 71.61 L-68.58 72.71 L-69.18 74.01 L-69.38 74.21 L-70.18 75.81 L-70.48 76.11 L-70.58 76.41 L-70.98 76.81 L-71.08 77.11 L-71.28 77.31 L-73.08 80.91 L-73.08 81.21 L-72.78 81.71 L-71.33 82.76 L-71.18 82.91 L-71.33 83.06ZM-44.93 -29.74 L-45.43 -29.74 L-45.58 -29.89 L-45.58 -37.79 L-45.23 -38.24 L-41.63 -38.24 L-41.28 -37.79 L-41.28 -31.29 L-41.63 -30.84 L-41.83 -30.84 L-41.93 -30.74 L-42.08 -30.89 L-42.08 -33.29 L-43.13 -33.34 L-43.18 -29.99 L-43.33 -29.84 L-43.53 -29.84 L-43.68 -29.99 L-43.68 -33.29 L-44.73 -33.34 L-44.78 -29.89 L-44.93 -29.74ZM-43.68 -33.89 L-43.68 -37.49 L-44.73 -37.54 L-44.78 -33.89 L-43.68 -33.89ZM-42.08 -33.89 L-42.08 -37.49 L-43.13 -37.54 L-43.18 -33.89 L-42.08 -33.89ZM-45.73 6.86 L-46.33 6.86 L-46.48 6.71 L-46.48 6.21 L-46.33 6.06 L-45.58 6.71 L-45.73 6.86ZM-46.48 9.11 L-46.53 7.76 L-48.08 7.81 L-48.03 9.16 L-46.48 9.11ZM-43.88 9.11 L-43.93 7.76 L-45.58 7.81 L-45.53 9.16 L-43.88 9.11ZM-41.88 9.11 L-41.88 8.71 L-41.78 8.61 L-41.78 7.81 L-43.03 7.76 L-43.08 9.11 L-41.88 9.11ZM-47.63 12.86 L-49.23 12.86 L-49.38 12.71 L-49.38 11.11 L-49.23 10.96 L-49.03 10.96 L-48.83 10.76 L-48.68 10.91 L-48.68 12.21 L-48.53 12.26 L-48.43 12.16 L-47.98 12.11 L-47.98 10.81 L-47.83 10.66 L-47.53 10.66 L-47.38 10.81 L-47.38 12.61 L-47.63 12.86ZM-64.08 72.11 L-62.58 70.61 L-62.58 70.51 L-64.33 68.96 L-65.58 70.21 L-65.88 70.71 L-65.13 71.26 L-64.53 71.86 L-64.13 72.16 L-64.08 72.11ZM-61.78 74.21 L-60.38 72.41 L-60.53 72.36 L-61.93 71.06 L-61.98 71.21 L-63.48 72.71 L-61.83 74.26 L-61.78 74.21ZM-66.38 74.51 L-64.78 72.91 L-66.43 71.36 L-66.53 71.36 L-66.78 71.81 L-66.88 72.41 L-66.98 72.51 L-66.98 73.31 L-66.88 73.41 L-66.88 73.71 L-66.68 74.21 L-66.48 74.51 L-66.38 74.51ZM-63.78 75.71 L-62.93 75.46 L-62.38 75.01 L-62.38 74.91 L-64.13 73.46 L-65.88 75.21 L-65.33 75.56 L-64.83 75.66 L-64.73 75.76 L-63.78 75.71Z","tape":"","pieces":[{"draw":true,"pts":[[-40.26,-49.28,25.76],[-49.26,-49.27,25.9],[-49.45,-49.23,25.92],[-49.48,-46.73,26.43],[-53.7,-3.17,32.81],[-54.28,3.3,33.43],[-54.34,6.8,33.75],[-54.14,10.3,34.04],[-53.74,13.52,34.27],[-53.18,16.47,34.46],[-52.2,20.86,34.53],[-51.01,25.72,34.56],[-50.04,29.34,34.51],[-47.82,36.77,35.82],[-47.36,38.97,35.9],[-47.22,39.96,35.88],[-47.06,41.95,35.79],[-47.1,43.7,35.6],[-47.4,45.68,35.25],[-47.88,47.37,34.85],[-48.54,48.98,34.38],[-49.51,50.74,33.72],[-50.34,51.99,33.11],[-51.25,53.18,32.48],[-53.24,55.42,31.62],[-65.93,68.53,26.84],[-67.12,69.82,26.36],[-68.17,71.22,25.9],[-69.04,72.74,25.42],[-73.09,80.78,23.48],[-73.11,81.27,23.35],[-72.89,81.71,23.25],[-71.53,82.81,23.03],[-71.08,83.02,22.98],[-70.58,83.02,23.04],[-70.13,82.81,23.14],[-62.68,77.33,24.49],[-61.52,76.38,24.75],[-60.29,75.13,25.11],[-59.51,74.16,25.37],[-51.56,62.94,29.3],[-47.56,57.19,31.4],[-46.3,54.75,32.25],[-45.18,51.96,33.15],[-44.12,48.63,34.17],[-43.44,45.96,34.86],[-42.87,43.27,35.43],[-42.42,40.56,35.76],[-41.98,37.08,35.76],[-41.87,35.59,35.61],[-40.76,16.62,35.11],[-39.99,1.38,34.01],[-39.5,-9.86,32.86],[-38.74,-31.1,30.01],[-38.27,-49.34,26.86],[-39.51,-49.29,26.03]]}],"lenMM":296.7,"travelMM":0.0,"segs":1,"pts":56,"sec":11.9,"speed":25.0},"templeR":{"no":5,"name":"R 안경다리","cad":"AG_TEMPLE_LOWER_RIGHT","bbox":[37.35,-50.29,74.03,83.94],"badge":[46.5,-10],"label":[57,93],"outline":"M37.35 -50.24 L37.84 -31.06 L38.59 -9.95 L39.43 8.47 L40.19 22.61 L41.09 37.18 L41.67 41.63 L42.38 45.35 L42.84 47.31 L43.91 51.06 L45.09 54.23 L46.33 56.85 L47.17 58.26 L58.83 74.76 L59.64 75.77 L61.06 77.19 L69.63 83.56 L70.40 83.90 L70.90 83.94 L71.42 83.86 L72.15 83.48 L73.63 82.23 L73.97 81.57 L74.01 80.75 L73.84 80.23 L69.27 71.28 L68.14 69.63 L66.46 67.78 L53.23 54.11 L51.47 52.01 L50.20 50.16 L49.23 48.32 L48.53 46.43 L48.17 44.95 L47.97 43.23 L47.97 41.46 L48.14 39.73 L48.81 36.57 L50.87 29.68 L51.92 25.80 L54.02 16.85 L54.65 13.58 L55.05 10.28 L55.24 6.71 L55.18 3.36 L54.61 -3.07 L50.42 -46.26 L50.35 -47.38 L50.35 -50.13 L49.34 -50.19 L39.93 -50.18 L37.75 -50.29 L37.71 -50.24Z","coarse":"M37.35 -50.24 L38.59 -9.95 L40.19 22.61 L41.09 37.18 L42.84 47.31 L43.91 51.06 L46.33 56.85 L58.83 74.76 L61.06 77.19 L69.63 83.56 L70.40 83.90 L71.42 83.86 L73.63 82.23 L74.01 80.75 L69.27 71.28 L66.46 67.78 L51.47 52.01 L49.23 48.32 L48.53 46.43 L47.97 43.23 L48.14 39.73 L54.02 16.85 L55.05 10.28 L55.24 6.71 L54.61 -3.07 L50.42 -46.26 L50.35 -50.13Z","features":"M70.25 83.36 L70.05 83.36 L69.15 82.66 L68.75 82.46 L65.35 79.86 L64.25 79.16 L63.55 78.56 L61.85 77.36 L60.10 75.71 L60.10 75.61 L59.50 75.01 L59.50 74.91 L58.90 74.21 L58.00 72.81 L57.20 71.81 L56.80 71.11 L56.00 70.11 L54.80 68.31 L54.50 68.01 L53.10 65.91 L52.80 65.61 L52.40 64.91 L52.10 64.61 L51.90 64.21 L50.60 62.51 L50.20 61.81 L49.90 61.51 L49.70 61.11 L49.40 60.81 L49.20 60.41 L47.90 58.71 L46.80 57.01 L45.80 55.01 L45.80 54.81 L45.00 53.11 L45.00 52.91 L44.90 52.81 L44.80 52.31 L44.60 52.01 L43.85 49.56 L43.80 49.91 L43.90 50.11 L43.75 50.26 L43.60 50.11 L43.50 49.51 L43.20 48.81 L43.10 48.11 L43.00 48.01 L42.90 47.31 L42.70 46.91 L42.60 46.21 L42.50 46.11 L42.30 44.71 L42.10 44.21 L42.10 43.81 L42.00 43.71 L42.00 43.31 L41.90 43.21 L41.90 42.71 L41.80 42.61 L41.80 42.31 L41.90 42.21 L41.95 42.16 L42.15 42.46 L42.20 42.21 L42.10 42.11 L42.10 41.51 L42.00 41.41 L42.00 40.91 L41.90 40.81 L41.90 40.31 L41.80 40.21 L41.80 39.61 L41.70 39.51 L41.70 38.81 L41.60 38.71 L41.60 38.01 L41.50 37.91 L41.50 37.21 L41.40 37.21 L41.25 37.46 L41.10 37.31 L41.10 36.71 L41.00 36.61 L40.90 33.81 L40.80 33.71 L40.80 32.21 L40.70 32.11 L40.70 30.51 L40.60 30.41 L40.60 28.91 L40.50 28.81 L40.50 27.21 L40.40 27.11 L40.40 25.61 L40.30 25.51 L40.30 23.81 L40.20 23.71 L40.20 22.11 L40.10 22.01 L40.10 20.21 L40.00 20.11 L39.90 16.61 L39.80 16.51 L39.80 14.71 L39.70 14.61 L39.70 12.81 L39.60 12.71 L39.60 10.81 L39.50 10.71 L39.50 8.91 L39.40 8.81 L39.40 6.81 L39.30 6.71 L39.30 4.81 L39.20 4.71 L39.20 2.71 L39.10 2.61 L39.10 0.81 L39.00 0.71 L39.00 -1.59 L38.90 -1.69 L38.90 -3.89 L38.80 -3.99 L38.80 -5.99 L38.70 -6.09 L38.70 -8.49 L38.60 -8.59 L38.60 -10.99 L38.50 -11.09 L38.50 -13.39 L38.40 -13.49 L38.40 -16.09 L38.30 -16.19 L38.30 -18.79 L38.20 -18.89 L38.20 -21.49 L38.10 -21.59 L38.00 -27.49 L37.90 -27.59 L37.90 -30.59 L37.80 -30.69 L37.80 -33.99 L37.70 -34.09 L37.70 -37.49 L37.60 -37.59 L37.60 -41.39 L37.50 -41.49 L37.40 -50.09 L37.75 -50.34 L38.95 -50.24 L39.10 -50.09 L39.10 -49.09 L38.80 -48.79 L38.85 -48.44 L49.25 -48.44 L49.30 -49.99 L49.20 -50.09 L49.35 -50.24 L49.95 -50.24 L50.40 -49.99 L50.40 -49.49 L50.25 -49.34 L50.05 -49.54 L50.00 -49.49 L50.00 -47.79 L49.85 -47.64 L49.35 -48.14 L49.30 -47.49 L49.15 -47.34 L46.05 -47.34 L45.95 -47.24 L39.15 -47.34 L39.00 -46.99 L39.10 -46.79 L39.10 -42.69 L39.20 -42.59 L39.20 -41.19 L38.90 -40.79 L38.80 -38.39 L39.20 -38.09 L39.20 -35.99 L39.10 -35.89 L39.10 -35.49 L39.20 -35.39 L39.20 -32.09 L39.30 -31.99 L39.30 -31.39 L39.40 -31.29 L39.40 -28.29 L39.50 -28.19 L39.50 -27.79 L39.40 -27.69 L39.40 -25.99 L39.50 -25.89 L39.50 -23.59 L39.60 -23.49 L39.60 -22.89 L39.70 -22.79 L39.70 -22.09 L39.60 -21.99 L39.60 -20.69 L39.50 -20.59 L39.50 -20.19 L39.60 -20.09 L39.60 -19.09 L39.50 -18.99 L39.50 -17.89 L39.60 -17.79 L39.60 -13.39 L39.70 -13.29 L39.70 -10.99 L39.80 -10.89 L39.80 -8.49 L39.90 -8.39 L39.90 -6.19 L40.00 -6.09 L40.10 -2.69 L40.20 -2.59 L40.20 -0.69 L40.30 -0.59 L40.30 0.61 L40.40 0.71 L40.40 1.71 L40.50 1.81 L40.60 4.51 L40.70 4.61 L40.70 5.51 L40.80 5.61 L40.80 7.41 L40.90 7.51 L40.90 8.01 L41.10 8.21 L41.10 10.61 L41.00 10.71 L41.00 11.41 L41.10 11.51 L41.10 11.81 L41.00 11.91 L41.00 12.71 L41.10 12.81 L41.10 13.21 L41.20 13.31 L41.20 13.71 L41.30 13.81 L41.30 14.21 L41.40 14.31 L41.40 14.71 L41.15 14.96 L40.80 15.11 L40.80 15.31 L41.00 15.51 L40.90 16.71 L41.00 16.81 L41.00 18.61 L41.10 18.71 L41.10 19.21 L41.20 19.31 L41.20 20.61 L41.40 21.11 L41.50 22.81 L41.60 22.91 L41.60 23.91 L41.70 24.01 L41.70 24.51 L41.80 24.61 L41.90 25.71 L42.00 25.81 L42.00 26.71 L42.10 26.81 L42.10 27.11 L42.00 27.21 L42.00 28.41 L42.10 28.51 L42.10 28.91 L42.20 29.01 L42.20 32.01 L41.90 32.61 L42.20 32.81 L42.20 33.31 L42.10 33.41 L42.10 34.61 L42.00 34.71 L42.00 35.91 L42.50 36.41 L42.20 36.61 L42.20 36.81 L42.30 36.91 L42.30 37.31 L42.50 37.61 L42.50 37.81 L42.80 38.31 L42.80 38.81 L42.90 38.91 L42.90 39.31 L43.00 39.41 L42.90 39.51 L42.90 39.91 L43.00 40.01 L42.90 40.21 L42.90 40.81 L42.70 41.31 L43.20 42.31 L43.30 43.81 L43.40 43.91 L43.40 44.61 L43.50 44.71 L43.50 45.21 L43.60 45.31 L43.60 45.81 L43.70 45.91 L43.70 46.31 L43.90 46.81 L43.90 47.21 L44.20 48.01 L44.30 48.71 L44.70 49.71 L45.10 51.11 L45.60 52.21 L45.60 52.41 L46.30 53.81 L46.30 54.01 L47.90 57.11 L49.90 60.21 L50.40 60.81 L50.80 61.61 L51.10 61.91 L51.50 62.61 L51.80 62.91 L52.50 64.01 L53.80 65.71 L54.20 66.41 L54.50 66.71 L54.70 67.11 L55.00 67.41 L55.70 68.51 L56.50 69.51 L56.90 70.21 L57.70 71.21 L59.30 73.61 L60.60 75.21 L60.60 75.31 L62.35 76.96 L63.25 77.56 L63.55 77.86 L63.95 78.06 L64.25 78.36 L64.65 78.56 L64.75 78.46 L64.95 78.56 L65.30 78.91 L65.35 79.16 L65.85 79.46 L66.55 80.06 L66.95 80.26 L68.05 81.16 L68.25 81.26 L68.35 81.16 L69.25 81.86 L69.65 81.96 L69.80 82.11 L69.70 82.31 L69.95 82.56 L70.45 82.86 L71.05 82.86 L71.20 83.01 L71.05 83.16 L70.75 83.16 L70.25 83.36ZM71.45 83.06 L71.20 82.91 L72.35 82.06 L73.00 81.41 L73.10 80.91 L71.30 77.31 L71.05 76.96 L70.80 76.81 L70.25 75.76 L70.05 75.66 L69.85 75.76 L68.25 76.96 L66.75 76.96 L65.95 76.06 L65.45 76.46 L64.45 76.46 L64.30 76.31 L64.75 75.86 L65.40 75.41 L64.15 73.96 L63.95 73.96 L62.75 74.86 L61.75 74.86 L61.60 74.71 L63.40 73.21 L63.30 72.91 L62.70 72.31 L62.25 71.66 L60.85 72.66 L59.65 72.66 L59.20 72.11 L59.30 72.01 L58.80 71.31 L58.95 71.16 L59.30 71.51 L59.85 72.36 L61.60 70.91 L60.80 70.01 L60.55 69.56 L59.95 69.96 L59.15 69.96 L59.00 69.81 L60.45 68.56 L60.95 68.26 L62.05 67.36 L62.45 67.16 L63.20 66.51 L61.90 65.41 L61.90 64.71 L61.80 64.51 L60.65 63.36 L60.25 63.16 L59.65 63.16 L59.50 63.01 L59.60 62.81 L58.50 61.61 L58.50 61.51 L56.30 59.31 L55.50 58.21 L54.70 57.41 L54.70 57.21 L53.20 55.71 L52.70 55.01 L51.90 54.21 L51.90 54.11 L49.70 51.81 L49.40 51.21 L49.10 50.91 L48.60 49.81 L48.10 49.11 L48.10 48.91 L47.80 48.41 L47.80 48.21 L47.60 47.91 L47.60 47.71 L47.10 46.41 L47.10 46.11 L47.00 46.01 L47.00 45.71 L46.80 45.21 L46.80 44.81 L46.70 44.71 L46.70 44.21 L46.60 44.11 L46.60 40.91 L46.70 40.81 L46.80 38.81 L47.00 38.31 L47.00 38.01 L47.10 37.91 L47.10 37.21 L47.30 36.71 L47.30 36.11 L47.40 36.01 L47.40 35.71 L47.70 35.01 L48.00 33.91 L48.50 32.91 L48.50 32.61 L48.20 32.41 L48.70 31.41 L48.90 31.21 L49.00 30.91 L49.20 30.71 L49.30 30.41 L49.90 29.51 L50.10 28.51 L50.40 27.71 L50.40 27.41 L50.50 27.31 L50.50 27.01 L50.70 26.61 L50.70 26.31 L50.80 26.21 L51.00 25.11 L51.10 25.01 L51.10 24.71 L51.20 24.61 L51.30 23.91 L51.40 23.81 L51.40 23.41 L51.50 23.31 L51.50 23.01 L51.70 22.51 L51.70 22.21 L51.80 22.11 L51.90 21.41 L52.00 21.31 L52.10 20.61 L52.30 20.11 L52.30 19.71 L52.50 19.21 L52.50 18.81 L52.70 18.31 L52.70 17.91 L52.90 17.41 L52.90 17.01 L53.00 16.91 L53.10 16.01 L53.20 15.91 L53.20 15.51 L53.30 15.41 L53.30 15.01 L53.40 14.91 L53.40 14.51 L53.25 14.36 L52.95 14.36 L52.80 14.21 L53.70 13.11 L53.70 12.51 L53.80 12.41 L53.80 11.81 L53.90 11.71 L53.90 11.01 L54.00 10.91 L54.10 8.31 L54.20 8.21 L54.20 3.41 L54.10 3.31 L54.10 1.91 L54.00 1.81 L53.90 -0.29 L53.80 -0.39 L53.80 -1.29 L53.70 -1.39 L53.70 -2.29 L53.60 -2.39 L53.50 -4.29 L53.40 -4.39 L53.40 -5.39 L53.30 -5.49 L53.30 -6.39 L53.20 -6.49 L53.20 -7.39 L53.10 -7.49 L53.10 -8.49 L53.00 -8.59 L53.00 -9.59 L52.90 -9.69 L52.80 -11.59 L52.70 -11.69 L52.70 -12.69 L52.60 -12.79 L52.50 -14.69 L52.40 -14.79 L52.40 -15.69 L52.30 -15.79 L52.30 -16.79 L52.20 -16.89 L52.20 -17.79 L52.10 -17.89 L52.10 -18.79 L52.00 -18.89 L52.00 -20.49 L51.80 -20.99 L51.80 -21.89 L51.70 -21.99 L51.70 -22.89 L51.60 -22.99 L51.60 -23.99 L51.50 -24.09 L51.50 -24.99 L51.40 -25.09 L51.40 -25.99 L51.30 -26.09 L51.30 -27.09 L51.20 -27.19 L51.20 -28.09 L51.10 -28.19 L51.10 -29.09 L51.00 -29.19 L51.00 -30.09 L50.90 -30.19 L50.80 -32.49 L50.70 -32.59 L50.70 -33.99 L50.60 -34.09 L50.60 -34.99 L50.50 -35.09 L50.50 -35.99 L50.40 -36.09 L50.40 -37.09 L50.30 -37.19 L50.30 -38.09 L50.10 -38.59 L50.00 -40.39 L49.90 -40.49 L50.00 -41.19 L49.90 -41.29 L49.80 -43.19 L49.60 -43.49 L49.70 -43.59 L49.70 -44.29 L49.50 -44.49 L49.50 -44.99 L49.60 -45.09 L49.60 -45.29 L49.40 -45.79 L49.40 -46.89 L49.55 -47.04 L50.00 -46.69 L50.00 -46.09 L50.10 -45.99 L50.10 -44.89 L50.20 -44.79 L50.20 -43.89 L50.30 -43.79 L50.40 -41.89 L50.50 -41.79 L50.50 -40.79 L50.60 -40.69 L50.60 -39.79 L50.70 -39.69 L50.70 -38.79 L50.80 -38.69 L50.80 -37.69 L50.90 -37.59 L50.90 -36.69 L51.00 -36.59 L51.00 -35.69 L51.10 -35.59 L51.10 -34.59 L51.20 -34.49 L51.20 -33.59 L51.30 -33.49 L51.40 -31.59 L51.50 -31.49 L51.50 -30.49 L51.60 -30.39 L51.60 -29.49 L51.70 -29.39 L51.70 -28.49 L51.80 -28.39 L51.80 -27.39 L51.90 -27.29 L51.90 -26.39 L52.00 -26.29 L52.00 -25.39 L52.10 -25.29 L52.10 -24.29 L52.20 -24.19 L52.20 -23.29 L52.30 -23.19 L52.30 -22.29 L52.40 -22.19 L52.40 -21.19 L52.50 -21.09 L52.60 -19.19 L52.70 -19.09 L52.70 -18.09 L52.80 -17.99 L52.90 -16.09 L53.00 -15.99 L53.00 -15.09 L53.10 -14.99 L53.10 -13.99 L53.20 -13.89 L53.20 -12.99 L53.30 -12.89 L53.30 -11.99 L53.40 -11.89 L53.40 -10.89 L53.50 -10.79 L53.60 -8.89 L53.70 -8.79 L53.70 -7.79 L53.80 -7.69 L53.90 -5.79 L54.00 -5.69 L54.00 -4.69 L54.10 -4.59 L54.10 -3.69 L54.20 -3.59 L54.20 -2.69 L54.30 -2.59 L54.30 -1.69 L54.40 -1.59 L54.50 0.41 L54.60 0.51 L54.70 2.81 L54.80 2.91 L54.80 9.01 L54.70 9.11 L54.70 10.31 L54.60 10.41 L54.50 12.11 L54.40 12.21 L54.20 14.21 L54.10 14.31 L54.10 14.71 L54.00 14.81 L54.00 15.31 L53.90 15.41 L53.80 16.31 L53.60 16.81 L53.50 17.61 L53.40 17.71 L53.40 18.11 L53.30 18.21 L53.20 19.01 L53.00 19.51 L53.00 19.91 L52.80 20.41 L52.80 20.81 L52.70 20.91 L52.50 22.01 L52.40 22.11 L52.30 22.81 L52.20 22.91 L52.20 23.21 L52.00 23.71 L52.00 24.11 L51.90 24.21 L51.60 25.71 L51.40 26.11 L51.10 27.61 L50.90 28.01 L50.80 28.71 L50.50 29.51 L50.75 29.56 L50.90 29.71 L50.50 30.81 L50.30 31.81 L49.90 32.81 L49.90 33.11 L49.50 34.11 L49.50 34.41 L49.10 35.41 L49.10 35.71 L48.70 36.81 L48.60 37.61 L48.50 37.71 L48.40 38.51 L48.30 38.61 L48.30 39.11 L48.20 39.21 L48.20 39.71 L48.10 39.81 L48.10 40.51 L48.00 40.61 L48.00 43.91 L48.10 44.01 L48.20 45.21 L48.30 45.31 L48.40 46.11 L48.80 47.11 L48.90 47.61 L49.80 49.51 L51.60 52.21 L53.10 53.91 L52.95 54.06 L52.25 53.46 L52.20 53.51 L52.50 53.91 L55.65 57.16 L55.70 57.11 L53.30 54.51 L53.45 54.36 L59.50 60.51 L59.50 60.61 L67.00 68.31 L67.00 68.41 L68.00 69.41 L69.20 71.11 L71.80 76.11 L71.50 76.31 L71.50 76.41 L73.70 80.81 L73.70 81.21 L73.40 81.91 L72.45 82.76 L72.25 82.76 L71.85 82.96 L71.55 82.96 L71.45 83.06ZM51.15 -7.24 L50.90 -7.39 L50.90 -8.89 L50.80 -8.99 L50.70 -13.29 L50.85 -13.44 L51.05 -13.44 L51.30 -13.19 L51.30 -12.29 L51.40 -12.19 L51.40 -11.29 L51.50 -11.19 L51.60 -9.29 L51.70 -9.19 L51.70 -8.39 L51.80 -8.29 L51.80 -7.49 L51.65 -7.34 L51.25 -7.34 L51.15 -7.24ZM45.35 54.66 L45.00 54.11 L44.70 53.11 L44.40 52.51 L44.40 52.31 L44.20 52.01 L44.20 51.81 L43.80 50.81 L43.80 50.51 L43.70 50.41 L43.85 50.26 L44.10 50.61 L44.70 52.61 L44.90 52.91 L45.00 53.41 L45.50 54.51 L45.35 54.66ZM68.70 73.01 L68.00 72.01 L68.20 71.81 L68.10 71.71 L68.20 71.51 L67.45 71.06 L66.60 70.21 L66.60 70.11 L66.10 69.61 L66.30 69.31 L65.85 68.86 L65.35 68.76 L65.00 68.41 L64.70 67.91 L64.20 67.41 L64.40 67.21 L64.35 67.16 L64.05 66.86 L63.35 66.66 L63.30 66.71 L63.50 67.01 L65.10 68.81 L65.10 68.91 L65.60 69.41 L66.10 70.11 L66.70 70.71 L66.70 70.81 L67.70 71.91 L67.70 72.01 L68.30 72.61 L68.35 72.76 L68.65 73.06 L68.70 73.01ZM62.50 70.21 L64.20 69.01 L63.50 68.21 L63.15 67.66 L62.95 67.66 L62.55 68.06 L61.20 69.01 L62.35 70.26 L62.50 70.21ZM64.30 72.51 L66.00 71.21 L64.85 69.76 L63.00 71.11 L63.60 71.71 L64.10 72.41 L64.25 72.56 L64.30 72.51ZM66.20 74.71 L67.55 73.76 L67.90 73.41 L66.65 71.96 L66.25 72.36 L64.90 73.31 L65.90 74.51 L65.90 74.61 L66.05 74.76 L66.20 74.71ZM61.05 74.36 L60.10 73.51 L60.35 73.16 L61.20 74.21 L61.05 74.36ZM67.70 76.51 L69.40 75.21 L69.40 75.11 L68.55 74.16 L66.70 75.51 L67.15 76.16 L67.55 76.56 L67.70 76.51ZM67.65 78.96 L67.50 78.81 L67.50 78.61 L67.70 78.21 L68.45 77.46 L69.05 77.16 L69.35 77.16 L69.45 77.06 L70.45 77.06 L70.95 77.26 L71.40 77.91 L71.25 78.16 L69.35 78.16 L68.65 78.56 L68.45 78.56 L67.65 78.96Z","tape":"","pieces":[{"draw":true,"pts":[[46.12,-49.42,25.63],[39.87,-49.42,25.89],[38.12,-49.52,26.83],[38.59,-31.27,29.97],[38.95,-20.52,31.55],[39.36,-9.78,32.88],[40.19,8.46,34.6],[41.04,24.19,35.28],[41.74,35.67,35.63],[42.09,39.15,35.84],[42.75,43.35,35.44],[43.55,47.02,34.63],[44.65,50.86,33.51],[45.78,53.91,32.54],[46.96,56.4,31.69],[47.85,57.9,31.15],[58.66,73.22,25.7],[60.17,75.22,25.09],[61.59,76.63,24.7],[62.76,77.56,24.41],[70.02,82.9,23.12],[70.46,83.13,23.05],[70.95,83.18,22.99],[71.2,83.13,22.97],[71.64,82.91,23.0],[72.82,81.98,23.19],[73.13,81.59,23.28],[73.23,81.36,23.33],[73.25,80.87,23.46],[73.07,80.41,23.59],[68.64,71.72,25.73],[67.51,70.07,26.25],[66.0,68.4,26.87],[52.79,54.74,31.84],[50.85,52.45,32.8],[49.58,50.59,33.66],[48.52,48.61,34.4],[47.82,46.73,34.93],[47.42,45.03,35.29],[47.22,43.29,35.55],[47.21,41.54,35.72],[47.37,39.8,35.79],[47.52,38.81,35.79],[48.07,36.37,35.69],[50.09,29.67,34.51],[50.94,26.53,34.55],[52.32,20.95,34.53],[53.25,16.8,34.47],[53.91,13.36,34.26],[54.27,10.38,34.04],[54.48,6.64,33.73],[54.42,3.39,33.44],[53.84,-3.09,32.82],[49.67,-46.15,26.54],[49.59,-47.39,27.12],[49.59,-49.4,25.88],[48.87,-49.41,25.66]]}],"lenMM":295.8,"travelMM":0.0,"segs":1,"pts":57,"sec":11.8,"speed":25.0}},"rot":180};
+    const f2 = (n) => Math.round(n * 100) / 100;
+    const ptsD = (pts) => (pts.length > 1 ? 'M' + pts.map((q) => f2(q[0]) + ' ' + f2(q[1])).join(' L') : '');
+    J.order.forEach((id) => {
+      const P = J.parts[id];
+      let off = 0;
+      P.pc = P.pieces.map((pc) => {
+        const pts = pc.pts;
+        const cum = [0];
+        for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        const o = { pts, cum, len: cum[cum.length - 1], draw: pc.draw, off };
+        off += o.len;
+        return o;
+      });
+      P.total = off;
+      P.fullD = P.pc.filter((x) => x.draw).map((x) => ptsD(x.pts)).join(' ');
+      P.travelD = P.pc.filter((x) => !x.draw).map((x) => ptsD(x.pts)).join(' ');
+      P.start = P.pc[0].pts[0];
+      const m = id.indexOf('speaker') === 0 ? 4 : 7;
+      const b = P.bbox;
+      P.vb = [b[0] - m, b[1] - m, b[2] - b[0] + 2 * m, b[3] - b[1] + 2 * m].map(f2).join(' ');
+    });
+    J.ptsD = ptsD;
+    J.magD = J.magnets.map((q) => 'M' + q[0] + ' ' + q[1] + 'h0.01').join('');
+    this._jig = J;
+    return J;
+  }
+
+  locateIn(pc, local) {
+    const cum = pc.cum;
+    const d = Math.max(0, Math.min(pc.len, local));
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < d) i++;
+    const seg = cum[i] - cum[i - 1] || 1;
+    const t = Math.max(0, Math.min(1, (d - cum[i - 1]) / seg));
+    const a = pc.pts[i - 1], b = pc.pts[i];
+    const ha = a.length > 2 ? a[2] : NaN, hb = b.length > 2 ? b[2] : NaN;
+    return { i, x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, h: ha + (hb - ha) * t, draw: pc.draw };
+  }
+
+  locate(P, dist) {
+    const d = Math.max(0, Math.min(P.total, dist));
+    for (let k = 0; k < P.pc.length; k++) {
+      const pc = P.pc[k];
+      if (d <= pc.off + pc.len || k === P.pc.length - 1) {
+        const q = this.locateIn(pc, d - pc.off);
+        if (!pc.draw && isNaN(q.h)) {
+          const nxt = P.pc[k + 1] || P.pc[k - 1];
+          q.h = nxt && nxt.pts[0].length > 2 ? nxt.pts[0][2] + 3 : NaN;
+        }
+        return q;
+      }
+    }
+    return { i: 0, x: P.start[0], y: P.start[1], h: P.start[2] };
+  }
+
+  drawn(P, dist) {
+    const J = this.jig();
+    const done = [], travel = [];
+    P.pc.forEach((pc) => {
+      if (dist <= pc.off) return;
+      let pts = pc.pts;
+      if (dist < pc.off + pc.len) {
+        const q = this.locateIn(pc, dist - pc.off);
+        pts = pc.pts.slice(0, q.i).concat([[q.x, q.y]]);
+      }
+      (pc.draw ? done : travel).push(J.ptsD(pts));
+    });
+    return { done: done.join(' '), travel: travel.join(' ') };
+  }
+
+  // ---- point cloud · registration · path-generation helpers (cached per part) ----
+  rings(id) {
+    const P = this.jig().parts[id];
+    if (P._rings) return P._rings;
+    const out = [];
+    (P.outline.match(/M[^M]*/g) || []).forEach((sub) => {
+      const n = (sub.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      const r = [];
+      for (let k = 0; k + 1 < n.length; k += 2) r.push([n[k], n[k + 1]]);
+      if (r.length > 2) out.push(r);
+    });
+    P._rings = out;
+    return out;
+  }
+
+  inside(rings, x, y) {
+    let c = false;
+    for (let k = 0; k < rings.length; k++) {
+      const r = rings[k];
+      for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+        const a = r[i], b = r[j];
+        if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c;
+      }
+    }
+    return c;
+  }
+
+  area(id) {
+    const P = this.jig().parts[id];
+    if (P._area) return P._area;
+    const rings = this.rings(id);
+    const b = P.bbox;
+    const W = b[2] - b[0], H = b[3] - b[1];
+    const g = Math.sqrt((W * H) / 1600);
+    let cnt = 0, tot = 0;
+    for (let y = b[1] + g / 2; y < b[3]; y += g) for (let x = b[0] + g / 2; x < b[2]; x += g) { tot++; if (this.inside(rings, x, y)) cnt++; }
+    P._area = Math.max(1, (W * H * cnt) / Math.max(1, tot));
+    return P._area;
+  }
+
+  // simulated 3D-camera point cloud of a part: jittered grid inside the part outline (deterministic)
+  scanPts(id, sp) {
+    const P = this.jig().parts[id];
+    const key = '_scan' + sp.toFixed(3);
+    if (P[key]) return P[key];
+    const rings = this.rings(id);
+    const b = P.bbox;
+    const hash = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); };
+    const pts = [];
+    let i = 0;
+    for (let y = b[1] + sp / 2; y < b[3]; y += sp, i++) {
+      let j = 0;
+      for (let x = b[0] + sp / 2; x < b[2]; x += sp, j++) {
+        const px = x + (hash(i, j) - 0.5) * sp * 0.7, py = y + (hash(j + 7, i + 3) - 0.5) * sp * 0.7;
+        if (this.inside(rings, px, py)) pts.push([px, py]);
+      }
+    }
+    P[key] = pts;
+    return pts;
+  }
+
+  corrPts(id, K) {
+    const P = this.jig().parts[id];
+    const key = '_corr' + K;
+    if (P[key]) return P[key];
+    const r = this.rings(id)[0] || [];
+    const cum = [0];
+    for (let i = 1; i < r.length; i++) cum.push(cum[i - 1] + Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]));
+    const L = cum[cum.length - 1] || 1;
+    const out = [];
+    let i = 0;
+    for (let k = 0; k < K && r.length; k++) {
+      const t = (k / K) * L;
+      while (i < cum.length - 1 && cum[i + 1] < t) i++;
+      out.push(r[i]);
+    }
+    P[key] = out;
+    return out;
+  }
+
+  regInfo(id) {
+    return ({
+      frame: { rms: 0.08, it: 30, init: [9, -6, 6] },
+      speakerL: { rms: 0.14, it: 18, init: [-3.2, 2.4, -14] },
+      speakerR: { rms: 0.12, it: 18, init: [2.8, -2.2, 13] },
+      templeL: { rms: 0.11, it: 24, init: [-7, -6, -4.5] },
+      templeR: { rms: 0.1, it: 24, init: [7, 6, 4.5] },
+    })[id];
+  }
+
+  // registration pose of the CAD model: starts offset, converges onto the scan like ICP; with nothing to match it wanders
+  pose(id, a, lost) {
+    const P = this.jig().parts[id];
+    const R = this.regInfo(id);
+    const b = P.bbox, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    const t = Math.max(0, Math.min(1, a));
+    let e = Math.pow(1 - t, 1.7);
+    let dx = R.init[0] * e, dy = R.init[1] * e, th = R.init[2] * e;
+    if (lost) {
+      const w = t * 9;
+      dx = R.init[0] * (0.5 + 0.22 * Math.sin(w)); dy = R.init[1] * (0.5 + 0.22 * Math.cos(w * 1.3)); th = R.init[2] * (0.5 + 0.3 * Math.sin(w * 0.7)); e = 1;
+    }
+    return { dx, dy, th, cx, cy, e, tf: 'translate(' + dx.toFixed(2) + ' ' + dy.toFixed(2) + ') rotate(' + th.toFixed(2) + ' ' + cx.toFixed(2) + ' ' + cy.toFixed(2) + ')' };
+  }
+
+  applyPose(q, x, y) {
+    const r = (q.th * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
+    const ux = x - q.cx, uy = y - q.cy;
+    return [q.cx + ux * c - uy * s + q.dx, q.cy + ux * s + uy * c + q.dy];
+  }
+
+  // evenly spaced samples (with tangent) along the drawn pieces of a bonding path
+  samples(P, step) {
+    const key = '_smp' + step.toFixed(3);
+    if (P[key]) return P[key];
+    const out = [];
+    P.pc.forEach((pc) => {
+      if (!pc.draw) return;
+      for (let d = step / 2; d < pc.len; d += step) {
+        const q = this.locateIn(pc, d), q2 = this.locateIn(pc, Math.min(pc.len, d + Math.max(0.05, step * 0.25)));
+        let tx = q2.x - q.x, ty = q2.y - q.y;
+        const l = Math.hypot(tx, ty) || 1;
+        tx /= l; ty /= l;
+        out.push({ x: q.x, y: q.y, tx, ty, at: pc.off + d });
+      }
+    });
+    P[key] = out;
+    return out;
+  }
+
+  // simulated path-to-surface deviation (mm) at normalized path position x; a failing part has a lifted stretch near x = 0.62
+  devAt(id, x, failing) {
+    const seed = { frame: 1, speakerL: 2, speakerR: 3, templeL: 4, templeR: 5 }[id] || 1;
+    const base = 0.035 + 0.045 * Math.abs(Math.sin(x * 37.3 + seed * 1.9) * Math.cos(x * 13.1 + seed));
+    const bump = 0.13 * Math.pow(Math.max(0, Math.sin(x * 11.7 + seed * 2.3)), 6);
+    const bad = failing ? 0.58 * Math.exp(-Math.pow((x - 0.62) / 0.045, 2)) : 0;
+    return base + bump + bad;
+  }
+
+  // whole-jig point cloud (simulated PCD): plate top surface + every part, each point with its depth below the plate top
+  scenePts() {
+    const J = this.jig();
+    if (J._scene) return J._scene;
+    const TOP = 36;
+    const parts = {};
+    J.order.forEach((id) => {
+      const P = J.parts[id];
+      const hp = [];
+      P.pieces.forEach((pc) => { if (pc.draw) pc.pts.forEach((q) => hp.push(q)); });
+      parts[id] = this.scanPts(id, 1.5).map((q) => {
+        let best = 1e18, h = 30;
+        for (let k = 0; k < hp.length; k++) {
+          const dx = hp[k][0] - q[0], dy = hp[k][1] - q[1], dd = dx * dx + dy * dy;
+          if (dd < best) { best = dd; h = hp[k][2]; }
+        }
+        return [q[0], q[1], Math.max(0, TOP - h + 0.35 * Math.sin(q[0] * 3.1 + q[1] * 1.7))];
+      });
+    });
+    const rings = [];
+    (J.plate.outline.match(/M[^M]*/g) || []).forEach((sub) => {
+      const n = (sub.match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      const r = [];
+      for (let k = 0; k + 1 < n.length; k += 2) r.push([n[k], n[k + 1]]);
+      if (r.length > 2) rings.push(r);
+    });
+    const b = J.plate.bbox;
+    const sp = 3.2;
+    const hash = (i, j) => { const v = Math.sin(i * 91.7 + j * 47.3) * 24634.6345; return v - Math.floor(v); };
+    const plate = [];
+    let i = 0;
+    for (let y = b[1] + sp / 2; y < b[3]; y += sp, i++) {
+      let j = 0;
+      for (let x = b[0] + sp / 2; x < b[2]; x += sp, j++) {
+        const px = x + (hash(i, j) - 0.5) * sp * 0.6, py = y + (hash(j + 5, i + 9) - 0.5) * sp * 0.6;
+        if (!this.inside(rings, px, py)) continue;
+        let onPart = false;
+        for (let k = 0; k < J.order.length && !onPart; k++) {
+          const P = J.parts[J.order[k]], bb = P.bbox;
+          if (px > bb[0] - 1.2 && px < bb[2] + 1.2 && py > bb[1] - 1.2 && py < bb[3] + 1.2) onPart = this.inside(this.rings(J.order[k]), px, py) || this.inside(this.rings(J.order[k]), px + 1, py) || this.inside(this.rings(J.order[k]), px - 1, py);
+        }
+        if (!onPart) plate.push([px, py, 0.5 * Math.abs(Math.sin(px * 0.7 + py * 0.3))]);
+      }
+    }
+    J._scene = { parts, plate };
+    return J._scene;
+  }
+
+  renderVals() {
+    const J = this.jig();
+    const ids = J.order;
+    const demo = this.props.demo ?? true;
+    const mode = this.props.mode ?? 'bond';
+    const partId = J.parts[this.props.part] ? this.props.part : 'frame';
+    const raw = demo ? this.state.demoT : (this.props.progress ?? 0);
+    const prog = Math.max(0, Math.min(1, Number(raw) || 0));
+    const arr = (v, fb) => (Array.isArray(v) ? v : ids.map(() => fb));
+    let align = arr(this.props.align, 1);
+    if (demo && mode === 'align') align = ids.map((id, i) => Math.max(0, Math.min(1, prog * 6 - i)));
+    const fail = arr(this.props.fail, false);
+    const missing = arr(this.props.missing, false);
+    const vfail = arr(this.props.vfail, false);
+    const tol = Number(this.props.tol ?? 0.3) || 0.3;
+    const sel = arr(this.props.sel, true);
+    const order = arr(this.props.order, 0);
+    const bonded = arr(this.props.bonded, false);
+    const picker = this.props.picker;
+    const canPick = typeof picker === 'function' && (mode === 'idle' || mode === 'done');
+    const caption = this.props.caption ?? '';
+    const showOv = this.props.overview ?? true;
+    const V = [-92, -122, 184, 244];
+    const pct = (v, o, s) => (((v - o) / s) * 100).toFixed(2) + '%';
+    const blueRing = '0 0 0 2px rgba(31, 95, 214, 0.55)';
+    const f2 = (n) => n.toFixed(2);
+    const dots = (pts) => pts.map((q) => 'M' + f2(q[0]) + ' ' + f2(q[1]) + 'h0.01').join('');
+    const seg = (lo, hi) => Math.max(0, Math.min(1, (prog - lo) / (hi - lo)));
+    const corrLines = (id, ps, k) => this.corrPts(id, k).map((c) => {
+      const t = this.applyPose(ps, c[0], c[1]);
+      return 'M' + f2(t[0]) + ' ' + f2(t[1]) + 'L' + f2(c[0]) + ' ' + f2(c[1]);
+    }).join('');
+    const scanXJ = V[0] + prog * V[2];
+    const OVSP = 3.0;
+
+    const ov = ids.map((id, i) => {
+      const P = J.parts[id];
+      const b = P.bbox;
+      const ord = Number(order[i]) || 0;
+      const a = Math.max(0, Math.min(1, Number(align[i]) || 0));
+      const failed = !!fail[i];
+      const lost = failed || !!missing[i];
+      const inRun = sel[i] !== false;
+      const it = {
+        id, no: P.no, name: P.name, coarse: P.coarse,
+        face: '#FFFFFF', edge: '#8C98A8', ew: 1.2, op: 1, edash: 'none', tf: '', cadOp: 1, scanD: '', corrD: '', vWait: '', vOk: '', vWarn: '', vBad: '',
+        rest: '', travel: '', path: '', pathColor: '#1F5FD6', pw: 1.8, pdash: 'none', dotD: '', dotW: 0, dotW2: 0,
+        bl: pct(b[0] - 4, V[0], V[2]), bt: pct(b[1] - 4, V[1], V[3]), bw: (((b[2] - b[0] + 8) / V[2]) * 100).toFixed(2) + '%', bh: (((b[3] - b[1] + 8) / V[3]) * 100).toFixed(2) + '%',
+        hl: 'transparent', ring: 'none', cursor: canPick ? 'pointer' : 'default', noClick: !canPick, on: ord > 0,
+        aria: '#' + P.no + ' ' + P.name + (ord > 0 ? ', 본딩 순서 ' + ord + '번째' : ''),
+        click: () => { if (canPick) picker(id); },
+        lx: pct(P.label[0], V[0], V[2]), ly: pct(P.label[1], V[1], V[3]),
+        labelFg: '#4A5565', labelW: 600, status: '', statusFg: '#5B6573', check: false, warn: false,
+        hasBadge: ord > 0 && (inRun || mode === 'idle'), badge: String(ord), badgeBg: '#1F5FD6', bx: pct(P.badge[0], V[0], V[2]), by: pct(P.badge[1], V[1], V[3]),
+      };
+      if (mode === 'idle') {
+        if (canPick) {
+          if (ord > 0) {
+            it.face = '#CFE0FC'; it.edge = '#1F5FD6'; it.ew = 1.8;
+            it.status = ord + '번째'; it.statusFg = '#1748A8'; it.labelFg = '#1748A8'; it.labelW = 700;
+            it.aria = '#' + P.no + ' ' + P.name + ', 본딩 순서 ' + ord + '번째. 누르면 빠져요';
+          } else {
+            it.aria = '#' + P.no + ' ' + P.name + '. 누르면 본딩 순서에 추가돼요';
+          }
+        } else {
+          it.op = 0.75;
+        }
+      } else if (mode === 'scan') {
+        // the scan line sweeps the jig; points appear where it has passed
+        it.cadOp = 0.45;
+        it.scanD = dots(this.scanPts(id, OVSP).filter((q) => q[0] <= scanXJ));
+        if (prog >= 1) { it.status = '촬영됨'; it.statusFg = '#4A5565'; }
+      } else if (mode === 'align') {
+        // CAD model snaps onto the captured point cloud
+        if (!lost) it.scanD = dots(this.scanPts(id, OVSP));
+        if (failed) {
+          it.tf = this.pose(id, 1, true).tf; it.face = '#FDECEA'; it.edge = '#D92D20'; it.ew = 1.8; it.edash = '4 3'; it.warn = true;
+          it.status = '정합 실패'; it.statusFg = '#B42318'; it.labelFg = '#B42318'; it.labelW = 700;
+          it.ring = '0 0 0 2px rgba(217, 45, 32, 0.6)'; it.hl = 'rgba(217, 45, 32, 0.05)'; it.badgeBg = '#D92D20';
+        } else if (a >= 1) {
+          it.face = '#CFE0FC'; it.edge = '#1F5FD6'; it.status = '정합 완료'; it.statusFg = '#0A6A4A'; it.check = true;
+        } else if (a > 0) {
+          const ps = this.pose(id, a, lost);
+          it.tf = ps.tf; it.face = 'rgba(31, 95, 214, 0.10)'; it.edge = '#1F5FD6'; it.ew = 1.8; it.ring = blueRing; it.hl = 'rgba(31, 95, 214, 0.05)';
+          if (!lost) it.corrD = corrLines(id, ps, 14);
+          it.status = '맞추는 중 ' + Math.round(a * 100) + '%'; it.statusFg = '#1748A8'; it.labelFg = '#1748A8'; it.labelW = 700;
+        } else {
+          it.cadOp = 0; it.status = '대기'; it.statusFg = '#667085';
+        }
+      } else if (mode === 'verify') {
+        // verification: points along the CAD bonding path are checked against the measured surface
+        it.face = '#F4F6FA';
+        const vf = !!vfail[i];
+        const lim = seg(0.15, 0.7) * P.total;
+        const bk = { w: [], ok: [], wa: [], bad: [] };
+        this.samples(P, 3.2).forEach((o) => {
+          if (o.at > lim || prog <= 0.15) { bk.w.push([o.x, o.y]); return; }
+          const dv = this.devAt(id, o.at / P.total, vf);
+          (dv > tol ? bk.bad : dv > tol * 0.7 ? bk.wa : bk.ok).push([o.x, o.y]);
+        });
+        it.vWait = dots(bk.w); it.vOk = dots(bk.ok); it.vWarn = dots(bk.wa); it.vBad = dots(bk.bad);
+        if (prog >= 1 && vf) { it.status = '실패'; it.statusFg = '#B42318'; it.warn = true; it.edge = '#D92D20'; it.ew = 1.8; it.labelFg = '#B42318'; it.labelW = 700; it.badgeBg = '#D92D20'; }
+        else if (prog >= 1) { it.status = '통과'; it.statusFg = '#0A6A4A'; it.check = true; }
+        else if (prog > 0) { it.status = '확인 중'; it.statusFg = '#0E6B59'; }
+      } else if (mode === 'bond') {
+        if (bonded[i]) {
+          it.path = P.fullD; it.travel = P.travelD; it.pathColor = '#0B7A55'; it.pw = 2; it.status = '완료'; it.statusFg = '#0A6A4A'; it.check = true; it.badgeBg = '#0B7A55';
+        } else if (id === partId) {
+          const dw = this.drawn(P, prog * P.total);
+          const q = this.locate(P, prog * P.total);
+          it.edge = '#1F5FD6'; it.ew = 1.8; it.rest = P.fullD; it.path = dw.done; it.pw = 2.4;
+          it.dotD = 'M' + q.x.toFixed(2) + ' ' + q.y.toFixed(2) + 'h0.01'; it.dotW = 8; it.dotW2 = 12;
+          it.status = '본딩 중'; it.statusFg = '#1748A8'; it.labelFg = '#1748A8'; it.labelW = 700;
+        } else {
+          it.rest = P.fullD; it.status = '대기'; it.statusFg = '#667085';
+        }
+      } else if (mode === 'done') {
+        it.path = P.fullD; it.travel = P.travelD; it.pathColor = '#0B7A55'; it.pw = 2;
+        it.check = true; it.status = '본딩 완료'; it.statusFg = '#0A6A4A'; it.badgeBg = '#0B7A55';
+      }
+      if (!inRun && mode !== 'idle') {
+        it.op = 0.3; it.rest = ''; it.path = ''; it.travel = ''; it.dotD = ''; it.scanD = mode === 'scan' ? it.scanD : ''; it.corrD = ''; it.vWait = ''; it.vOk = ''; it.vWarn = ''; it.vBad = '';
+        it.tf = ''; it.cadOp = 1; it.edash = 'none'; it.face = '#FFFFFF'; it.edge = '#8C98A8';
+        it.check = false; it.warn = false; it.hasBadge = false;
+        it.status = canPick ? '눌러서 추가' : '제외'; it.statusFg = '#667085'; it.labelFg = '#667085'; it.labelW = 500;
+        it.ring = 'none'; it.hl = 'transparent';
+      }
+      if (id === partId && it.ring === 'none' && (inRun || mode === 'idle')) {
+        it.ring = '0 0 0 1.5px rgba(31, 95, 214, 0.45)';
+        it.hl = 'rgba(31, 95, 214, 0.04)';
+      }
+      return it;
+    });
+
+    // detail panel: one part enlarged — scan / CAD registration / path generation / bonding each look different
+    const P = J.parts[partId];
+    const pi = ids.indexOf(partId);
+    const pFailed = !!fail[pi];
+    const pLost = pFailed || !!missing[pi];
+    const isBond = mode === 'bond';
+    const dist = prog * P.total;
+    const q = this.locate(P, isBond ? dist : 0);
+    const vbA = P.vb.split(' ').map(Number);
+    const unit = Math.max(vbA[2], vbA[3]);
+    const detSp = Math.max(unit / 95, Math.sqrt(this.area(partId) / 450));
+    const R = this.regInfo(partId);
+    const KC = 26;
+    const d = {
+      vb: P.vb, outline: P.outline, features: P.features || '', tape: P.tape || '',
+      face: '#EEF2F6', edge: '#8C98A8',
+      scanD: '', scanOp: 0.7, cadD: '', cadTf: '', cadOp: 1, cadFace: 'none', cadEdge: '#1F5FD6', cadDash: 'none', corrD: '', scanLineD: '',
+      vRing: '', vWait: '', vOk: '', vWarn: '', vBad: '', vHead: '', hasVAlert: false,
+      preview: '', previewColor: '#5F8DE0', previewDash: '7 5', rest: '', travel: P.travelD, done: '', doneColor: '#1F5FD6',
+      startD: 'M' + P.start[0] + ' ' + P.start[1] + 'h0.01', dotD: '',
+      no: P.no, name: P.name, mode: '', modeFg: '#1748A8',
+      sub: 'CAD 본딩 경로 ' + P.lenMM.toFixed(1) + ' mm' + (P.segs > 1 ? ' · ' + P.segs + '구간' : '') + ' · 예상 ' + P.sec.toFixed(1) + '초',
+      hasAlert: false, hasSteps: false, steps: [],
+      noTxt: '#' + P.no, plateD: '', plateFill: 'none', plateEdge: 'none', pcd: [], cads: [], sceneCorrD: '', tags: [],
+    };
+    let la = 0;
+    if (isBond && bonded[pi]) {
+      d.done = P.fullD; d.doneColor = '#0B7A55'; d.mode = '본딩 완료'; d.modeFg = '#0A6A4A';
+    } else if (isBond) {
+      const dw = this.drawn(P, dist);
+      d.rest = P.fullD; d.done = dw.done; d.dotD = 'M' + q.x.toFixed(2) + ' ' + q.y.toFixed(2) + 'h0.01';
+      d.mode = '본딩 중 ' + Math.round(prog * 100) + '%';
+    } else if (mode === 'done') {
+      d.done = P.fullD; d.doneColor = '#0B7A55'; d.mode = sel[pi] !== false ? '본딩 완료' : '이번 작업 제외'; d.modeFg = sel[pi] !== false ? '#0A6A4A' : '#667085';
+      if (sel[pi] === false) { d.done = ''; d.preview = P.fullD; d.previewColor = '#98A4B3'; }
+    } else if (mode === 'scan') {
+      const sx = vbA[0] + prog * vbA[2];
+      const pts = this.scanPts(partId, detSp).filter((o) => o[0] <= sx);
+      d.face = '#FFFFFF'; d.edge = '#C3CCD7'; d.features = ''; d.tape = ''; d.travel = ''; d.startD = '';
+      d.scanD = dots(pts);
+      d.scanLineD = prog < 1 ? 'M' + f2(sx) + ' ' + f2(vbA[1]) + 'V' + f2(vbA[1] + vbA[3]) : '';
+      d.mode = prog < 1 ? '3D 촬영 중 ' + Math.round(prog * 100) + '%' : '촬영 완료';
+      d.sub = '점군 ' + pts.length + '점' + (prog < 1 ? ' · 스캔 중' : ' · 정합에 사용돼요');
+    } else if (mode === 'align') {
+      const a = Math.max(0, Math.min(1, Number(align[pi]) || 0));
+      la = a;
+      const nScan = pLost ? 0 : this.scanPts(partId, detSp).length;
+      d.outline = ''; d.features = ''; d.tape = ''; d.travel = ''; d.startD = '';
+      d.scanD = pLost ? '' : (P._scanDet && P._scanDetSp === detSp ? P._scanDet : (P._scanDetSp = detSp, P._scanDet = dots(this.scanPts(partId, detSp))));
+      d.cadD = P.outline;
+      if (pFailed) {
+        d.cadTf = this.pose(partId, 1, true).tf; d.cadFace = 'rgba(217, 45, 32, 0.06)'; d.cadEdge = '#D92D20'; d.cadDash = '6 4';
+        d.mode = '정합 실패'; d.modeFg = '#B42318'; d.hasAlert = true;
+        d.sub = '대응점을 찾지 못했어요 · 촬영 데이터에 이 부품이 없어요';
+      } else if (a >= 1) {
+        d.cadFace = 'rgba(31, 95, 214, 0.16)'; d.scanOp = 0.45;
+        d.mode = '정합 완료'; d.modeFg = '#0A6A4A';
+        d.sub = 'RMS ' + R.rms.toFixed(2) + ' mm · ICP 반복 ' + R.it + '회 · 대응점 ' + KC + '쌍';
+      } else if (a > 0) {
+        const ps = this.pose(partId, a, pLost);
+        const itn = Math.max(1, Math.round(a * R.it));
+        d.cadTf = ps.tf; d.cadFace = 'rgba(31, 95, 214, 0.07)';
+        if (!pLost) d.corrD = corrLines(partId, ps, KC);
+        d.mode = '정합 중 ' + Math.round(a * 100) + '%';
+        d.sub = pLost ? 'ICP 반복 ' + itn + '/' + R.it + ' · 대응점 0쌍 · 맞출 촬영 데이터가 없어요' : 'ICP 반복 ' + itn + '/' + R.it + ' · RMS ' + (R.rms + (2.6 - R.rms) * ps.e).toFixed(2) + ' mm · 대응점 ' + KC + '쌍';
+      } else {
+        d.cadTf = this.pose(partId, 0, false).tf; d.cadEdge = '#8C98A8'; d.cadDash = '5 4'; d.cadOp = 0.85;
+        d.mode = '정합 대기'; d.modeFg = '#5B6573';
+        d.sub = pLost ? '촬영 데이터에 이 부품이 보이지 않아요' : '촬영 데이터 ' + nScan + '점 · CAD 모델을 맞출 준비';
+      }
+    } else if (mode === 'verify') {
+      // verification checklist: ① registration error → ② path-to-surface match → ③ reach · collision → ④ final
+      const vf = !!vfail[pi];
+      const cur = prog >= 1 ? 4 : prog < 0.15 ? 0 : prog < 0.7 ? 1 : prog < 0.9 ? 2 : 3;
+      d.face = '#F4F6FA'; d.travel = ''; d.startD = '';
+      d.scanD = P._scanDet && P._scanDetSp === detSp ? P._scanDet : (P._scanDetSp = detSp, P._scanDet = dots(this.scanPts(partId, detSp)));
+      d.scanOp = 0.26;
+      const smp = this.samples(P, unit * 0.016);
+      const lim = seg(0.15, 0.7) * P.total;
+      const bk = { w: [], ok: [], wa: [], bad: [], all: [] };
+      let maxDev = 0, nChk = 0;
+      smp.forEach((o) => {
+        if (o.at > lim || cur === 0) { bk.w.push([o.x, o.y]); return; }
+        const dv = this.devAt(partId, o.at / P.total, vf);
+        maxDev = Math.max(maxDev, dv); nChk++;
+        bk.all.push([o.x, o.y]);
+        (dv > tol ? bk.bad : dv > tol * 0.7 ? bk.wa : bk.ok).push([o.x, o.y]);
+      });
+      d.vWait = dots(bk.w); d.vOk = dots(bk.ok); d.vWarn = dots(bk.wa); d.vBad = dots(bk.bad); d.vRing = dots(bk.all);
+      if (cur === 1) { const hq = this.locate(P, lim); d.vHead = 'M' + f2(hq.x) + ' ' + f2(hq.y) + 'h0.01'; }
+      const names = ['정합 오차', '경로-표면 일치', '도달 · 충돌', '최종 확인'];
+      d.hasSteps = true;
+      d.steps = names.map((t, k) => {
+        const failed = vf && ((k === 1 && cur > 1) || (k === 3 && cur === 4));
+        if (failed) return { t: '✕ ' + t, bg: '#FDECEA', fg: '#B42318', ring: 'none' };
+        if (k < cur || (k === 3 && cur === 4)) return { t: '✓ ' + t, bg: '#E5F4EC', fg: '#0A6A4A', ring: 'none' };
+        if (k === cur) return { t: (k + 1) + ' ' + t, bg: '#0E7C66', fg: '#FFFFFF', ring: '0 6px 14px -8px rgba(14, 124, 102, 0.8)' };
+        return { t: (k + 1) + ' ' + t, bg: 'rgba(255, 255, 255, 0.94)', fg: '#5B6573', ring: 'inset 0 0 0 1px #E2E7EE' };
+      });
+      d.mode = cur === 4 ? (vf ? '검증 실패' : '검증 통과') : prog > 0 ? '검증 중' : '검증 대기';
+      d.modeFg = cur === 4 && vf ? '#B42318' : cur === 4 ? '#0A6A4A' : '#0E6B59';
+      d.hasVAlert = cur === 4 && vf;
+      const R2 = this.regInfo(partId);
+      d.sub = [
+        '정합 오차 확인 · RMS ' + R2.rms.toFixed(2) + ' mm · 기준 이내',
+        '경로점 ' + nChk + ' / ' + smp.length + ' 확인 · 최대 편차 ' + maxDev.toFixed(2) + ' mm · 허용 ' + tol.toFixed(2) + ' mm',
+        '로봇 도달 · 관절 한계 · 지그 충돌 확인 중',
+        '모든 항목 최종 확인 중',
+        vf ? '경로 일부가 표면에서 ' + maxDev.toFixed(2) + ' mm 벗어나요 (허용 ' + tol.toFixed(2) + ' mm)' : '최대 편차 ' + maxDev.toFixed(2) + ' mm · 도달 가능 · 충돌 없음',
+      ][cur];
+    } else {
+      d.preview = P.fullD;
+      d.mode = '경로 미리보기';
+    }
+
+    const scene = !!(this.props.scene ?? false);
+    let sceneInfo = null;
+    if (scene) {
+      const S = this.scenePts();
+      const sx = mode === 'scan' && prog < 1 ? V[0] + prog * V[2] : Infinity;
+      const lostMask = ids.map((id, i) => !!fail[i] || !!missing[i]);
+      const colors = ['#CBD3DD', '#A9B4C2', '#8A97A8', '#6C7A8E', '#4F5C70', '#364152'];
+      const widths = [2.2, 2.8, 2.8, 2.8, 2.8, 2.8];
+      const edges = [2, 6, 9, 12, 15];
+      const binOf = (dep) => { let k = 0; while (k < edges.length && dep >= edges[k]) k++; return k; };
+      const key = lostMask.join('') + '|' + (sx === Infinity ? 'all' : Math.round(prog * 160));
+      let pcd = this._pcd && this._pcd.key === key ? this._pcd.val : null;
+      if (!pcd) {
+        const buckets = [[], [], [], [], [], []];
+        let cnt = 0;
+        const push = (q) => { if (q[0] <= sx) { buckets[binOf(q[2])].push('M' + f2(q[0]) + ' ' + f2(q[1]) + 'h0.01'); cnt++; } };
+        S.plate.forEach(push);
+        ids.forEach((id, i) => { if (!lostMask[i]) S.parts[id].forEach(push); });
+        pcd = { list: buckets.map((bk, k) => ({ d: bk.join(''), color: colors[k], w: widths[k] })).filter((bk) => bk.d), cnt };
+        this._pcd = { key, val: pcd };
+      }
+      Object.assign(d, {
+        vb: V.join(' '), pcd: pcd.list, plateD: J.plate.outline, plateFill: '#F4F6F9', plateEdge: '#D5DBE3',
+        outline: '', features: '', tape: '', preview: '', rest: '', travel: '', done: '', startD: '', dotD: '', scanD: '', cadD: '', corrD: '', vRing: '', vWait: '', vOk: '', vWarn: '', vBad: '', vHead: '', hasVAlert: false,
+        hasAlert: false, hasSteps: false, steps: [], noTxt: '', name: '지그 전체 · 3D 점군',
+        scanLineD: sx !== Infinity ? 'M' + f2(sx) + ' ' + f2(V[1]) + 'V' + f2(V[1] + V[3]) : '',
+        tags: ids.map((id, i) => ({ x: f2(J.parts[id].badge[0]), y: f2(J.parts[id].badge[1] + 2), t: '#' + J.parts[id].no, fs: 6, sw: 1.8, fg: lostMask[i] ? '#B42318' : '#121722' })),
+      });
+      sceneInfo = { corr: false, wait: false, failN: 0 };
+      if (mode === 'align') {
+        const cads = [];
+        let corr = '', doneN = 0, runN = 0, failN = 0, nIn = 0;
+        ids.forEach((id, i) => {
+          if (sel[i] === false) return;
+          nIn++;
+          const Pp = J.parts[id];
+          const a = Math.max(0, Math.min(1, Number(align[i]) || 0));
+          const foc = id === partId;
+          if (fail[i]) { failN++; cads.push({ d: Pp.coarse, tf: this.pose(id, 1, true).tf, face: 'rgba(217, 45, 32, 0.08)', edge: '#D92D20', ew: foc ? 2.4 : 1.8, dash: '5 3' }); }
+          else if (a >= 1) { doneN++; cads.push({ d: Pp.coarse, tf: '', face: 'rgba(31, 95, 214, 0.14)', edge: '#1F5FD6', ew: foc ? 2.6 : 1.7, dash: 'none' }); }
+          else if (a > 0) { runN++; const ps = this.pose(id, a, lostMask[i]); cads.push({ d: Pp.coarse, tf: ps.tf, face: 'rgba(31, 95, 214, 0.07)', edge: '#1F5FD6', ew: 2.4, dash: 'none' }); if (!lostMask[i]) corr += corrLines(id, ps, 16); }
+          else { sceneInfo.wait = true; cads.push({ d: Pp.coarse, tf: this.pose(id, 0, false).tf, face: 'none', edge: '#98A2B3', ew: 1.3, dash: '4 3' }); }
+        });
+        d.cads = cads; d.sceneCorrD = corr;
+        sceneInfo.corr = !!corr; sceneInfo.failN = failN;
+        d.mode = failN ? '정합 실패 ' + failN + '개' : runN ? '정합 중' : nIn && doneN === nIn ? '정합 완료 ' + doneN + '/' + nIn : '정합 대기';
+        d.modeFg = failN ? '#B42318' : nIn && doneN === nIn ? '#0A6A4A' : '#1748A8';
+        d.name = '점군 + CAD 정합';
+        d.sub = '촬영 점 ' + pcd.cnt.toLocaleString('ko-KR') + '개 · CAD 모델 ' + doneN + '/' + nIn + '개 정합됨' + (failN ? ' · 실패 ' + failN + '개' : '');
+      } else {
+        d.mode = sx !== Infinity ? '촬영 중 ' + Math.round(prog * 100) + '%' : '촬영 완료';
+        d.modeFg = sx !== Infinity ? '#1748A8' : '#0A6A4A';
+        d.sub = '점 ' + pcd.cnt.toLocaleString('ko-KR') + '개 · 색이 진할수록 지그 윗면에서 깊어요';
+      }
+    }
+
+    const sw = {
+      dot: 'width: 11px; height: 11px; border-radius: 50%; background: #1F5FD6; box-shadow: 0 0 0 3px rgba(31, 95, 214, 0.22);',
+      solid: 'width: 20px; height: 4px; border-radius: 2px; background: #1F5FD6;',
+      dash: 'width: 20px; height: 0; border-top: 2px dashed #8C98A8;',
+      blueDash: 'width: 20px; height: 0; border-top: 2.5px dashed #5F8DE0;',
+      start: 'width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; border: 3px solid #1F5FD6; box-sizing: border-box;',
+      green: 'width: 20px; height: 4px; border-radius: 2px; background: #0B7A55;',
+      tape: 'width: 18px; height: 10px; border-radius: 3px; background: #F8DCC4; border: 1px solid #D9995B;',
+      rib: 'width: 18px; height: 10px; border-radius: 3px; background: #DCE2EA; border: 1px solid #B8C1CD;',
+      scanDot: 'width: 8px; height: 8px; border-radius: 50%; background: #6B7A90;',
+      scanLine: 'width: 3px; height: 14px; border-radius: 2px; background: #1F5FD6;',
+      cad: 'width: 18px; height: 10px; border-radius: 3px; background: rgba(31, 95, 214, 0.12); border: 1.5px solid #1F5FD6; box-sizing: border-box;',
+      cadWait: 'width: 18px; height: 10px; border-radius: 3px; border: 1.5px dashed #8C98A8; box-sizing: border-box;',
+      cadFail: 'width: 18px; height: 10px; border-radius: 3px; background: rgba(217, 45, 32, 0.06); border: 1.5px dashed #D92D20; box-sizing: border-box;',
+      corr: 'width: 18px; height: 0; border-top: 1.5px solid #EB6834;',
+      vLine: 'width: 20px; height: 0; border-top: 2.5px dashed #6250D6;',
+      vDot: 'width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #6250D6; box-sizing: border-box;',
+      vArrow: 'width: 0; height: 0; border-left: 8px solid #6250D6; border-top: 5px solid transparent; border-bottom: 5px solid transparent;',
+      vStart: 'width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; border: 3px solid #6250D6; box-sizing: border-box;',
+      depth: 'width: 44px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, #CBD3DD, #364152);',
+      okDot: 'width: 10px; height: 10px; border-radius: 50%; background: #0CA30C;',
+      warnDot: 'width: 10px; height: 10px; border-radius: 50%; background: #FAB219;',
+      badDot: 'width: 10px; height: 10px; border-radius: 50%; background: #D03B3B;',
+      waitDot: 'width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid #B8C1CD; box-sizing: border-box;',
+    };
+    let legend;
+    let feat = true;
+    if (isBond && !bonded[pi]) legend = [{ sw: sw.dot, t: '로봇 위치' }, { sw: sw.solid, t: '바른 경로' }, { sw: sw.dash, t: '남은 경로' }];
+    else if (mode === 'done' || (isBond && bonded[pi])) legend = [{ sw: sw.green, t: '본딩 완료' }];
+    else if (mode === 'scan') { legend = [{ sw: sw.scanDot, t: '촬영된 점' }, { sw: sw.scanLine, t: '스캔 위치' }]; feat = false; }
+    else if (mode === 'align') {
+      feat = false;
+      if (pFailed) legend = [{ sw: sw.cadFail, t: 'CAD 모델 · 맞출 데이터 없음' }];
+      else if (la > 0 && la < 1) legend = (pLost ? [] : [{ sw: sw.scanDot, t: '촬영 데이터(점군)' }]).concat([{ sw: sw.cad, t: 'CAD 모델' }]).concat(pLost ? [] : [{ sw: sw.corr, t: '대응점' }]);
+      else if (la >= 1) legend = [{ sw: sw.scanDot, t: '촬영 데이터(점군)' }, { sw: sw.cad, t: 'CAD 모델 · 정합됨' }];
+      else legend = (pLost ? [] : [{ sw: sw.scanDot, t: '촬영 데이터(점군)' }]).concat([{ sw: sw.cadWait, t: 'CAD 모델 · 대기' }]);
+    } else if (mode === 'verify') {
+      legend = [{ sw: sw.okDot, t: '허용 범위' }, { sw: sw.warnDot, t: '주의' }, { sw: sw.badDot, t: '허용 초과' }, { sw: sw.waitDot, t: '확인 전' }];
+      feat = false;
+    } else legend = [{ sw: sw.blueDash, t: 'CAD 본딩 경로' }, { sw: sw.start, t: '시작점' }];
+    if (sceneInfo) {
+      feat = false;
+      legend = [{ sw: sw.depth, t: '깊이 (얕음 → 깊음)' }];
+      if (mode === 'align') {
+        legend.push({ sw: sw.cad, t: 'CAD 모델 · 정합됨' });
+        if (sceneInfo.wait) legend.push({ sw: sw.cadWait, t: 'CAD 모델 · 대기' });
+        if (sceneInfo.corr) legend.push({ sw: sw.corr, t: '대응점' });
+        if (sceneInfo.failN) legend.push({ sw: sw.cadFail, t: '맞출 데이터 없음' });
+      } else if (mode === 'scan' && prog < 1) legend.push({ sw: sw.scanLine, t: '스캔 위치' });
+    }
+    if (feat && P.tape) legend.push({ sw: sw.tape, t: '접착 테이프 위치' });
+    else if (feat && P.features) legend.push({ sw: sw.rib, t: '테두리 립 · 리브' });
+
+    const slot = (list, k, empty) => list[k] || empty;
+    for (let k = 0; k < 6; k++) d['pcd' + k] = slot(d.pcd, k, { d: '', color: 'none', w: 0 });
+    for (let k = 0; k < 5; k++) d['cad' + k] = slot(d.cads, k, { d: '', tf: '', face: 'none', edge: 'none', ew: 0, dash: 'none' });
+    for (let k = 0; k < 5; k++) d['tag' + k] = slot(d.tags, k, { x: '0', y: '0', t: '', fs: 0, sw: 0, fg: 'none' });
+
+    return {
+      plateD: J.plate.outline,
+      magD: J.magD,
+      showOv,
+      dMinH: showOv ? '320px' : (this.props.detailH ?? '520px'),
+      ov,
+      d,
+      scan: { on: mode === 'scan' && prog < 1, left: (prog * 100).toFixed(2) + '%', pct: Math.round(prog * 100) + '%' },
+      hasCaption: caption !== '',
+      capDet: !showOv && caption !== '',
+      caption,
+      hasLegend: legend.length > 0,
+      legend,
+      showCoords: !!(this.props.coords ?? false) && isBond,
+      co: J.rot === 180
+        ? { x: (-q.x).toFixed(1), y: isNaN(q.h) ? '—' : q.h.toFixed(1), z: q.y.toFixed(1) }
+        : { x: q.x.toFixed(1), y: isNaN(q.h) ? '—' : q.h.toFixed(1), z: (-q.y).toFixed(1) },
+    };
+  }
+}
+</script>
+</body>
+</html>

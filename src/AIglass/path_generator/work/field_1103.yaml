@@ -1,0 +1,79 @@
+# 현장 조정 규칙 — 대시보드 출력(bonding_path1029) → bonding_path1103 (2026-11-03)
+#   python3 -s path_generator/work/field_adjust.py path_generator/work/field_1103.yaml <결과 폴더> \
+#       --check frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1103
+# 11-02·03 에 로봇 쪽 bonding_path1030 을 손으로 고친 것을 순서대로 적었다. 결과는 그 손 CSV 와 숫자까지 같다 (--check).
+# path4·5 는 거울 짝인데 값이 서로 다르다 (실제 부품·지그에 맞춘 값) — 다른 부품·지그에 그대로 쓰지 말 것.
+# 경로(base)·ref·split_script 는 이 파일 기준 상대 경로.
+split_script: ../../frcobot_ros2/fairino5_v6_moveit2_config/scripts/split_path_strokes.py
+paths:
+  path1:
+    base: ../../frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1029/path1.csv
+    steps:
+      - op: shape_from_csv
+        labels: [5, 7, 8]
+        ref: field/s1101_203829_l578_path1.csv
+        why: "11-02 오른쪽·왼쪽 끝 ㄷ자 — 11-01 20:38 스캔 보정 후처리 모양(label 5 다리별 바깥 0.8/0.7/0.2 mm·모서리 둥글게·끝 1 mm 연장, label 7 바깥 0.1, label 8 바깥 0.5)"
+      - op: offset_outward
+        labels: [7]
+        mm: 0.5
+        why: "11-02 label 7 바깥 0.5 mm 더 (합 0.6)"
+      - op: offset_outward
+        labels: [8]
+        mm: 0.1
+        why: "11-02 label 8 은 label 7 과 같게 합 0.6 — ref 의 0.5 위에 0.1"
+      - op: move_s_ranges
+        ranges: {6: ["11-60", "83-131"], 10: ["25-56"], 12: ["20-63"], 14: ["34-67"]}
+        dx_mm: -0.3
+        ramp_mm: 3
+        why: "11-03 노즐 높이 구간(label YAML tcp_z_zones)과 같은 자리의 경로를 −x 0.3 mm (구간 앞뒤 3 mm 에서 서서히)"
+      - op: extend_start_surface
+        label: 6
+        margin_mm: 0.3
+        why: "11-03 왼쪽 사이드(label 6 시작, 옆벽에서 올라가는 선)를 옆벽 끝까지 — 같은 CAD 면을 따라 아래 모서리 0.3 mm 앞까지"
+  path2:
+    base: ../../frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1029/path2.csv
+  path3:
+    base: ../../frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1029/path3.csv
+  path4:
+    base: ../../frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1029/path4.csv
+    steps:
+      - op: recenter_on_land
+        labels: [2]
+        why: "10-30 좁은 랜드 가운데로"
+      - op: split_strokes
+        label: 2
+        mid_of: "140.1-149.4,286.5-292.8"
+        why: "10-30 U자(s 145.1)·ㄱ자(s 291.1) 코너 가운데서 끊기 → label 2·3·4, 겹침 0.5 mm"
+      - op: extend_start
+        label: 4
+        along: 3
+        dx_mm: -1.0
+        why: "11-03 ㄱ자 다시 시작(label 4)을 1 mm 더 아래(−x)에서 — label 3 과 겹침 약 1.5 mm"
+      - op: move_region
+        labels: [2, 3]
+        x_from: -607
+        x_full: -617
+        dx_mm: -0.5
+        why: "11-03 U자 쪽 전체를 모양 그대로 0.5 mm 아래로 (U자 끝이 다리 끝 쪽으로)"
+  path5:
+    base: ../../frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1029/path5.csv
+    steps:
+      - op: recenter_on_land
+        labels: [1]
+        why: "10-30 좁은 랜드 가운데로"
+      - op: split_strokes
+        label: 1
+        mid_of: "0-13.7,150.8-160.1"
+        why: "10-30 ㄱ자(s 11.1)·U자(s 157.2) 코너 가운데서 끊기 → label 1·2·3, 겹침 0.5 mm"
+      - op: move_region
+        labels: [2, 3]
+        x_from: -607
+        x_full: -617
+        dy_mm: 0.5
+        why: "11-02 U자 쪽 로봇 +y 0.5 mm"
+      - op: move_region
+        labels: [2, 3]
+        x_from: -607
+        x_full: -617
+        dx_mm: -1.0
+        why: "11-03 U자 쪽 전체를 모양 그대로 1.0 mm 아래로 (11-03 +y 0.5 더 옮긴 것은 되돌림)"

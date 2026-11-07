@@ -1,0 +1,1166 @@
+{
+  "schema_version": 1,
+  "status": "PLANNED",
+  "preview_only": true,
+  "execution_requested": false,
+  "reference_frame": "base_link",
+  "tcp_frame": "fr5_tool_tcp",
+  "orientation_mode": "surface_normal",
+  "csv_x_axis": "+x",
+  "csv_z_axis": "+z",
+  "csv_to_base_yaw_deg": 0.0,
+  "scope": "Selected CSV process path only; nozzle ON/OFF is externally controlled. Collision checking is sampled and limited to the registered scene.",
+  "orientation_settings": {
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 95.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "orientation_metrics": {
+    "max_tilt_deg": 10.00000000000005,
+    "max_step_deg": 16.88718539888963,
+    "max_surface_normal_deviation_deg": 90.05937371154151,
+    "start_saved_orientation_difference_deg": null
+  },
+  "start_offset_base_m": [
+    3.783954442559967e-06,
+    -0.00012149481304242482,
+    -0.0006893654271085542
+  ],
+  "source_length_m": 0.6597216147299666,
+  "length_m": 0.6585853787286458,
+  "saved_position_m": null,
+  "orientation_xyzw": null,
+  "rotation_csv_to_base": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "csv_file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/path1.csv",
+  "csv_sha256": "85da2eec92ed8210714c84a625294959c4dac2bc545f2aede1bc57c7056667a1",
+  "start_pose_file": "",
+  "start_pose_sha256": null,
+  "csv_first_point_m": [
+    -0.58017858,
+    0.06215462,
+    0.03619023
+  ],
+  "csv_first_point_source_m": [
+    -0.58017858,
+    0.06215462,
+    0.03619023
+  ],
+  "csv_coordinate_mode": "base_link_absolute",
+  "path_format": "aiglass_xyz_normals_v1",
+  "path_segments": [
+    {
+      "label": 1,
+      "first_index": 0,
+      "last_index": 9,
+      "point_count": 10,
+      "process_length_m": 0.0016842253577513562,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 2,
+      "first_index": 10,
+      "last_index": 28,
+      "point_count": 19,
+      "process_length_m": 0.004757458563131852,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 4,
+      "first_index": 29,
+      "last_index": 46,
+      "point_count": 18,
+      "process_length_m": 0.0041741299323273615,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 5,
+      "first_index": 47,
+      "last_index": 109,
+      "point_count": 63,
+      "process_length_m": 0.018658088096214547,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 6,
+      "first_index": 110,
+      "last_index": 600,
+      "point_count": 491,
+      "process_length_m": 0.14474150976064468,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 7,
+      "first_index": 601,
+      "last_index": 622,
+      "point_count": 22,
+      "process_length_m": 0.005665633418723236,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 8,
+      "first_index": 623,
+      "last_index": 682,
+      "point_count": 60,
+      "process_length_m": 0.015402960221207717,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 10,
+      "first_index": 683,
+      "last_index": 990,
+      "point_count": 308,
+      "process_length_m": 0.0915369536064704,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 11,
+      "first_index": 991,
+      "last_index": 1035,
+      "point_count": 45,
+      "process_length_m": 0.013614928459105089,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 12,
+      "first_index": 1036,
+      "last_index": 1300,
+      "point_count": 265,
+      "process_length_m": 0.08133085493945305,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 13,
+      "first_index": 1301,
+      "last_index": 1344,
+      "point_count": 44,
+      "process_length_m": 0.013327139716360226,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    },
+    {
+      "label": 14,
+      "first_index": 1345,
+      "last_index": 1644,
+      "point_count": 300,
+      "process_length_m": 0.08888506464798647,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.7000000000000002,
+      "tcp_z_zones": [],
+      "tcp_shift_range_mm": [
+        -0.7000000000000002,
+        -0.7000000000000002
+      ]
+    }
+  ],
+  "tcp_z_reference_mm": 6.7,
+  "available_labels": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "selected_labels": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "dispense_point_count": 1621,
+  "source_process_speed_mm_s": [
+    3.3,
+    120.0
+  ],
+  "id": "all",
+  "id_real": "all",
+  "execution_bundle_requested": true,
+  "selection_mode": "id_real_execution_bundle",
+  "label_path_dir": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels",
+  "skipped_labels": [],
+  "label_config_files": [
+    {
+      "id": 1,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_1.yaml",
+      "sha256": "6ddb93b8c2468f8ae04f09cbd6a68a5d9ac7b8a075939fd0445b29b614cefd65",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 2,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_2.yaml",
+      "sha256": "8cc15191792cfface081113ed16c8096f059e3293be37471c490a12b8540d051",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 4,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_4.yaml",
+      "sha256": "bf40df155f70704ecc54b32c31807b3044d4940bf5f60e8553834edc11a8e516",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 5,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_5.yaml",
+      "sha256": "6077e382b21c8de880231b7b87b4ae517378bcea7293f174a46bbdb9b9fc8eee",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 95.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 6,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_6.yaml",
+      "sha256": "0e10d8290766b0b14867df9e287eb77b389e630fe94ee7290e0ab9088d5a17db",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 7,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_7.yaml",
+      "sha256": "91574137af69e73e99f5cc8fa6fedf44afbf157c3e4ac40316b73b3aa3f888f4",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 95.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 8,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_8.yaml",
+      "sha256": "4fffb4598f502e0c14e108341e806379363cd9b6bfe79278b79d0ffd22fc5264",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 95.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 10,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_10.yaml",
+      "sha256": "1363f8e3b299de668dc29c00eaad5c51440c7ec47e759ed17b374fc963ae8e43",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 11,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_11.yaml",
+      "sha256": "076cbdf6122900719f0827a8ca92cebb27a122e3b715bebd9a9bff9f60099796",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 12,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_12.yaml",
+      "sha256": "283ec27d0a3b5a69d0aeaefa4f07d4d3ac21ef69963d79f4e9e0a4cc8c6c303c",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 13,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_13.yaml",
+      "sha256": "aa0d6b1a18ffeac5711f18565a91b2a725c0d19dc2d8b89f07c640694f1aae9a",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    },
+    {
+      "id": 14,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/yaml_file/label_14.yaml",
+      "sha256": "38e2ed3a9b42dc39de50ad5ba0d2ed96bfff10e2ad6439b87d6ac66f23d07dc4",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.003,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0,
+      "speed_zones": [],
+      "tcp_z_zones": [],
+      "skip": false
+    }
+  ],
+  "label_config_files_created": [],
+  "effective_parameters": {
+    "id": "all",
+    "id_real": "all",
+    "csv_file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/path1.csv",
+    "start_pose_file": "",
+    "label_path_dir": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels",
+    "output_dir": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/preview",
+    "reference_dir": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/bundle",
+    "csv_x_axis": "+x",
+    "csv_z_axis": "+z",
+    "csv_to_base_yaw_deg": 0.0,
+    "csv_coordinate_mode": "base_link_absolute",
+    "required_tool_link": "dispenser_tcp",
+    "check_moveit": true,
+    "step_between_labels": false,
+    "max_step_m": 0.0001,
+    "max_joint_step_rad": 0.05,
+    "scale": 0.05,
+    "target_tcp_speed_mm_s": 2.0,
+    "default_approach_speed_m_s": 0.02,
+    "default_retreat_speed_m_s": 0.02,
+    "tcp_acceleration_mm_s2": 100.0,
+    "planned_tcp_speed_tolerance_mm_s": 0.02,
+    "tracking_joint_speed_rad_s": 0.6,
+    "move_knot_tolerance_mm": 0.1,
+    "move_knot_orientation_tolerance_deg": 0.2,
+    "require_case_obstacle": true,
+    "use_lead_segments": false,
+    "lead_distance_factor": 1.1,
+    "max_process_duration_sec": 300.0,
+    "service_timeout_sec": 300.0,
+    "use_sim_time": false,
+    "joint_corridor_enabled": true,
+    "joint_corridor_apply_to_approach": true,
+    "joint_corridor_names": [
+      "j1",
+      "j2",
+      "j3"
+    ],
+    "joint_corridor_min_rad": [
+      -0.698132,
+      -2.007129,
+      1.300652
+    ],
+    "joint_corridor_max_rad": [
+      1.620655,
+      -0.7286,
+      2.70526
+    ],
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 95.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "settings_file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/config/path_preview.yaml",
+  "settings_file_sha256": "6b0ad25ee9738a15f82f062857a27153fe6216e5c3c427fd4222c136493e2af9",
+  "effective_parameters_sha256": "b5e2f6c821343c2ed915c12808d36958402598da9a5232c3437584cc04e9bf71",
+  "path_start_source": "csv_absolute_base_link",
+  "point_count": 1645,
+  "start_position_m": [
+    -0.5801747960455574,
+    0.062033125186957576,
+    0.03550086457289144
+  ],
+  "end_position_m": [
+    -0.5604627135361007,
+    0.06842839042108552,
+    0.03665528457289145
+  ],
+  "max_step_m": 0.0001,
+  "joint_step_limit_rad": 0.05,
+  "joint_corridor": {
+    "enabled": true,
+    "apply_to_approach": true,
+    "bounds_rad": {
+      "j1": [
+        -0.698132,
+        1.620655
+      ],
+      "j2": [
+        -2.007129,
+        -0.7286
+      ],
+      "j3": [
+        1.300652,
+        2.70526
+      ]
+    }
+  },
+  "velocity_acceleration_scale": 0.05,
+  "updated_at_utc": "2026-10-29T14:11:37.785795+00:00",
+  "kinematic_model_sha256": "02d06f408b6fa849f33703901d736205d75bdd689c42317f87365f47df89963a",
+  "semantic_model_sha256": "f351e67a2045de6ec5dcf5561cfd3b6c93a65f9e7a98e0ae52dca36dfdef0933",
+  "robot_description_sha256": "40532572d34413a57d2cc86ae650eac9bd9315cb16ef72bcc96924dd2f6d12ef",
+  "world_object_ids": [
+    "fr5_case"
+  ],
+  "case_obstacle_sha256": "5e813196a028f81a98159e6dd0c9984c86b2c29782ce69920d575410f49f05dd",
+  "start_ik_error_code": 1,
+  "start_ik_joint_positions_rad": {
+    "j1": -0.3963730153154159,
+    "j2": -1.0952979887845036,
+    "j3": 1.991808924815495,
+    "j4": -0.8905636559539178,
+    "j5": 1.174430223643325,
+    "j6": 0.17215817587708263
+  },
+  "start_ik_fk_error_m": 2.691316817714182e-06,
+  "start_ik_fk_orientation_error_rad": 0.0,
+  "cartesian_fraction": 1.0,
+  "cartesian_error_code": 1,
+  "cartesian_pieces": 36,
+  "trajectory_start_fk_error_m": 2.691316817714182e-06,
+  "trajectory_start_fk_orientation_error_rad": 0.0,
+  "final_fk_error_m": 1.1953719824715595e-08,
+  "final_fk_orientation_error_rad": 0.0,
+  "tcp_reference_samples_checked": 1937,
+  "planned_max_tilt_deg": 10.000003178712042,
+  "planned_max_surface_normal_deviation_deg": 90.5524373739077,
+  "planned_tilt_samples_checked": 1937,
+  "planned_tilt_numerical_tolerance_deg": 1e-06,
+  "planned_orientation_metrics_by_label": {
+    "1": {
+      "max_tilt_deg": 10.000000871332855,
+      "max_surface_normal_deviation_deg": 6.000801684801533
+    },
+    "2": {
+      "max_tilt_deg": 10.000000077997045,
+      "max_surface_normal_deviation_deg": 6.359731181418119
+    },
+    "4": {
+      "max_tilt_deg": 10.00000100781888,
+      "max_surface_normal_deviation_deg": 60.06951883968195
+    },
+    "5": {
+      "max_tilt_deg": 10.000000151146649,
+      "max_surface_normal_deviation_deg": 90.5524373739077
+    },
+    "6": {
+      "max_tilt_deg": 10.000000472399623,
+      "max_surface_normal_deviation_deg": 56.9489717322613
+    },
+    "7": {
+      "max_tilt_deg": 10.000001284733282,
+      "max_surface_normal_deviation_deg": 87.7658013648242
+    },
+    "8": {
+      "max_tilt_deg": 9.99999998409766,
+      "max_surface_normal_deviation_deg": 75.45288934662972
+    },
+    "10": {
+      "max_tilt_deg": 10.000000146697305,
+      "max_surface_normal_deviation_deg": 16.96525714454967
+    },
+    "11": {
+      "max_tilt_deg": 9.999999975735927,
+      "max_surface_normal_deviation_deg": 58.71472149155094
+    },
+    "12": {
+      "max_tilt_deg": 9.99999969732316,
+      "max_surface_normal_deviation_deg": 61.79492145923699
+    },
+    "13": {
+      "max_tilt_deg": 10.000000988549044,
+      "max_surface_normal_deviation_deg": 59.40340683859152
+    },
+    "14": {
+      "max_tilt_deg": 10.000003178712042,
+      "max_surface_normal_deviation_deg": 23.54504088606785
+    }
+  },
+  "redundant_tcp_samples_removed": 1,
+  "stop_sample_csv_error_mm": 3.091765771461043e-05,
+  "speed_profile": {
+    "mode": "per_label",
+    "tcp_acceleration_mm_s2": 100.0,
+    "path_length_mm": 655.7992646757757,
+    "duration_sec": 215.9153994665896,
+    "stop_samples": [
+      0,
+      5,
+      14,
+      21,
+      32,
+      47,
+      53,
+      65,
+      81,
+      86,
+      97,
+      280,
+      283,
+      301,
+      498,
+      503,
+      515,
+      641,
+      644,
+      653,
+      880,
+      886,
+      899,
+      1016,
+      1023,
+      1041,
+      1064,
+      1073,
+      1085,
+      1420,
+      1425,
+      1442,
+      1464,
+      1474,
+      1487,
+      1606,
+      1614
+    ],
+    "minimum_knot_speed_mm_s": 0.0,
+    "maximum_knot_speed_mm_s": 20.0,
+    "label_profiles": [
+      {
+        "id": 1,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 2,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 4,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 5,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 6,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 7,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 8,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 10,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 11,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 12,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 13,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 14,
+        "work_speed_mm_s": 3.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      }
+    ],
+    "label_sample_ranges": [
+      {
+        "id": 1,
+        "start_sample": 0,
+        "end_sample": 21,
+        "start_time_sec": 0.0,
+        "end_time_sec": 1.3056523469543624,
+        "duration_sec": 1.3056523469543624
+      },
+      {
+        "id": 2,
+        "start_sample": 21,
+        "end_sample": 53,
+        "start_time_sec": 1.3056523469543624,
+        "end_time_sec": 5.078427175942362,
+        "duration_sec": 3.772774828987999
+      },
+      {
+        "id": 4,
+        "start_sample": 53,
+        "end_sample": 86,
+        "start_time_sec": 5.078427175942362,
+        "end_time_sec": 10.103209875303008,
+        "duration_sec": 5.024782699360647
+      },
+      {
+        "id": 5,
+        "start_sample": 86,
+        "end_sample": 283,
+        "start_time_sec": 10.103209875303008,
+        "end_time_sec": 21.69298439535882,
+        "duration_sec": 11.589774520055812
+      },
+      {
+        "id": 6,
+        "start_sample": 283,
+        "end_sample": 503,
+        "start_time_sec": 21.69298439535882,
+        "end_time_sec": 75.17889096868878,
+        "duration_sec": 53.485906573329956
+      },
+      {
+        "id": 7,
+        "start_sample": 503,
+        "end_sample": 644,
+        "start_time_sec": 75.17889096868878,
+        "end_time_sec": 85.1540118274467,
+        "duration_sec": 9.975120858757919
+      },
+      {
+        "id": 8,
+        "start_sample": 644,
+        "end_sample": 886,
+        "start_time_sec": 85.1540118274467,
+        "end_time_sec": 99.41910548874411,
+        "duration_sec": 14.265093661297414
+      },
+      {
+        "id": 10,
+        "start_sample": 886,
+        "end_sample": 1023,
+        "start_time_sec": 99.41910548874411,
+        "end_time_sec": 133.67352387669246,
+        "duration_sec": 34.25441838794835
+      },
+      {
+        "id": 11,
+        "start_sample": 1023,
+        "end_sample": 1073,
+        "start_time_sec": 133.67352387669246,
+        "end_time_sec": 143.40856847118573,
+        "duration_sec": 9.735044594493274
+      },
+      {
+        "id": 12,
+        "start_sample": 1073,
+        "end_sample": 1425,
+        "start_time_sec": 143.40856847118573,
+        "end_time_sec": 174.55824812810573,
+        "duration_sec": 31.14967965692
+      },
+      {
+        "id": 13,
+        "start_sample": 1425,
+        "end_sample": 1474,
+        "start_time_sec": 174.55824812810573,
+        "end_time_sec": 183.67350016362371,
+        "duration_sec": 9.115252035517983
+      },
+      {
+        "id": 14,
+        "start_sample": 1474,
+        "end_sample": 1614,
+        "start_time_sec": 183.67350016362371,
+        "end_time_sec": 215.9153994665896,
+        "duration_sec": 32.24189930296589
+      }
+    ],
+    "dispense_windows": [
+      {
+        "id": 1,
+        "on_sample": 5,
+        "off_sample": 14,
+        "retract_sample": 21,
+        "on_time_sec": 0.31104305088634643,
+        "off_time_sec": 0.9168378936818926,
+        "retract_time_sec": 1.3056523469543624
+      },
+      {
+        "id": 2,
+        "on_sample": 32,
+        "off_sample": 47,
+        "retract_sample": 53,
+        "on_time_sec": 3.0653127490966474,
+        "off_time_sec": 4.687393542297268,
+        "retract_time_sec": 5.078427175942362
+      },
+      {
+        "id": 4,
+        "on_sample": 65,
+        "off_sample": 81,
+        "retract_sample": 86,
+        "on_time_sec": 8.329928370876772,
+        "off_time_sec": 9.812949001933042,
+        "retract_time_sec": 10.103209875303008
+      },
+      {
+        "id": 5,
+        "on_sample": 97,
+        "off_sample": 280,
+        "retract_sample": 283,
+        "on_time_sec": 13.908385930099179,
+        "off_time_sec": 21.35802101103348,
+        "retract_time_sec": 21.69298439535882
+      },
+      {
+        "id": 6,
+        "on_sample": 301,
+        "off_sample": 498,
+        "retract_sample": 503,
+        "on_time_sec": 26.723299780513628,
+        "off_time_sec": 74.88874967522645,
+        "retract_time_sec": 75.17889096868878
+      },
+      {
+        "id": 7,
+        "on_sample": 515,
+        "off_sample": 641,
+        "retract_sample": 644,
+        "on_time_sec": 79.43717800179206,
+        "off_time_sec": 84.59814879844377,
+        "retract_time_sec": 85.1540118274467
+      },
+      {
+        "id": 8,
+        "on_sample": 653,
+        "off_sample": 880,
+        "retract_sample": 886,
+        "on_time_sec": 89.1275315703334,
+        "off_time_sec": 98.87934667688326,
+        "retract_time_sec": 99.41910548874411
+      },
+      {
+        "id": 10,
+        "on_sample": 899,
+        "off_sample": 1016,
+        "retract_sample": 1023,
+        "on_time_sec": 102.86275320462474,
+        "off_time_sec": 133.30359064477335,
+        "retract_time_sec": 133.67352387669246
+      },
+      {
+        "id": 11,
+        "on_sample": 1041,
+        "off_sample": 1064,
+        "retract_sample": 1073,
+        "on_time_sec": 138.28367375397383,
+        "off_time_sec": 142.81363515393696,
+        "retract_time_sec": 143.40856847118573
+      },
+      {
+        "id": 12,
+        "on_sample": 1085,
+        "off_sample": 1420,
+        "retract_sample": 1425,
+        "on_time_sec": 145.8993012816091,
+        "off_time_sec": 174.16012595212936,
+        "retract_time_sec": 174.55824812810573
+      },
+      {
+        "id": 13,
+        "on_sample": 1442,
+        "off_sample": 1464,
+        "retract_sample": 1474,
+        "on_time_sec": 178.56842723236116,
+        "off_time_sec": 183.03508410505648,
+        "retract_time_sec": 183.67350016362371
+      },
+      {
+        "id": 14,
+        "on_sample": 1487,
+        "off_sample": 1606,
+        "retract_sample": 1614,
+        "on_time_sec": 186.00165869545557,
+        "off_time_sec": 215.4082780993564,
+        "retract_time_sec": 215.9153994665896
+      }
+    ],
+    "joint_limited_segments": 155,
+    "speed_zones_applied": [],
+    "move_knot_thinning": {
+      "enabled": true,
+      "tolerance_mm": 0.1,
+      "dense_samples": 1936,
+      "kept_samples": 1615,
+      "orientation_tolerance_deg": 0.2,
+      "max_spline_deviation_mm": 0.055468160808257706,
+      "max_spline_orientation_deviation_deg": 0.11163295335801855,
+      "refinement_rounds": 1
+    },
+    "planned_tcp_speed_tolerance_mm_s": 0.02
+  },
+  "retimed_max_joint_velocity_rad_s": 0.25833991856230254,
+  "retimed_max_joint_acceleration_rad_s2": 1.3296707276355109,
+  "route_order": [
+    "label_1",
+    "label_2",
+    "label_4",
+    "label_5",
+    "label_6",
+    "label_7",
+    "label_8",
+    "label_10",
+    "label_11",
+    "label_12",
+    "label_13",
+    "label_14"
+  ],
+  "trajectory_points": 1615,
+  "max_joint_step_rad": 0.014395353017484642,
+  "execution_trajectory_file": "execution_trajectory.json",
+  "execution_trajectory_sha256": "341f7fe6858a5eb9d19743e1f05e3543537346b8917a429ad3817b7681e0e4bc",
+  "quaternion_path_outputs": [
+    {
+      "id": 1,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_1.csv",
+      "sha256": "aeb8583c1a4c0d869ffd5001b56e34d9aa7172fadb3d8eaccea7aa659c034816"
+    },
+    {
+      "id": 2,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_2.csv",
+      "sha256": "efa3fbf939c92b2e4d4885f50b07503616c9377bf826b03e6b5ea79b994e76d0"
+    },
+    {
+      "id": 4,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_4.csv",
+      "sha256": "2f90f1688328bac1e92e8efb5f15b2aab11f787c0b6f2a24c12e1c4e58875d0c"
+    },
+    {
+      "id": 5,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_5.csv",
+      "sha256": "129b75d1b6d677012060cc672307ff4d4fa1c2763c412ade62904725fc3aab16"
+    },
+    {
+      "id": 6,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_6.csv",
+      "sha256": "65f777598ca4818b35b5173b87f23c00812832695822816893307cbee7df825f"
+    },
+    {
+      "id": 7,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_7.csv",
+      "sha256": "a74fab2cc8502afa0a3acacf2cde6710c5d39306cdecad2d5037682fc3a8cb82"
+    },
+    {
+      "id": 8,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_8.csv",
+      "sha256": "e13ebcd2d1dcef9a05fcbf5d7c11da321d807700829178b19dc0a5b085012812"
+    },
+    {
+      "id": 10,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_10.csv",
+      "sha256": "c619fda04206f238c5737b14b56773b90142b24bbec3b5f001e737f7430cf197"
+    },
+    {
+      "id": 11,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_11.csv",
+      "sha256": "d9433891abdc4c756c921c1dbf513a540dfad9a0b801af97ce71ed1d4bb7e988"
+    },
+    {
+      "id": 12,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_12.csv",
+      "sha256": "edb63f83ebf6b4b925ce770f50853a25c660a90dcd04b34e6a14ce639c46971e"
+    },
+    {
+      "id": 13,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_13.csv",
+      "sha256": "f43c8c3c7f07e39d3233e64266aec812df2a66fe8651154044212f914c7ee97f"
+    },
+    {
+      "id": 14,
+      "file": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/labels/qun_path/path_14.csv",
+      "sha256": "5d8c5303e6ae996763ed4f70c0b0bea29c9410d0a107389e18f4a1ef3ce094ba"
+    }
+  ],
+  "reference_dir": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_231116/bundle/20261029T141119_793181Z_54b662",
+  "reference_joint_file": "joint_reference.csv",
+  "reference_joint_sha256": "f6a155069783ffd666d744a2d0f986fd084ea8fa790346ee0ed793abe63caa09",
+  "reference_tcp_file": "tcp_reference.csv",
+  "reference_tcp_sha256": "022f155df8ae565a4dc1b1b4fd4442df155eb39fdbfd9732aa762af253e802ae",
+  "reference_path_file": "path_base.csv",
+  "reference_path_sha256": "f36566408cc405f37ee43148f13fd1035183d7ca1f5edae956d20d26e33801f4",
+  "reference_trajectory_file": "execution_trajectory.json",
+  "reference_effective_parameters_file": "effective_parameters.yaml"
+}

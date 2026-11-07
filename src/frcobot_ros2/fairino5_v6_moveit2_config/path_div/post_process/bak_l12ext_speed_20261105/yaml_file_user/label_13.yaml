@@ -1,0 +1,30 @@
+# label 13 경로 설정 (속도 단위: m/s)
+
+# 0. 경로 번호
+id: 13
+
+# 1. 작업 경로 추종 속도 (m/s)
+work_speed_m_s: 0.003 # 2026-11-03 사용자 지시: 어제 설정으로 — 양쪽 ㄷ자(label 5·7·8, 2 mm/s) 빼고 3 mm/s 균일, 감속 구간 없음. 그 사이 2~5 mm/s(11-02 안 B, before_speed_b/)·2~4 mm/s(11-03, before_speed_4/)
+
+# 2. 작업 시작 위치로 접근하는 속도 (m/s)
+approach_speed_m_s: 0.020 
+
+# 3. 작업 종료 후 후퇴하는 속도 (m/s)
+retreat_speed_m_s: 0.020 
+
+# 4. TCP 자세 제한 (deg)
+# 목표 자세 생성 한계: 실제 안전 한계보다 안쪽으로 설정
+target_max_tilt_deg: 10 # 20개 label 통일 10° (20°에서 label 2·19 도포 구간이 관절 한계로 느려짐, unicon 2026-10-20)
+# 계획 후 FK로 검사하는 절대 안전 한계
+max_tilt_deg: 12 # 실제 계획 궤적의 절대 한계 (목표 10° + 2° 여유)
+max_surface_normal_deviation_deg: 80
+
+# 5. 노즐 TCP 높이 (mm, nozzle_mount -> 노즐 끝 z)
+# null: URDF 값 사용. 숫자(mm, 예: 5.5): 이 label만 TCP 높이를 그 값으로 계산 (URDF와 ±3 mm 이내)
+tcp_z_mm: null
+
+# 6. 도포 구간 일부 감속 (선택): s = 도포 시작점(start)부터 CSV 경로를 따라 잰 거리(mm)
+#    속도 단위는 m/s(0.001 = 1 mm/s). 여러 구간을 적을 수 있고, 겹치면 느린 값을 쓴다.
+# speed_zones:
+#   - {s_from_mm: 130, s_to_mm: 165, speed_m_s: 0.001}
+speed_zones: []

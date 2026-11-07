@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장비 상태</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F7}
+*{box-sizing:border-box}
+button,input{font-family:inherit}
+a{color:#1F5FD6}a:hover{color:#1748A8}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #8DB3F5;outline-offset:2px}
+@keyframes st-blink{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes st-spin{to{transform:rotate(360deg)}}
+dl,dd{margin:0}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F4F7; color: #121722; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #E2E7EE;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #121722; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM17 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM10.5 13h3M3.5 12L2 9M20.5 12L22 9"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px;">
+<div style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em;">스마트 글라스 본딩</div>
+<div style="font-size: 13px; color: #5B6573;">작업자 화면</div>
+</div>
+</div>
+<nav aria-label="화면 이동" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EEF1F5;">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 124px; height: 44px; padding: 0 12px; border-radius: 10px; color: #4A5565; font-size: 15px; font-weight: 500; text-decoration: none;">작업 화면</a>
+<a href="Status.dc.html" aria-current="page" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 124px; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #121722; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.10);">장비 상태<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ navDot }};"></span></a>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 16px;">
+<span style="font-size: 15px; color: #4A5565; white-space: nowrap; font-variant-numeric: tabular-nums;">{{ clock }}</span>
+<button type="button" data-dev-btn="1" onClick="{{ openPin }}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"></path></svg>개발자 모드</button>
+</div>
+</header>
+
+<main style="max-width: 1440px; margin: 0 auto; padding: 24px 32px 40px; display: flex; flex-direction: column; gap: 16px;">
+
+<div style="border-radius: 20px; padding: 22px 26px; background: #FFFFFF; border: {{ sum.border }}; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px;">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 480px;">
+<div style="width: 56px; height: 56px; flex: none; border-radius: 16px; display: flex; align-items: center; justify-content: center; background: {{ sum.iconBg }}; color: {{ sum.iconFg }};">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ sum.icon }}"></path></svg>
+</div>
+<div style="min-width: 0;">
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3;">{{ sum.title }}</h1>
+<p style="margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: #4A5565; text-wrap: pretty;">{{ sum.desc }}</p>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #4A5565; font-variant-numeric: tabular-nums; white-space: nowrap;"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #12A36D; animation: st-blink 1.6s ease-in-out infinite;"></span>실시간 · {{ updated }}</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 16px; align-items: stretch;">
+<sc-for list="{{ cards }}" as="cd" hint-placeholder-count="3">
+<section aria-label="{{ cd.name }} 상태" style="border-radius: 20px; padding: 22px; background: #FFFFFF; border: {{ cd.border }}; display: flex; flex-direction: column; gap: 16px; min-width: 0;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: {{ cd.iconBg }}; color: {{ cd.iconFg }};">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ cd.icon }}"></path></svg>
+</div>
+<div style="flex: 1 1 auto; min-width: 0;">
+<h2 style="margin: 0; font-size: 20px; font-weight: 700;">{{ cd.name }}</h2>
+<div style="font-size: 14px; color: #5B6573; margin-top: 2px;">{{ cd.sub }}</div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; background: {{ cd.chipBg }}; color: {{ cd.chipFg }};"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: currentColor;"></span>{{ cd.chip }}</span>
+</div>
+
+<sc-if value="{{ cd.hasBar }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: #4A5565;"><span>{{ cd.barLabel }}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums; color: {{ cd.barFg }};">{{ cd.barText }}</span></div>
+<div aria-hidden="true" style="height: 12px; border-radius: 999px; overflow: hidden; background: {{ cd.barTrack }};"><div style="height: 100%; border-radius: 999px; width: {{ cd.barPct }}; background: {{ cd.barColor }};"></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ cd.hasGauges }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+<sc-for list="{{ cd.gauges }}" as="gg" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: #F7F9FC; border: 1px solid #E8ECF1; min-width: 0;">
+<div style="position: relative; width: 68px; height: 68px; flex: none;">
+<svg width="68" height="68" viewBox="0 0 80 80" aria-hidden="true">
+<circle cx="40" cy="40" r="32" fill="none" stroke="#E3E8EF" stroke-width="9"></circle>
+<circle cx="40" cy="40" r="32" fill="none" stroke="{{ gg.color }}" stroke-width="9" stroke-linecap="round" stroke-dasharray="{{ gg.dash }}" transform="rotate(-90 40 40)"></circle>
+</svg>
+<div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums;">{{ gg.pct }}</div>
+</div>
+<div style="min-width: 0;">
+<div style="font-size: 16px; font-weight: 700;">{{ gg.name }}</div>
+<div style="font-size: 13px; color: #4A5565; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;">{{ gg.detail }}</div>
+<div style="font-size: 13px; font-weight: 600; margin-top: 2px; color: {{ gg.stateFg }};">{{ gg.state }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<dl style="display: flex; flex-direction: column;">
+<sc-for list="{{ cd.rows }}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #EEF1F5;">
+<dt style="font-size: 15px; color: #4A5565;">{{ r.k }}</dt>
+<dd style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; color: {{ r.fg }};"><span aria-hidden="true" style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: {{ r.dot }};"></span>{{ r.v }}</dd>
+</div>
+</sc-for>
+</dl>
+
+<sc-if value="{{ cd.hasNote }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5; background: {{ cd.noteBg }}; color: {{ cd.noteFg }};">{{ cd.note }}</p>
+</sc-if>
+<sc-if value="{{ cd.hasFoot }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 13px; color: #5B6573;">{{ cd.foot }}</div>
+</sc-if>
+
+<div style="margin-top: auto; padding-top: 16px; border-top: 1px solid #EEF1F5; display: flex; flex-direction: column; gap: 10px;">
+<h3 style="margin: 0; font-size: 14px; font-weight: 600; color: #5B6573;">장비 제어</h3>
+<button type="button" onClick="{{ cd.ctl.ask }}" disabled="{{ cd.ctl.btn.disabled }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 52px; border-radius: 14px; font-size: 16px; font-weight: 700; border: {{ cd.ctl.btn.border }}; background: {{ cd.ctl.btn.bg }}; color: {{ cd.ctl.btn.fg }}; cursor: {{ cd.ctl.btn.cursor }};">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>
+<span>{{ cd.ctl.label }}</span>
+</button>
+<sc-if value="{{ cd.ctl.hasNote }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B6573;">{{ cd.ctl.note }}</p>
+</sc-if>
+</div>
+</section>
+</sc-for>
+</div>
+</main>
+
+<sc-if value="{{ toast.on }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 14px; background: #121722; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: 0 16px 40px -16px rgba(16, 24, 40, 0.5);">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7EE2B8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>
+<span>{{ toast.text }}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ dlg.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="st-dlg-title" style="width: 100%; max-width: 480px; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<div style="width: 48px; height: 48px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: {{ dlg.iconBg }}; color: {{ dlg.iconFg }};">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"></path></svg>
+</div>
+<h2 id="st-dlg-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">{{ dlg.title }}</h2>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #4A5565;">{{ dlg.desc }}</p>
+<ul style="margin: 0; padding: 0 0 0 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; line-height: 1.5; color: #121722;">
+<sc-for list="{{ dlg.points }}" as="pt" hint-placeholder-count="2"><li>{{ pt.t }}</li></sc-for>
+</ul>
+<sc-if value="{{ dlg.needSafe }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: flex-start; gap: 12px; padding: 14px; border-radius: 14px; background: #FFF7EA; color: #6B3B00; font-size: 15px; line-height: 1.5; cursor: pointer;">
+<input type="checkbox" checked="{{ dlg.safe }}" onChange="{{ toggleSafe }}" style="width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #B42318;">
+<span>{{ dlg.safeLabel }}</span>
+</label>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;">
+<button type="button" onClick="{{ closeDlg }}" style="height: 48px; padding: 0 20px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 16px; font-weight: 600; cursor: pointer;">취소</button>
+<button type="button" onClick="{{ confirm }}" disabled="{{ dlg.btn.disabled }}" style="height: 48px; padding: 0 20px; border-radius: 12px; font-size: 16px; font-weight: 700; border: {{ dlg.btn.border }}; background: {{ dlg.btn.bg }}; color: {{ dlg.btn.fg }}; cursor: {{ dlg.btn.cursor }};">{{ dlg.confirm }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pcOver.on }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(242, 244, 247, 0.97);">
+<div style="width: 100%; max-width: 440px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;">
+<div aria-hidden="true" style="width: 56px; height: 56px; border-radius: 50%; border: 5px solid #D6E4FD; border-top-color: #1F5FD6; animation: st-spin 1s linear infinite;"></div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 700;">PC 재부팅 중이에요</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #4A5565;">카메라와 로봇팔 연결도 잠시 끊겨요. 이 화면을 닫지 말고 기다려 주세요. 다시 켜지면 자동으로 연결돼요.</p>
+<div style="width: 100%; display: flex; flex-direction: column; gap: 8px;">
+<div aria-hidden="true" style="height: 10px; border-radius: 999px; background: #E3E8EF; overflow: hidden;"><div style="height: 100%; border-radius: 999px; background: #1F5FD6; width: {{ pcOver.pct }};"></div></div>
+<div style="font-size: 14px; color: #4A5565; font-variant-numeric: tabular-nums;">다시 연결까지 약 {{ pcOver.left }}</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pinv.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="mn-pin-title" onKeyDown="{{ pinv.dlgKey }}" style="width: 100%; max-width: 440px; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #FFF1DB; color: #8A4B00;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 14.5v2.5"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<h2 id="mn-pin-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">개발자 모드</h2>
+<span style="font-size: 14px; color: #5B6573;">담당 개발자만 들어갈 수 있어요</span>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 14px; font-weight: 600; color: #4A5565;">비밀번호</span>
+<input type="password" inputmode="numeric" autocomplete="off" data-pin-input="1" value="{{ pinv.pin }}" onChange="{{ pinv.input }}" onKeyDown="{{ pinv.key }}" disabled="{{ pinv.blocked }}" aria-invalid="{{ pinv.invalid }}" aria-describedby="mn-pin-msg" placeholder="숫자 4자리" style="height: 56px; padding: 0 16px; border-radius: 14px; font-size: 22px; letter-spacing: 0.12em; border: {{ pinv.border }}; background: #FFFFFF; color: #121722;">
+</label>
+<div id="mn-pin-msg" role="status" style="min-height: 22px; font-size: 14px; font-weight: 600; color: {{ pinv.msgFg }};">{{ pinv.msg }}</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;">
+<button type="button" onClick="{{ pinv.close }}" style="height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;">취소</button>
+<sc-if value="{{ pinv.ok }}" hint-placeholder-val="{{ false }}">
+<a href="Debug.dc.html" data-pin-go="1" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; min-width: 150px; padding: 0 22px; border-radius: 12px; background: #1F5FD6; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none;">개발자 모드 열기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg></a>
+</sc-if>
+<sc-if value="{{ pinv.notOk }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ pinv.submit }}" disabled="{{ pinv.blocked }}" style="height: 52px; min-width: 120px; padding: 0 22px; border-radius: 12px; border: none; font-size: 17px; font-weight: 700; background: {{ pinv.btnBg }}; color: {{ pinv.btnFg }}; cursor: {{ pinv.cursor }};">확인</button>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B6573;">{{ pinv.hint }}</p>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["모두 정상","카메라 예열 중","저장공간 부족","로봇 비상정지","작업 진행 중"],"default":"모두 정상"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = this.init(this.props.scenario ?? '모두 정상');
+  }
+
+  init(sc) {
+    const now = Date.now();
+    return { sc, warm: sc === '카메라 예열 중' ? 0.42 : 1, now, t0: now, last: now, rb: { camera: 0, robot: 0, pc: 0 }, dlg: '', safe: false, toast: null, pinOpen: false, pin: '', pinErr: '', pinTries: 0, pinLockUntil: 0 };
+  }
+
+  durations() {
+    return { camera: 10, robot: 12, pc: 15 };
+  }
+
+  componentDidMount() {
+    this.timer = setInterval(() => this.tick(), 250);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  componentDidUpdate(prev) {
+    const a = prev.scenario ?? '모두 정상';
+    const b = this.props.scenario ?? '모두 정상';
+    if (a !== b) this.setState(this.init(b));
+  }
+
+  tick() {
+    const now = Date.now();
+    const s = this.state;
+    const dt = Math.min(1, (now - s.last) / 1000);
+    const p = { now, last: now };
+    if (s.warm < 1 && !s.rb.camera && !s.rb.pc) p.warm = Math.min(1, s.warm + dt / 20);
+    const rb = Object.assign({}, s.rb);
+    const names = { camera: '카메라', robot: '로봇팔', pc: 'PC' };
+    let done = '';
+    Object.keys(rb).forEach((k) => {
+      if (rb[k] && now >= rb[k]) {
+        rb[k] = 0;
+        done = k;
+        if (k === 'camera') p.warm = 0;
+      }
+    });
+    if (done) {
+      p.rb = rb;
+      const text = done === 'camera' ? '카메라 재부팅 완료 · 예열을 다시 시작했어요' : done === 'pc' ? 'PC 재부팅 완료 · 모든 장비가 다시 연결됐어요' : names[done] + ' 재부팅 완료 · 원점에서 대기 중이에요';
+      p.toast = { text, until: now + 6000 };
+    } else if (s.toast && now > s.toast.until) {
+      p.toast = null;
+    }
+    this.setState(p);
+  }
+
+  focusLater(e, sel) {
+    const doc = e && e.currentTarget && e.currentTarget.ownerDocument;
+    if (!doc) return;
+    setTimeout(() => {
+      const el = doc.querySelector(sel);
+      if (el && el.focus) el.focus();
+    }, 40);
+  }
+
+  // developer mode gate (same password dialog as the operator screen)
+  openPin(e) {
+    this.setState({ pinOpen: true, pin: '', pinErr: '' });
+    this.focusLater(e, '[data-pin-input]');
+  }
+
+  closePin(e) {
+    this.setState({ pinOpen: false, pin: '', pinErr: '' });
+    this.focusLater(e, '[data-dev-btn]');
+  }
+
+  pinInput(e) {
+    const v = String((e && e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 8);
+    this.setState({ pin: v, pinErr: '' });
+  }
+
+  pinKey(e) {
+    if (e && e.key === 'Enter') {
+      if (e.preventDefault) e.preventDefault();
+      if (this.state.pin === '1234') this.focusLater(e, '[data-pin-go]');
+      else this.pinSubmit();
+    }
+  }
+
+  pinSubmit() {
+    const s = this.state;
+    const now = Date.now();
+    if (s.pinLockUntil > now || s.pin === '1234') return;
+    if (!s.pin) { this.setState({ pinErr: '비밀번호를 입력해 주세요.' }); return; }
+    const tries = s.pinTries + 1;
+    if (tries >= 5) this.setState({ pinTries: 0, pin: '', pinErr: '', pinLockUntil: now + 30000 });
+    else this.setState({ pinTries: tries, pin: '', pinErr: '비밀번호가 맞지 않아요. (' + tries + '/5)' });
+  }
+
+  ask(dev) {
+    const s = this.state;
+    if (s.sc === '작업 진행 중' || s.rb.camera || s.rb.robot || s.rb.pc) return;
+    this.setState({ dlg: dev, safe: false });
+  }
+
+  closeDlg() {
+    this.setState({ dlg: '', safe: false });
+  }
+
+  confirm() {
+    const s = this.state;
+    const dev = s.dlg;
+    if (!dev) return;
+    if (dev === 'robot' && !s.safe) return;
+    const now = Date.now();
+    const rb = Object.assign({}, s.rb);
+    rb[dev] = now + this.durations()[dev] * 1000;
+    const names = { camera: '카메라', robot: '로봇팔', pc: 'PC' };
+    this.setState({ rb, dlg: '', safe: false, toast: { text: names[dev] + ' 재부팅을 시작했어요', until: now + 4000 } });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const pad = (n) => String(n).padStart(2, '0');
+    const hms = (ms) => { const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds()); };
+    const nd = new Date(s.now);
+    const clock = (nd.getMonth() + 1) + '월 ' + nd.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][nd.getDay()] + ') ' + pad(nd.getHours()) + ':' + pad(nd.getMinutes());
+    const icons = {
+      camera: 'M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zM12 9.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z',
+      robot: 'M4 20h10M9 20v-4M9 12.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM10.3 12.7L13.7 9.3M15 6.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM16.3 9.3L19 12v3',
+      pc: 'M5 4.5h14A1.5 1.5 0 0 1 20.5 6v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 14V6A1.5 1.5 0 0 1 5 4.5zM9 19.5h6M12 15.5v4',
+      check: 'M5 12.5l4.2 4.2L19 7',
+      alert: 'M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.3',
+      thermo: 'M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v7',
+      refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6',
+    };
+    const T = {
+      ok: { fg: '#121722', dot: '#12A36D' },
+      warn: { fg: '#8A4B00', dot: '#C77700' },
+      bad: { fg: '#B42318', dot: '#D92D20' },
+      run: { fg: '#1748A8', dot: '#1F5FD6' },
+      info: { fg: '#121722', dot: '#C9D1DB' },
+    };
+    const row = (k, v, tone) => ({ k, v, fg: T[tone].fg, dot: T[tone].dot });
+    const chip = (tone, text) => {
+      if (tone === 'bad') return { chip: text, chipBg: '#FDECEA', chipFg: '#B42318', border: '1.5px solid #E3A8A3' };
+      if (tone === 'warn') return { chip: text, chipBg: '#FFF1DB', chipFg: '#8A4B00', border: '1.5px dashed #E0B66C' };
+      if (tone === 'run') return { chip: text, chipBg: '#EAF1FE', chipFg: '#1748A8', border: '1.5px solid #9DBCF2' };
+      return { chip: text, chipBg: '#E5F4EC', chipFg: '#0A6A4A', border: '1px solid #E2E7EE' };
+    };
+    const B = (enabled, kind) => {
+      if (!enabled) return { disabled: true, bg: '#EEF1F5', fg: '#6B7585', border: '1px solid #E2E7EE', cursor: 'not-allowed' };
+      if (kind === 'danger') return { disabled: false, bg: '#B42318', fg: '#FFFFFF', border: '1px solid #B42318', cursor: 'pointer' };
+      if (kind === 'primary') return { disabled: false, bg: '#1F5FD6', fg: '#FFFFFF', border: '1px solid #1F5FD6', cursor: 'pointer' };
+      return { disabled: false, bg: '#FFFFFF', fg: '#121722', border: '1.5px solid #C9D1DB', cursor: 'pointer' };
+    };
+
+    const t = (s.now - s.t0) / 1000;
+    const busy = s.sc === '작업 진행 중';
+    const estop = s.sc === '로봇 비상정지';
+    const dur = this.durations();
+    const left = (k) => Math.max(0, Math.ceil((s.rb[k] - s.now) / 1000));
+    const frac = (k) => (s.rb[k] ? Math.max(0, Math.min(1, 1 - (s.rb[k] - s.now) / (dur[k] * 1000))) : 0);
+    const camRb = !!s.rb.camera;
+    const robotRb = !!s.rb.robot;
+    const pcRb = !!s.rb.pc;
+    const anyRb = camRb || robotRb || pcRb;
+    const warming = s.warm < 1 && !camRb;
+    const diskUsed = s.sc === '저장공간 부족' ? 472.6 : 212.4;
+    const cpu = 22 + 6 * Math.sin(t / 2.3) + 3 * Math.sin(t / 0.9) + (busy ? 30 : 0);
+    const gpu = 34 + 9 * Math.sin(t / 3.1 + 1) + (busy ? 22 : 0);
+    const mem = 6.2 + 0.25 * Math.sin(t / 5) + (busy ? 1.1 : 0);
+    const cpuT = 51 + 2 * Math.sin(t / 4) + (busy ? 8 : 0);
+    const gpuT = 48 + 2 * Math.sin(t / 5 + 0.5) + (busy ? 6 : 0);
+    const C = 2 * Math.PI * 32;
+    const gauge = (name, v, detail) => {
+      const tone = v >= 90 ? 'bad' : v >= 75 ? 'warn' : 'ok';
+      return {
+        name, detail, tone,
+        pct: Math.round(v) + '%',
+        color: tone === 'bad' ? '#D92D20' : tone === 'warn' ? '#C77700' : '#1F5FD6',
+        dash: (C * Math.max(0.5, v) / 100).toFixed(1) + ' ' + C.toFixed(1),
+        state: tone === 'bad' ? '위험 · 확인 필요' : tone === 'warn' ? '주의' : '여유 있음',
+        stateFg: tone === 'bad' ? '#B42318' : tone === 'warn' ? '#8A4B00' : '#0A6A4A',
+      };
+    };
+    const gauges = [
+      gauge('CPU', cpu, '사용률'),
+      gauge('GPU', gpu, '사용률'),
+      gauge('메모리', (mem / 16) * 100, mem.toFixed(1) + ' / 16 GB'),
+      gauge('저장공간', (diskUsed / 512) * 100, Math.round(diskUsed) + ' / 512 GB'),
+    ];
+    const pcTone = gauges.some((g) => g.tone === 'bad') ? 'bad' : gauges.some((g) => g.tone === 'warn') ? 'warn' : 'ok';
+    const warmLeft = Math.ceil((1 - s.warm) * 20);
+
+    const lockNote = busy ? '작업 중에는 재부팅할 수 없어요. 작업 화면에서 작업을 정지한 뒤 시도해 주세요.' : anyRb ? '다른 장비가 재부팅 중이에요. 끝난 뒤 시도해 주세요.' : '';
+    const ctl = (dev, label, idleNote) => {
+      const mine = !!s.rb[dev];
+      const enabled = !busy && !anyRb;
+      return {
+        label: mine ? '재부팅 중 · 약 ' + left(dev) + '초' : label,
+        btn: B(enabled, 'secondary'),
+        hasNote: true,
+        note: mine ? '끝나면 자동으로 다시 연결돼요.' : lockNote || idleNote,
+        ask: () => this.ask(dev),
+      };
+    };
+    const base = { hasBar: false, barLabel: '', barText: '', barPct: '0%', barColor: '#C77700', barTrack: '#F3E6CF', barFg: '#8A4B00', hasGauges: false, gauges: [], hasNote: false, note: '', noteBg: '#F7F9FC', noteFg: '#4A5565', hasFoot: false, foot: '' };
+    const rbBar = (k) => ({ hasBar: true, barLabel: '재부팅 진행', barText: Math.round(frac(k) * 100) + '% · 약 ' + left(k) + '초 남음', barPct: (frac(k) * 100).toFixed(1) + '%', barColor: '#1F5FD6', barTrack: '#E3ECFD', barFg: '#1748A8' });
+
+    const camTone = camRb ? 'run' : warming ? 'warn' : 'ok';
+    const camCard = Object.assign({}, base, chip(camTone, camRb ? '재부팅 중' : warming ? '비활성 · 예열 중' : '정상'), {
+      name: '카메라', sub: '3D 카메라', icon: icons.camera,
+      iconBg: camRb || warming ? '#E6E9EE' : '#EAF1FE', iconFg: camRb || warming ? '#7A8494' : '#1F5FD6',
+      rows: camRb
+        ? [row('상태', '재부팅 중', 'run'), row('연결', '끊김 · 다시 연결 중', 'warn'), row('온도', '—', 'info'), row('촬영 프리셋', '기본', 'info'), row('마지막 촬영', hms(s.t0 - 96000), 'info')]
+        : [row('상태', warming ? '비활성 (예열 중)' : busy ? '활성 · 촬영 대기' : '활성', camTone), row('연결', '연결됨', 'ok'), row('온도', warming ? (31 + s.warm * 6).toFixed(1) + ' °C · 올라가는 중' : '37.2 °C · 안정', camTone === 'warn' ? 'warn' : 'ok'), row('촬영 프리셋', '기본', 'info'), row('마지막 촬영', hms(s.t0 - 96000), 'info')],
+      hasNote: warming, note: '예열이 끝나기 전에는 촬영과 정합을 할 수 없어요. 끝나면 자동으로 활성화돼요.', noteBg: '#FFF7EA', noteFg: '#6B3B00',
+      ctl: ctl('camera', '카메라 재부팅', '연결이 불안정하거나 촬영이 안 될 때 사용해요. 재부팅 후에는 다시 예열해요.'),
+    });
+    if (camRb) Object.assign(camCard, rbBar('camera'));
+    else if (warming) Object.assign(camCard, { hasBar: true, barLabel: '예열 진행', barText: Math.floor(s.warm * 100) + '% · 약 ' + warmLeft + '초 남음', barPct: (s.warm * 100).toFixed(1) + '%' });
+
+    const robotTone = robotRb ? 'run' : estop ? 'bad' : 'ok';
+    const robotCard = Object.assign({}, base, chip(robotTone, robotRb ? '재부팅 중' : estop ? '비상정지' : busy ? '본딩 중' : '정상'), {
+      name: '로봇팔', sub: '본딩 로봇', icon: icons.robot,
+      iconBg: robotRb ? '#E6E9EE' : estop ? '#FDECEA' : '#EAF1FE', iconFg: robotRb ? '#7A8494' : estop ? '#B42318' : '#1F5FD6',
+      rows: robotRb
+        ? [row('상태', '재부팅 중', 'run'), row('연결', '끊김 · 다시 연결 중', 'warn'), row('비상정지 버튼', estop ? '눌림' : '해제됨', estop ? 'bad' : 'ok'), row('서보 전원', '꺼짐', 'warn'), row('현재 위치', '—', 'info'), row('속도 설정', '100%', 'info')]
+        : [row('상태', estop ? '비상정지' : busy ? '본딩 중' : '준비 완료', estop ? 'bad' : busy ? 'run' : 'ok'), row('연결', '연결됨', 'ok'), row('비상정지 버튼', estop ? '눌림' : '해제됨', estop ? 'bad' : 'ok'), row('서보 전원', estop ? '꺼짐' : '켜짐', estop ? 'bad' : 'ok'), row('현재 위치', busy ? '본딩 경로 위' : '원점', 'info'), row('속도 설정', '100%', 'info')],
+      hasNote: estop && !robotRb, note: '비상정지 버튼을 돌려 해제한 뒤, 작업 화면에서 [로봇 상태 다시 확인]을 눌러 주세요.', noteBg: '#FDECEA', noteFg: '#7A1A12',
+      ctl: ctl('robot', '로봇팔 재부팅', '로봇이 응답하지 않거나 오류가 풀리지 않을 때 사용해요.'),
+    });
+    if (robotRb) Object.assign(robotCard, rbBar('robot'));
+
+    const pcCard = Object.assign({}, base, chip(pcTone, pcTone === 'bad' ? '확인 필요' : pcTone === 'warn' ? '주의' : '정상'), {
+      name: 'PC', sub: '제어 PC', icon: icons.pc,
+      iconBg: pcTone === 'bad' ? '#FDECEA' : '#EAF1FE', iconFg: pcTone === 'bad' ? '#B42318' : '#1F5FD6',
+      hasGauges: true, gauges,
+      rows: [
+        row('CPU 온도', cpuT.toFixed(0) + ' °C', cpuT >= 80 ? 'warn' : 'ok'),
+        row('GPU 온도', gpuT.toFixed(0) + ' °C', gpuT >= 80 ? 'warn' : 'ok'),
+        row('켜진 지', '3일 4시간', 'info'),
+      ],
+      hasNote: pcTone === 'bad', note: '저장공간이 거의 찼어요. 이대로 두면 촬영 데이터가 저장되지 않을 수 있어요. 관리자에게 데이터 정리를 요청해 주세요.', noteBg: '#FDECEA', noteFg: '#7A1A12',
+      hasFoot: true, foot: '75% 이상은 주의, 90% 이상은 위험으로 표시돼요.',
+      ctl: ctl('pc', 'PC 재부팅', '화면이 멈추거나 장비 연결이 계속 끊길 때 사용해요. 이 화면도 잠시 끊겨요.'),
+    });
+
+    let sum;
+    if (estop && !robotRb) sum = { tone: 'bad', icon: icons.alert, title: '로봇팔이 비상정지 상태예요', desc: '비상정지 버튼을 해제한 뒤 작업 화면에서 [로봇 상태 다시 확인]을 눌러 주세요.' };
+    else if (camRb || robotRb) sum = { tone: 'run', icon: icons.refresh, title: (camRb ? '카메라' : '로봇팔') + ' 재부팅 중이에요', desc: '약 ' + left(camRb ? 'camera' : 'robot') + '초 후 다시 연결돼요.' + (camRb ? ' 끝나면 예열을 다시 시작해요.' : ' 끝나면 원점에서 대기해요.') };
+    else if (pcTone === 'bad') sum = { tone: 'bad', icon: icons.alert, title: 'PC 저장공간이 거의 찼어요', desc: Math.round((diskUsed / 512) * 100) + '% 사용 중이에요. 관리자에게 오래된 데이터 정리를 요청해 주세요.' };
+    else if (warming) sum = { tone: 'warn', icon: icons.thermo, title: '카메라 예열 중이에요', desc: '예열이 끝나면 작업을 시작할 수 있어요 · 약 ' + warmLeft + '초 남음' };
+    else if (busy) sum = { tone: 'ok', icon: icons.check, title: '작업이 진행 중이에요', desc: '모든 장비가 정상으로 동작하고 있어요. 작업 중에는 재부팅할 수 없어요.' };
+    else sum = { tone: 'ok', icon: icons.check, title: '모든 장비가 정상이에요', desc: '카메라 · 로봇팔 · PC 상태를 실시간으로 확인하고 있어요.' };
+    const st = { ok: ['#E5F4EC', '#0B7A55', '1px solid #E2E7EE'], warn: ['#FFF1DB', '#A15C00', '1.5px dashed #E0B66C'], bad: ['#FDECEA', '#B42318', '1.5px solid #E3A8A3'], run: ['#EAF1FE', '#1F5FD6', '1.5px solid #9DBCF2'] }[sum.tone];
+    sum.iconBg = st[0];
+    sum.iconFg = st[1];
+    sum.border = st[2];
+
+    const D = {
+      camera: { title: '카메라를 재부팅할까요?', desc: '카메라 연결을 끊었다가 다시 연결해요.', points: ['재부팅이 끝나면 예열을 처음부터 다시 해요', '그동안 촬영과 정합을 할 수 없어요'], confirm: '카메라 재부팅', danger: false, needSafe: false, safeLabel: '' },
+      robot: { title: '로봇팔을 재부팅할까요?', desc: '로봇 컨트롤러를 껐다가 다시 켜요.', points: ['재부팅 중에는 로봇팔이 움직이지 않아요', '다시 켜지면 원점에서 대기해요'], confirm: '로봇팔 재부팅', danger: true, needSafe: true, safeLabel: '로봇팔 주변에 사람이 없고, 작업 영역이 비어 있어요' },
+      pc: { title: 'PC를 재부팅할까요?', desc: '제어 PC를 다시 시작해요. 이 화면도 잠시 연결이 끊겨요.', points: ['재부팅 중에는 카메라와 로봇팔 연결도 끊겨요', '진행 중인 작업이 없는지 먼저 확인해 주세요', '끝나면 화면이 자동으로 다시 연결돼요'], confirm: 'PC 재부팅', danger: true, needSafe: false, safeLabel: '' },
+    };
+    const dd = D[s.dlg] || D.camera;
+    const dlg = {
+      open: !!s.dlg,
+      title: dd.title, desc: dd.desc,
+      points: dd.points.map((x) => ({ t: x })),
+      needSafe: dd.needSafe, safeLabel: dd.safeLabel, safe: s.safe,
+      confirm: dd.confirm,
+      btn: B(!dd.needSafe || s.safe, dd.danger ? 'danger' : 'primary'),
+      iconBg: dd.danger ? '#FDECEA' : '#EAF1FE', iconFg: dd.danger ? '#B42318' : '#1F5FD6',
+    };
+
+    const pinBlocked = s.pinLockUntil > s.now;
+    const pinOk = s.pin === '1234';
+    const pinv = {
+      open: !!s.pinOpen, pin: s.pin || '', ok: pinOk, notOk: !pinOk, blocked: pinBlocked, invalid: !!s.pinErr,
+      border: pinOk ? '1.5px solid #0B7A55' : s.pinErr ? '1.5px solid #D92D20' : '1.5px solid #C3CCD7',
+      msg: pinBlocked ? '입력이 잠겼어요 · ' + Math.ceil((s.pinLockUntil - s.now) / 1000) + '초 뒤에 다시 시도해 주세요' : pinOk ? '비밀번호가 맞아요 · [개발자 모드 열기]를 눌러 주세요' : s.pinErr || '',
+      msgFg: pinOk ? '#0A6A4A' : pinBlocked || s.pinErr ? '#B42318' : '#4A5565',
+      btnBg: pinBlocked ? '#EEF1F5' : '#1F5FD6', btnFg: pinBlocked ? '#6B7585' : '#FFFFFF', cursor: pinBlocked ? 'not-allowed' : 'pointer',
+      input: (e) => this.pinInput(e), key: (e) => this.pinKey(e), submit: () => this.pinSubmit(), close: (e) => this.closePin(e),
+      dlgKey: (e) => { if (e && e.key === 'Escape') this.closePin(e); },
+      hint: '5번 틀리면 30초 동안 입력할 수 없어요 · 시연용 비밀번호 1234',   // 실데이터면 js/live.js pinGate 가 서버 확인으로 바꾼다 (2026-11-06)
+    };
+
+    return {
+      pinv,
+      openPin: (e) => this.openPin(e),
+      clock,
+      updated: hms(s.now),
+      navDot: sum.tone === 'bad' ? '#D92D20' : sum.tone === 'warn' || sum.tone === 'run' ? '#C77700' : '#12A36D',
+      sum,
+      cards: [camCard, robotCard, pcCard],
+      dlg,
+      toast: { on: !!s.toast, text: s.toast ? s.toast.text : '' },
+      pcOver: { on: pcRb, pct: (frac('pc') * 100).toFixed(1) + '%', left: left('pc') + '초' },
+      toggleSafe: () => this.setState({ safe: !this.state.safe }),
+      closeDlg: () => this.closeDlg(),
+      confirm: () => this.confirm(),
+    };
+  }
+}
+</script>
+</body>
+</html>

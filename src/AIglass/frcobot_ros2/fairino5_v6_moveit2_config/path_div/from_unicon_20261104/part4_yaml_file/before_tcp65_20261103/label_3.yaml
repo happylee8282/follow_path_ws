@@ -1,0 +1,48 @@
+# 2026-10-30 split_path_strokes.py: 옛 label 2 의 s 145.1~291.1 mm (코너 가운데 s 145.1 에서 끊어 다시 시작, s 144.6 부터 겹쳐 시작)
+# label 3 경로 설정 (속도 단위: m/s)
+
+# 0. 경로 번호
+id: 3
+
+# 1. 작업 경로 추종 속도 (m/s)
+work_speed_m_s: 0.003
+
+# 2. 작업 시작 위치로 접근하는 속도 (m/s)
+approach_speed_m_s: 0.02
+
+# 3. 작업 종료 후 후퇴하는 속도 (m/s)
+retreat_speed_m_s: 0.02
+
+# 4. TCP 자세 제한 (deg)
+# 목표 자세 생성 한계: 실제 안전 한계보다 안쪽으로 설정
+target_max_tilt_deg: 10
+# 계획 후 FK로 검사하는 절대 안전 한계
+max_tilt_deg: 12
+max_surface_normal_deviation_deg: 80
+
+# 5. 노즐 TCP 높이 (mm, nozzle_mount -> 노즐 끝 z)
+# null: URDF 값 사용. 숫자(mm, 예: 5.5): 이 label만 TCP 높이를 그 값으로 계산 (URDF와 ±3 mm 이내)
+tcp_z_mm: 6.8
+
+# 5b. 도포 구간 일부 노즐 추가 들기 (선택): s는 speed_zones와 같은 도포 거리(mm),
+#    lift_mm는 그 구간에서 노즐을 label 높이보다 얼마나 더 들지(mm, 음수면 내림, ±3 이내)
+#    구간 앞뒤 3 mm에서 0으로 직선으로 돌아온다. 겹치면 안 된다.
+# tcp_z_zones:
+#   - {s_from_mm: 34, s_to_mm: 67, lift_mm: 1.5}
+tcp_z_zones: []
+
+# 6. 도포 구간 일부 감속 (선택): s = 도포 시작점(start)부터 CSV 경로를 따라 잰 거리(mm)
+#    속도 단위는 m/s(0.001 = 1 mm/s). 여러 구간을 적을 수 있고, 겹치면 느린 값을 쓴다.
+# speed_zones:
+#   - {s_from_mm: 130, s_to_mm: 165, speed_m_s: 0.001}
+speed_zones:
+  - {s_from_mm: 0.5, s_to_mm: 5.03, speed_m_s: 0.002}
+  - {s_from_mm: 142.22, s_to_mm: 146.48, speed_m_s: 0.002}
+
+# 7. 이 label 건너뛰기 (선택): true면 N-M/all/part 실행에서 이 label을 빼고 앞 label의
+#    retract에서 다음 label의 approach로 바로 간다. 단일 label(id:=N) 미리보기는 그대로 된다.
+skip: false
+
+# 8. 시작점 정지 시간 (초, 선택): 토출 ON 확인 뒤 이 시간만큼 멈춰 본딩액이 먼저 붙게 한 다음 출발한다.
+#    null: 실행 설정 dispense_on_dwell_sec(path_execution.yaml / 런치 인자)를 쓴다. 끊어 낸 U자·ㄱ자 획에 쓴다.
+dispense_on_dwell_sec: 0.5

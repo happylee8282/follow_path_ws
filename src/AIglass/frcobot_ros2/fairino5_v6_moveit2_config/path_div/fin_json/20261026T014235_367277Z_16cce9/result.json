@@ -1,0 +1,1301 @@
+{
+  "schema_version": 1,
+  "status": "PLANNED",
+  "preview_only": true,
+  "execution_requested": false,
+  "reference_frame": "base_link",
+  "tcp_frame": "fr5_tool_tcp",
+  "orientation_mode": "surface_normal",
+  "csv_x_axis": "+x",
+  "csv_z_axis": "+z",
+  "csv_to_base_yaw_deg": 0.0,
+  "scope": "Selected CSV process path only; nozzle ON/OFF is externally controlled. Collision checking is sampled and limited to the registered scene.",
+  "orientation_settings": {
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 80.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "orientation_metrics": {
+    "max_tilt_deg": 10.00000000000005,
+    "max_step_deg": 13.630384178552582,
+    "max_surface_normal_deviation_deg": 59.14819363797228,
+    "start_saved_orientation_difference_deg": null
+  },
+  "start_offset_base_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_length_m": 0.7745415902621852,
+  "length_m": 0.7741170287311024,
+  "saved_position_m": null,
+  "orientation_xyzw": null,
+  "rotation_csv_to_base": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "csv_file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1026/path1.csv",
+  "csv_sha256": "b06c2b17ed15088644a0e8e1d2a6b43f322c3a33d465fe0e1b6db9d1356ea5d7",
+  "start_pose_file": "",
+  "start_pose_sha256": null,
+  "csv_first_point_m": [
+    -0.5804794000000001,
+    0.062453260000000003,
+    0.036510680000000004
+  ],
+  "csv_first_point_source_m": [
+    -0.5804794000000001,
+    0.062453260000000003,
+    0.036510680000000004
+  ],
+  "csv_coordinate_mode": "base_link_absolute",
+  "path_format": "aiglass_xyz_normals_v1",
+  "path_segments": [
+    {
+      "label": 1,
+      "first_index": 0,
+      "last_index": 9,
+      "point_count": 10,
+      "process_length_m": 0.0016891606682683722,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 2,
+      "first_index": 10,
+      "last_index": 28,
+      "point_count": 19,
+      "process_length_m": 0.004765150324968674,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 3,
+      "first_index": 29,
+      "last_index": 52,
+      "point_count": 24,
+      "process_length_m": 0.006754977526988841,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 4,
+      "first_index": 53,
+      "last_index": 71,
+      "point_count": 19,
+      "process_length_m": 0.004691716873353294,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 5,
+      "first_index": 72,
+      "last_index": 128,
+      "point_count": 57,
+      "process_length_m": 0.016020503299421854,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.5
+    },
+    {
+      "label": 6,
+      "first_index": 129,
+      "last_index": 617,
+      "point_count": 489,
+      "process_length_m": 0.14485893676683995,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 7,
+      "first_index": 618,
+      "last_index": 649,
+      "point_count": 32,
+      "process_length_m": 0.00845198665164843,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 7.0,
+      "tcp_shift_mm": 0.5
+    },
+    {
+      "label": 8,
+      "first_index": 650,
+      "last_index": 662,
+      "point_count": 13,
+      "process_length_m": 0.0029292931574040793,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 9,
+      "first_index": 663,
+      "last_index": 694,
+      "point_count": 32,
+      "process_length_m": 0.008634064058062463,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 10,
+      "first_index": 695,
+      "last_index": 713,
+      "point_count": 19,
+      "process_length_m": 0.0048427257145559795,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.5
+    },
+    {
+      "label": 11,
+      "first_index": 714,
+      "last_index": 750,
+      "point_count": 37,
+      "process_length_m": 0.00887510450938109,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 6.0,
+      "tcp_shift_mm": -0.5
+    },
+    {
+      "label": 12,
+      "first_index": 751,
+      "last_index": 1058,
+      "point_count": 308,
+      "process_length_m": 0.09158566684431108,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 7.0,
+      "tcp_shift_mm": 0.5
+    },
+    {
+      "label": 13,
+      "first_index": 1059,
+      "last_index": 1103,
+      "point_count": 45,
+      "process_length_m": 0.01363435353091512,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 14,
+      "first_index": 1104,
+      "last_index": 1368,
+      "point_count": 265,
+      "process_length_m": 0.0813134499399049,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 15,
+      "first_index": 1369,
+      "last_index": 1412,
+      "point_count": 44,
+      "process_length_m": 0.013346262705881327,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    },
+    {
+      "label": 16,
+      "first_index": 1413,
+      "last_index": 1712,
+      "point_count": 300,
+      "process_length_m": 0.08891678415433742,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": 7.0,
+      "tcp_shift_mm": 0.5
+    },
+    {
+      "label": 17,
+      "first_index": 1713,
+      "last_index": 1725,
+      "point_count": 13,
+      "process_length_m": 0.0022583268562839974,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ],
+      "tcp_z_mm": null,
+      "tcp_shift_mm": 0.0
+    }
+  ],
+  "tcp_z_reference_mm": 6.5,
+  "available_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "selected_labels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "dispense_point_count": 1692,
+  "source_process_speed_mm_s": [
+    3.3,
+    120.0
+  ],
+  "id": "1-17",
+  "id_real": "1-17",
+  "execution_bundle_requested": true,
+  "selection_mode": "id_real_execution_bundle",
+  "label_path_dir": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path",
+  "label_config_files": [
+    {
+      "id": 1,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_1.yaml",
+      "sha256": "d7d16b4f67c8724f68d8a629a3601d7a642b2e89426a9ac956550ffe213674d2",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 2,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_2.yaml",
+      "sha256": "b9ad177b70b16c72c9cfd6ca99d5e34f192e8067d65fbd84146c02322b6ba4ab",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 3,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_3.yaml",
+      "sha256": "e6ebc2337db9961f851bb7a1abd74597498ba718a5d192bbb21e3cd6008fc3dc",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 4,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_4.yaml",
+      "sha256": "607662c2bcda0eb48684265921aeb426ab848d0fa583f551553bc54df7da8fb3",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 5,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_5.yaml",
+      "sha256": "4838c67af5cdf4c361824cafc3ff8f9973a40f265425eb9ea907ccebf10f46fd",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0
+    },
+    {
+      "id": 6,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_6.yaml",
+      "sha256": "fb0c201e0fdc7b5d0ea44ec17fad7de1062e808459a5514c1b5893527fe3d3d5",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 7,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_7.yaml",
+      "sha256": "d35393437cf41a103342dd7c997b3651579aecc3e6a4c4f5ac460e3c1eb8ab36",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 7.0
+    },
+    {
+      "id": 8,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_8.yaml",
+      "sha256": "754304a8dad18581ff48a27b8dce0e2bb7b7e7153a0a891a74c049d36132c646",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 9,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_9.yaml",
+      "sha256": "c0688da9961809097a9fd3946a45e4a43a9a3ec540cf614793b987b12eea76d2",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 10,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_10.yaml",
+      "sha256": "dd0f1a8982efb821834909a9ebc2c19923787e5fa672f24052f000d49dac5894",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0
+    },
+    {
+      "id": 11,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_11.yaml",
+      "sha256": "813f1b74d895bf68a21f01079bc1a2f2c6e07720a716d0a373032377d7caa5ef",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 6.0
+    },
+    {
+      "id": 12,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_12.yaml",
+      "sha256": "bfcc5bc67fb688f54b0c0b28ab4f3d0d67b308ca51d24af9e8a2c9ac0e7e9180",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.0015,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 7.0
+    },
+    {
+      "id": 13,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_13.yaml",
+      "sha256": "ae0329d8133405eb4c129c67f28e3acf92473278d5a6c8e1a362e0dd5555a7db",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 14,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_14.yaml",
+      "sha256": "da72f5e1bd2c680fdfb014ac68165eaea7a39983639ef3078811c517a8ec50f2",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 15,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_15.yaml",
+      "sha256": "45f0a0fb04210b10b50b7de320a652b581f4b616257399ffc5ac0485dfe27ee3",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    },
+    {
+      "id": 16,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_16.yaml",
+      "sha256": "436954361fa292515f39deb42c3e1704758e0a76722fb66c275b9f2e12df01e4",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.0015,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": 7.0
+    },
+    {
+      "id": 17,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path/yaml_file/label_17.yaml",
+      "sha256": "cd1b4b79112a4a27b6bf0bba62fd70f8dc159feed0a272e87283a20c51fa4b8a",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.002,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0,
+      "tcp_z_mm": null
+    }
+  ],
+  "label_config_files_created": [],
+  "effective_parameters": {
+    "id": "all",
+    "id_real": "1-17",
+    "csv_file": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1026/path1.csv",
+    "start_pose_file": "",
+    "label_path_dir": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path",
+    "output_dir": "captures/path_preview_part1",
+    "reference_dir": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json",
+    "csv_x_axis": "+x",
+    "csv_z_axis": "+z",
+    "csv_to_base_yaw_deg": 0.0,
+    "csv_coordinate_mode": "base_link_absolute",
+    "required_tool_link": "dispenser_tcp",
+    "check_moveit": true,
+    "step_between_labels": false,
+    "max_step_m": 0.0001,
+    "max_joint_step_rad": 0.05,
+    "scale": 0.05,
+    "target_tcp_speed_mm_s": 2.0,
+    "default_approach_speed_m_s": 0.02,
+    "default_retreat_speed_m_s": 0.02,
+    "tcp_acceleration_mm_s2": 100.0,
+    "planned_tcp_speed_tolerance_mm_s": 0.02,
+    "tracking_joint_speed_rad_s": 0.6,
+    "move_knot_tolerance_mm": 0.1,
+    "move_knot_orientation_tolerance_deg": 0.2,
+    "require_case_obstacle": true,
+    "use_lead_segments": false,
+    "lead_distance_factor": 1.1,
+    "max_process_duration_sec": 300.0,
+    "service_timeout_sec": 300.0,
+    "use_sim_time": false,
+    "joint_corridor_enabled": true,
+    "joint_corridor_apply_to_approach": true,
+    "joint_corridor_names": [
+      "j1",
+      "j2",
+      "j3"
+    ],
+    "joint_corridor_min_rad": [
+      -0.698132,
+      -2.007129,
+      1.300652
+    ],
+    "joint_corridor_max_rad": [
+      1.620655,
+      -0.7286,
+      2.70526
+    ],
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 80.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "settings_file": "/home/jet/unicon/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/path_preview.yaml",
+  "settings_file_sha256": "a4ecb41a39c0bb83c927703ae556d13000b0d5396e61a9beede41133d887368d",
+  "effective_parameters_sha256": "e5f3d392b7534d1a8c47725eb40adfd66d445f730e94c48eb7eabf9241c56388",
+  "path_start_source": "csv_absolute_base_link",
+  "point_count": 1726,
+  "start_position_m": [
+    -0.5804794000000001,
+    0.062453260000000003,
+    0.036510680000000004
+  ],
+  "end_position_m": [
+    -0.56296205,
+    0.06534814,
+    0.0324508
+  ],
+  "max_step_m": 0.0001,
+  "joint_step_limit_rad": 0.05,
+  "joint_corridor": {
+    "enabled": true,
+    "apply_to_approach": true,
+    "bounds_rad": {
+      "j1": [
+        -0.698132,
+        1.620655
+      ],
+      "j2": [
+        -2.007129,
+        -0.7286
+      ],
+      "j3": [
+        1.300652,
+        2.70526
+      ]
+    }
+  },
+  "velocity_acceleration_scale": 0.05,
+  "updated_at_utc": "2026-10-26T01:42:45.968735+00:00",
+  "kinematic_model_sha256": "1090be2ddbd6a0547b31af6a8e0b84bcd866bcd12218201ceb4c0f83597b5c04",
+  "semantic_model_sha256": "f351e67a2045de6ec5dcf5561cfd3b6c93a65f9e7a98e0ae52dca36dfdef0933",
+  "robot_description_sha256": "78fa46b37d293169740bc16e210decbb9da039f4217fbbc10662891fe5e3b4ae",
+  "world_object_ids": [
+    "fr5_case"
+  ],
+  "case_obstacle_sha256": "5e813196a028f81a98159e6dd0c9984c86b2c29782ce69920d575410f49f05dd",
+  "start_ik_error_code": 1,
+  "start_ik_joint_positions_rad": {
+    "j1": -0.3982100699310288,
+    "j2": -1.096615028157611,
+    "j3": 1.9969036046777815,
+    "j4": -0.9059513139250566,
+    "j5": 1.1725926478072737,
+    "j6": 0.1766583127404339
+  },
+  "start_ik_fk_error_m": 2.8061114150875156e-06,
+  "start_ik_fk_orientation_error_rad": 2.9802322387695312e-08,
+  "cartesian_fraction": 1.0,
+  "cartesian_error_code": 1,
+  "cartesian_pieces": 51,
+  "trajectory_start_fk_error_m": 2.8061114150875156e-06,
+  "trajectory_start_fk_orientation_error_rad": 2.9802322387695312e-08,
+  "final_fk_error_m": 1.2940568690058352e-08,
+  "final_fk_orientation_error_rad": 2.9802322387695312e-08,
+  "tcp_reference_samples_checked": 1841,
+  "planned_max_tilt_deg": 10.000002816927429,
+  "planned_max_surface_normal_deviation_deg": 62.61720171465599,
+  "planned_tilt_samples_checked": 1841,
+  "planned_tilt_numerical_tolerance_deg": 1e-06,
+  "planned_orientation_metrics_by_label": {
+    "1": {
+      "max_tilt_deg": 10.000000014254285,
+      "max_surface_normal_deviation_deg": 5.8542173357282925
+    },
+    "2": {
+      "max_tilt_deg": 10.000000075535654,
+      "max_surface_normal_deviation_deg": 8.429407778966365
+    },
+    "3": {
+      "max_tilt_deg": 10.000000786815926,
+      "max_surface_normal_deviation_deg": 45.10352406702603
+    },
+    "4": {
+      "max_tilt_deg": 10.00000046909042,
+      "max_surface_normal_deviation_deg": 61.70096969375228
+    },
+    "5": {
+      "max_tilt_deg": 9.873069746581121,
+      "max_surface_normal_deviation_deg": 6.293613848407104
+    },
+    "6": {
+      "max_tilt_deg": 10.000002816927429,
+      "max_surface_normal_deviation_deg": 61.71038345726064
+    },
+    "10": {
+      "max_tilt_deg": 9.999972844733948,
+      "max_surface_normal_deviation_deg": 12.761999152431235
+    },
+    "7": {
+      "max_tilt_deg": 9.873068994506246,
+      "max_surface_normal_deviation_deg": 3.8649584793657032
+    },
+    "8": {
+      "max_tilt_deg": 9.87306831212712,
+      "max_surface_normal_deviation_deg": 3.9824328493809538
+    },
+    "12": {
+      "max_tilt_deg": 10.000000144279289,
+      "max_surface_normal_deviation_deg": 16.4664398834682
+    },
+    "9": {
+      "max_tilt_deg": 9.873069260238246,
+      "max_surface_normal_deviation_deg": 12.699963727864727
+    },
+    "11": {
+      "max_tilt_deg": 10.000002205738307,
+      "max_surface_normal_deviation_deg": 59.30011339352955
+    },
+    "13": {
+      "max_tilt_deg": 10.000000251258115,
+      "max_surface_normal_deviation_deg": 58.641396873584725
+    },
+    "14": {
+      "max_tilt_deg": 9.999999768198862,
+      "max_surface_normal_deviation_deg": 62.61720171465599
+    },
+    "15": {
+      "max_tilt_deg": 10.000001466744731,
+      "max_surface_normal_deviation_deg": 59.156129495029106
+    },
+    "16": {
+      "max_tilt_deg": 10.000000517236076,
+      "max_surface_normal_deviation_deg": 32.23640672989977
+    },
+    "17": {
+      "max_tilt_deg": 10.00000008270479,
+      "max_surface_normal_deviation_deg": 11.870462679293395
+    }
+  },
+  "redundant_tcp_samples_removed": 0,
+  "stop_sample_csv_error_mm": 2.2045740831522345e-05,
+  "speed_profile": {
+    "mode": "per_label",
+    "tcp_acceleration_mm_s2": 100.0,
+    "path_length_mm": 769.8264452952933,
+    "duration_sec": 341.57538994088725,
+    "stop_samples": [
+      0,
+      5,
+      14,
+      20,
+      31,
+      46,
+      52,
+      63,
+      198,
+      203,
+      211,
+      227,
+      232,
+      248,
+      271,
+      280,
+      291,
+      485,
+      495,
+      511,
+      526,
+      536,
+      548,
+      555,
+      564,
+      578,
+      594,
+      600,
+      613,
+      623,
+      632,
+      644,
+      668,
+      676,
+      686,
+      806,
+      813,
+      832,
+      855,
+      864,
+      876,
+      1210,
+      1215,
+      1231,
+      1253,
+      1263,
+      1274,
+      1393,
+      1401,
+      1417,
+      1424,
+      1429
+    ],
+    "minimum_knot_speed_mm_s": 0.0,
+    "maximum_knot_speed_mm_s": 20.0,
+    "label_profiles": [
+      {
+        "id": 1,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 2,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 3,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 4,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 5,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 6,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 7,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 8,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 9,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 10,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 11,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 12,
+        "work_speed_mm_s": 1.5,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 13,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 14,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 15,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 16,
+        "work_speed_mm_s": 1.5,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 17,
+        "work_speed_mm_s": 2.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      }
+    ],
+    "label_sample_ranges": [
+      {
+        "id": 1,
+        "start_sample": 0,
+        "end_sample": 20,
+        "start_time_sec": 0.0,
+        "end_time_sec": 1.6161978602274747,
+        "duration_sec": 1.6161978602274747
+      },
+      {
+        "id": 2,
+        "start_sample": 20,
+        "end_sample": 52,
+        "start_time_sec": 1.6161978602274747,
+        "end_time_sec": 6.198327283279554,
+        "duration_sec": 4.58212942305208
+      },
+      {
+        "id": 3,
+        "start_sample": 52,
+        "end_sample": 203,
+        "start_time_sec": 6.198327283279554,
+        "end_time_sec": 16.968258453979182,
+        "duration_sec": 10.769931170699628
+      },
+      {
+        "id": 4,
+        "start_sample": 203,
+        "end_sample": 232,
+        "start_time_sec": 16.968258453979182,
+        "end_time_sec": 22.03830679364054,
+        "duration_sec": 5.0700483396613585
+      },
+      {
+        "id": 5,
+        "start_sample": 232,
+        "end_sample": 280,
+        "start_time_sec": 22.03830679364054,
+        "end_time_sec": 33.7911741567239,
+        "duration_sec": 11.752867363083357
+      },
+      {
+        "id": 6,
+        "start_sample": 280,
+        "end_sample": 495,
+        "start_time_sec": 33.7911741567239,
+        "end_time_sec": 109.47618048752487,
+        "duration_sec": 75.68500633080097
+      },
+      {
+        "id": 7,
+        "start_sample": 495,
+        "end_sample": 536,
+        "start_time_sec": 109.47618048752487,
+        "end_time_sec": 117.44208610780733,
+        "duration_sec": 7.965905620282456
+      },
+      {
+        "id": 8,
+        "start_sample": 536,
+        "end_sample": 564,
+        "start_time_sec": 117.44208610780733,
+        "end_time_sec": 122.36299598452877,
+        "duration_sec": 4.9209098767214385
+      },
+      {
+        "id": 9,
+        "start_sample": 564,
+        "end_sample": 600,
+        "start_time_sec": 122.36299598452877,
+        "end_time_sec": 129.86050727857736,
+        "duration_sec": 7.497511294048593
+      },
+      {
+        "id": 10,
+        "start_sample": 600,
+        "end_sample": 632,
+        "start_time_sec": 129.86050727857736,
+        "end_time_sec": 134.17740837953423,
+        "duration_sec": 4.316901100956869
+      },
+      {
+        "id": 11,
+        "start_sample": 632,
+        "end_sample": 676,
+        "start_time_sec": 134.17740837953423,
+        "end_time_sec": 141.65996416437102,
+        "duration_sec": 7.482555784836791
+      },
+      {
+        "id": 12,
+        "start_sample": 676,
+        "end_sample": 813,
+        "start_time_sec": 141.65996416437102,
+        "end_time_sec": 205.9817828746677,
+        "duration_sec": 64.32181871029667
+      },
+      {
+        "id": 13,
+        "start_sample": 813,
+        "end_sample": 864,
+        "start_time_sec": 205.9817828746677,
+        "end_time_sec": 219.66443125011781,
+        "duration_sec": 13.682648375450128
+      },
+      {
+        "id": 14,
+        "start_sample": 864,
+        "end_sample": 1215,
+        "start_time_sec": 219.66443125011781,
+        "end_time_sec": 264.00735278725455,
+        "duration_sec": 44.34292153713673
+      },
+      {
+        "id": 15,
+        "start_sample": 1215,
+        "end_sample": 1263,
+        "start_time_sec": 264.00735278725455,
+        "end_time_sec": 275.2595330496441,
+        "duration_sec": 11.252180262389572
+      },
+      {
+        "id": 16,
+        "start_sample": 1263,
+        "end_sample": 1401,
+        "start_time_sec": 275.2595330496441,
+        "end_time_sec": 337.11318348906576,
+        "duration_sec": 61.85365043942164
+      },
+      {
+        "id": 17,
+        "start_sample": 1401,
+        "end_sample": 1429,
+        "start_time_sec": 337.11318348906576,
+        "end_time_sec": 341.57538994088725,
+        "duration_sec": 4.462206451821487
+      }
+    ],
+    "dispense_windows": [
+      {
+        "id": 1,
+        "on_sample": 5,
+        "off_sample": 14,
+        "retract_sample": 20,
+        "on_time_sec": 0.3110978809365525,
+        "off_time_sec": 1.2117328783568186,
+        "retract_time_sec": 1.6161978602274747
+      },
+      {
+        "id": 2,
+        "on_sample": 31,
+        "off_sample": 46,
+        "retract_sample": 52,
+        "on_time_sec": 3.378494244650893,
+        "off_time_sec": 5.808132421029423,
+        "retract_time_sec": 6.198327283279554
+      },
+      {
+        "id": 3,
+        "on_sample": 63,
+        "off_sample": 198,
+        "retract_sample": 203,
+        "on_time_sec": 10.578676123784577,
+        "off_time_sec": 16.484893276390146,
+        "retract_time_sec": 16.968258453979182
+      },
+      {
+        "id": 4,
+        "on_sample": 211,
+        "off_sample": 227,
+        "retract_sample": 232,
+        "on_time_sec": 19.436992981194397,
+        "off_time_sec": 21.748010539636372,
+        "retract_time_sec": 22.03830679364054
+      },
+      {
+        "id": 5,
+        "on_sample": 248,
+        "off_sample": 271,
+        "retract_sample": 280,
+        "on_time_sec": 25.247254226430172,
+        "off_time_sec": 33.271614202138025,
+        "retract_time_sec": 33.7911741567239
+      },
+      {
+        "id": 6,
+        "on_sample": 291,
+        "off_sample": 485,
+        "retract_sample": 495,
+        "on_time_sec": 36.358547460580446,
+        "off_time_sec": 108.77211911621795,
+        "retract_time_sec": 109.47618048752487
+      },
+      {
+        "id": 7,
+        "on_sample": 511,
+        "off_sample": 526,
+        "retract_sample": 536,
+        "on_time_sec": 112.70137921216647,
+        "off_time_sec": 116.8620642219687,
+        "retract_time_sec": 117.44208610780733
+      },
+      {
+        "id": 8,
+        "on_sample": 548,
+        "off_sample": 555,
+        "retract_sample": 564,
+        "on_time_sec": 120.26346851201292,
+        "off_time_sec": 121.83415344431083,
+        "retract_time_sec": 122.36299598452877
+      },
+      {
+        "id": 9,
+        "on_sample": 578,
+        "off_sample": 594,
+        "retract_sample": 600,
+        "on_time_sec": 125.15855877817468,
+        "off_time_sec": 129.47185168641641,
+        "retract_time_sec": 129.86050727857736
+      },
+      {
+        "id": 10,
+        "on_sample": 613,
+        "off_sample": 623,
+        "retract_sample": 632,
+        "on_time_sec": 131.20670038064287,
+        "off_time_sec": 133.66973544616178,
+        "retract_time_sec": 134.17740837953423
+      },
+      {
+        "id": 11,
+        "on_sample": 644,
+        "off_sample": 668,
+        "retract_sample": 676,
+        "on_time_sec": 136.81227767335477,
+        "off_time_sec": 141.23641474934112,
+        "retract_time_sec": 141.65996416437102
+      },
+      {
+        "id": 12,
+        "on_sample": 686,
+        "off_sample": 806,
+        "retract_sample": 813,
+        "on_time_sec": 144.4286930138862,
+        "off_time_sec": 205.61185353388768,
+        "retract_time_sec": 205.9817828746677
+      },
+      {
+        "id": 13,
+        "on_sample": 832,
+        "off_sample": 855,
+        "retract_sample": 864,
+        "on_time_sec": 212.28685557895002,
+        "off_time_sec": 219.06951844128218,
+        "retract_time_sec": 219.66443125011781
+      },
+      {
+        "id": 14,
+        "on_sample": 876,
+        "off_sample": 1210,
+        "retract_sample": 1215,
+        "on_time_sec": 222.49056634231363,
+        "off_time_sec": 263.60929285674626,
+        "retract_time_sec": 264.00735278725455
+      },
+      {
+        "id": 15,
+        "on_sample": 1231,
+        "off_sample": 1253,
+        "retract_sample": 1263,
+        "on_time_sec": 268.01951747052954,
+        "off_time_sec": 274.6211944954144,
+        "retract_time_sec": 275.2595330496441
+      },
+      {
+        "id": 16,
+        "on_sample": 1274,
+        "off_sample": 1393,
+        "retract_sample": 1401,
+        "on_time_sec": 277.5118272056353,
+        "off_time_sec": 336.60623501412584,
+        "retract_time_sec": 337.11318348906576
+      },
+      {
+        "id": 17,
+        "on_sample": 1417,
+        "off_sample": 1424,
+        "retract_sample": 1429,
+        "on_time_sec": 340.1185562811395,
+        "off_time_sec": 341.2649410275375,
+        "retract_time_sec": 341.57538994088725
+      }
+    ],
+    "joint_limited_segments": 213,
+    "move_knot_thinning": {
+      "enabled": true,
+      "tolerance_mm": 0.1,
+      "dense_samples": 1841,
+      "kept_samples": 1430,
+      "orientation_tolerance_deg": 0.2,
+      "max_spline_deviation_mm": 0.08700124258277861,
+      "max_spline_orientation_deviation_deg": 0.0585670885012053,
+      "refinement_rounds": 1
+    },
+    "planned_tcp_speed_tolerance_mm_s": 0.02
+  },
+  "retimed_max_joint_velocity_rad_s": 0.19589731638646185,
+  "retimed_max_joint_acceleration_rad_s2": 1.3292083649470825,
+  "route_order": [
+    "label_1",
+    "label_2",
+    "label_3",
+    "label_4",
+    "label_5",
+    "label_6",
+    "label_7",
+    "label_8",
+    "label_9",
+    "label_10",
+    "label_11",
+    "label_12",
+    "label_13",
+    "label_14",
+    "label_15",
+    "label_16",
+    "label_17"
+  ],
+  "trajectory_points": 1430,
+  "max_joint_step_rad": 0.013440945268363258,
+  "execution_trajectory_file": "execution_trajectory.json",
+  "execution_trajectory_sha256": "2e2aac54414a827c6a1ac859db1a2fa43e7c5c1eae4d516479ca90eb6f4b2f33",
+  "reference_dir": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/20261026T014235_367277Z_16cce9",
+  "reference_joint_file": "joint_reference.csv",
+  "reference_joint_sha256": "e2d0da720f351917c000fe19e8a9b288ba3ac3a4cdf28a5072ef01763baae61d",
+  "reference_tcp_file": "tcp_reference.csv",
+  "reference_tcp_sha256": "a7770cd40e77496dfb3283f68d23c988eaf71968457626e5bd7f8c6593cbb342",
+  "reference_path_file": "path_base.csv",
+  "reference_path_sha256": "385a799f0efadb7139a0847acbd6387ebc6b8236b3aedba4056b3804b8bbc23b",
+  "reference_trajectory_file": "execution_trajectory.json",
+  "reference_effective_parameters_file": "effective_parameters.yaml"
+}

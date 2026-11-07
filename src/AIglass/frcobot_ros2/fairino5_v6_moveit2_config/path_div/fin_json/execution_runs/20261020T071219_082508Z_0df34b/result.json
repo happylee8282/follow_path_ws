@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "status": "CHECKED",
+  "goal_sent": false,
+  "approach_goal_sent": false,
+  "path_goal_sent": false,
+  "check_only": true,
+  "init_set_file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/config/init_set.yaml",
+  "preview_result": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/20261020T071213_788222Z_33f884/result.json",
+  "reference_dir": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/20261020T071213_788222Z_33f884",
+  "trajectory_sha256": "0d797ab16ef2fbda903597f301c46651b4289f5b600d5e966b989e348271e285",
+  "trajectory_points": 131,
+  "duration_sec": 11.574643325,
+  "path_start_joint_positions": {
+    "j1": -0.23512685455457677,
+    "j2": -1.0170591235554116,
+    "j3": 1.7984429805666078,
+    "j4": -0.7813856134339116,
+    "j5": 1.3356694722680296,
+    "j6": 7.548871184532908e-06
+  },
+  "joint_corridor": {
+    "enabled": true,
+    "apply_to_approach": true,
+    "bounds_rad": {
+      "j1": [
+        -0.5,
+        1.620655
+      ],
+      "j2": [
+        -2.007129,
+        -0.903241
+      ],
+      "j3": [
+        1.300652,
+        2.70526
+      ]
+    }
+  },
+  "dispense_windows": [
+    {
+      "id": 1,
+      "on_sample": 6,
+      "off_sample": 33,
+      "retract_sample": 39,
+      "on_time_sec": 0.41543169215565806,
+      "off_time_sec": 3.799591202641802,
+      "retract_time_sec": 4.1964204821434725
+    },
+    {
+      "id": 2,
+      "on_sample": 51,
+      "off_sample": 61,
+      "retract_sample": 67,
+      "on_time_sec": 4.919556239616305,
+      "off_time_sec": 5.691165924004338,
+      "retract_time_sec": 6.035054324742723
+    },
+    {
+      "id": 3,
+      "on_sample": 77,
+      "off_sample": 85,
+      "retract_sample": 92,
+      "on_time_sec": 6.623919907637631,
+      "off_time_sec": 7.3308813240988515,
+      "retract_time_sec": 7.707281538367001
+    },
+    {
+      "id": 4,
+      "on_sample": 102,
+      "off_sample": 124,
+      "retract_sample": 130,
+      "on_time_sec": 8.256120023057514,
+      "off_time_sec": 11.24030413687813,
+      "retract_time_sec": 11.57464332457411
+    }
+  ],
+  "init_set": {
+    "j1": 0.0,
+    "j2": -1.9198621771937625,
+    "j3": 2.6179938779914944,
+    "j4": -0.6981317007977318,
+    "j5": 1.5707963267948966,
+    "j6": 0.0
+  },
+  "parameters": {
+    "preview_result": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/20261020T071213_788222Z_33f884/result.json",
+    "output_dir": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/execution_runs",
+    "approach_scale": 0.03,
+    "check_only": true,
+    "wait_for_enter_at_path_start": true,
+    "start_joint_tolerance_rad": 0.001,
+    "start_position_tolerance_m": 0.0005,
+    "start_orientation_tolerance_rad": 0.002,
+    "path_joint_tolerance_rad": 0.08,
+    "fine_start_joint_tolerance_rad": 0.0002,
+    "fine_start_position_tolerance_m": 0.0001,
+    "fine_start_orientation_tolerance_rad": 0.001,
+    "fine_start_max_correction_rad": 0.005,
+    "fine_start_duration_sec": 3.0,
+    "fine_start_settle_sec": 0.5,
+    "goal_joint_tolerance_rad": 0.0005,
+    "goal_position_tolerance_m": 0.0003,
+    "goal_orientation_tolerance_rad": 0.002,
+    "goal_time_tolerance_sec": 2.0,
+    "timeout_margin_sec": 15.0,
+    "state_max_age_sec": 0.5,
+    "service_timeout_sec": 15.0,
+    "cancel_timeout_sec": 5.0,
+    "validation_step_sec": 0.05,
+    "validation_joint_step_rad": 0.02,
+    "dispense_enabled": true,
+    "dispense_with_mock": false,
+    "wait_for_enter_each_label": true,
+    "dispense_on_dwell_sec": 0.0,
+    "dispense_off_dwell_sec": 0.0,
+    "dispense_confirm_timeout_sec": 1.0,
+    "dispense_heartbeat_sec": 0.1,
+    "use_init_set": true,
+    "validation_mode": "minimal",
+    "minimal_service_interval_sec": 1.0,
+    "init_set_file": "src/frcobot_ros2/fairino5_v6_moveit2_config/config/init_set.yaml"
+  },
+  "updated_at_utc": "2026-10-20T07:12:21.330828+00:00",
+  "current_joint_positions_at_validation": {
+    "j1": 0.00017086419908448656,
+    "j2": -1.9200085178956623,
+    "j3": 2.61786338309808,
+    "j4": -0.6982954186257444,
+    "j5": 1.570728016712936,
+    "j6": 7.214265912656454e-05
+  },
+  "validation_mode": "minimal",
+  "validation_service_samples": 12,
+  "validation_samples": 456,
+  "max_velocity_rad_s": 0.021073876660779565,
+  "max_acceleration_rad_s2": 0.6636720156656529,
+  "scene_sha256": "ae27ee540e8b116a389f3efa64f3e5659a610cdd962407fe20ab8839e465471e",
+  "planned_tcp_speed_samples": 0,
+  "planned_max_tcp_speed_error_mm_s": 0.0,
+  "validated_max_surface_normal_deviation_deg": 0.0,
+  "validation_start_drift_rad": 3.861583580677674e-06,
+  "approach_steps": [
+    {
+      "stage": "init_set_start",
+      "execute": false,
+      "target_joint_positions": {
+        "j1": 0.0,
+        "j2": -1.9198621771937625,
+        "j3": 2.6179938779914944,
+        "j4": -0.6981317007977318,
+        "j5": 1.5707963267948966,
+        "j6": 0.0
+      },
+      "status": "ALREADY_AT_TARGET",
+      "joint_error_rad": 0.00017086419908448656
+    },
+    {
+      "stage": "path_start",
+      "execute": false,
+      "target_joint_positions": {
+        "j1": -0.23512685455457677,
+        "j2": -1.0170591235554116,
+        "j3": 1.7984429805666078,
+        "j4": -0.7813856134339116,
+        "j5": 1.3356694722680296,
+        "j6": 7.548871184532908e-06
+      },
+      "status": "SUCCEEDED",
+      "moveit_error_code": 1
+    },
+    {
+      "stage": "init_set_end",
+      "execute": false,
+      "target_joint_positions": {
+        "j1": 0.0,
+        "j2": -1.9198621771937625,
+        "j3": 2.6179938779914944,
+        "j4": -0.6981317007977318,
+        "j5": 1.5707963267948966,
+        "j6": 0.0
+      },
+      "status": "SUCCEEDED",
+      "moveit_error_code": 1
+    }
+  ],
+  "approach_plans_checked": true,
+  "dispense_enabled": true,
+  "dispense_mock_hardware": false,
+  "dispense_output": "REAL",
+  "dispenser_state_at_check": false,
+  "dispense_final_off": true
+}

@@ -1,0 +1,111 @@
+# label 12 경로 설정 (속도 단위: m/s)
+
+# 0. 경로 번호
+id: 12
+
+# 1. 작업 경로 추종 속도 (m/s)
+work_speed_m_s: 0.004 # 2026-11-05 사용자: 최대 4 mm/s · 곡선(반지름 < 3 mm) 3 mm/s · 가감속 1 mm/s per mm (0.25 계단) — 그 전 0.003 (백업 post_process/bak_l12ext_speed_20261105/)
+
+# 2. 작업 시작 위치로 접근하는 속도 (m/s)
+approach_speed_m_s: 0.04 # 2026-11-05 사용자: 20 → 40 mm/s (본딩 시간 3분 30초 목표, 토출 밖 이동만)
+
+# 3. 작업 종료 후 후퇴하는 속도 (m/s)
+retreat_speed_m_s: 0.04 # 2026-11-05 사용자: 20 → 40 mm/s (본딩 시간 3분 30초 목표, 토출 밖 이동만)
+
+# 4. TCP 자세 제한 (deg)
+# 목표 자세 생성 한계: 실제 안전 한계보다 안쪽으로 설정
+target_max_tilt_deg: 10 # 20개 label 통일 10° (20°에서 label 2·19 도포 구간이 관절 한계로 느려짐, unicon 2026-10-20)
+# 계획 후 FK로 검사하는 절대 안전 한계
+max_tilt_deg: 12 # 실제 계획 궤적의 절대 한계 (목표 10° + 2° 여유)
+max_surface_normal_deviation_deg: 80
+
+# 5. 노즐 TCP 높이 (mm, nozzle_mount -> 노즐 끝 z)
+# null: URDF 값 사용. 숫자(mm, 예: 5.5): 이 label만 TCP 높이를 그 값으로 계산 (URDF와 ±3 mm 이내)
+tcp_z_mm: 7
+
+# 5b. 도포 구간 일부 노즐 추가 들기 (선택): s는 speed_zones와 같은 도포 거리(mm),
+#    lift_mm는 그 구간에서 노즐을 label 높이보다 얼마나 더 들지(mm, 음수면 내림, ±3 이내)
+#    구간 앞뒤 3 mm에서 0으로 직선으로 돌아온다. 겹치면 안 된다.
+# unicon 2026-10-29: 코 윗부분 아치(양쪽 내려가는 구간 사이)에서 노즐을 0.5 mm 더 내림(label 7 → 6.5), 앞뒤 3 mm 블렌드
+# 2026-11-03: 높이 구간 자리 경로를 −x 0.3 mm 옮겨 s 가 조금 바뀜 → speed_zones·tcp_z_zones 를 같은 자리에 오게 다시 맞춤 (그 전 bonding_path1030/before_zone_x03/label_12.yaml)
+tcp_z_zones:
+  - {s_from_mm: 20.74, s_to_mm: 63.74, lift_mm: -0.5}
+
+# 6. 도포 구간 일부 감속 (선택): s = 도포 시작점(start)부터 CSV 경로를 따라 잰 거리(mm)
+#    속도 단위는 m/s(0.001 = 1 mm/s). 여러 구간을 적을 수 있고, 겹치면 느린 값을 쓴다.
+# speed_zones:
+#   - {s_from_mm: 130, s_to_mm: 165, speed_m_s: 0.001}
+speed_zones:
+# 2026-11-05 speed_plan: 곡선 3 mm/s · 기존 느린 구간(콧등 양 끝 2 mm/s 등) 유지 · 앞뒤 가감속 0.25 mm/s 계단
+  - {s_from_mm: 0, s_to_mm: 5.65, speed_m_s: 0.002}
+  - {s_from_mm: 5.65, s_to_mm: 5.9, speed_m_s: 0.00225}
+  - {s_from_mm: 5.9, s_to_mm: 6.15, speed_m_s: 0.0025}
+  - {s_from_mm: 6.15, s_to_mm: 6.4, speed_m_s: 0.00275}
+  - {s_from_mm: 6.4, s_to_mm: 7.85, speed_m_s: 0.003}
+  - {s_from_mm: 7.85, s_to_mm: 8.1, speed_m_s: 0.00325}
+  - {s_from_mm: 8.1, s_to_mm: 8.35, speed_m_s: 0.0035}
+  - {s_from_mm: 8.35, s_to_mm: 8.6, speed_m_s: 0.00375}
+  - {s_from_mm: 9.85, s_to_mm: 10.1, speed_m_s: 0.00375}
+  - {s_from_mm: 10.1, s_to_mm: 10.35, speed_m_s: 0.0035}
+  - {s_from_mm: 10.35, s_to_mm: 10.6, speed_m_s: 0.00325}
+  - {s_from_mm: 10.6, s_to_mm: 12.75, speed_m_s: 0.003}
+  - {s_from_mm: 12.75, s_to_mm: 13, speed_m_s: 0.00325}
+  - {s_from_mm: 13, s_to_mm: 13.25, speed_m_s: 0.0035}
+  - {s_from_mm: 13.25, s_to_mm: 13.5, speed_m_s: 0.00375}
+  - {s_from_mm: 16.35, s_to_mm: 16.6, speed_m_s: 0.00375}
+  - {s_from_mm: 16.6, s_to_mm: 16.85, speed_m_s: 0.0035}
+  - {s_from_mm: 16.85, s_to_mm: 17.1, speed_m_s: 0.00325}
+  - {s_from_mm: 17.1, s_to_mm: 18.55, speed_m_s: 0.003}
+  - {s_from_mm: 18.55, s_to_mm: 18.8, speed_m_s: 0.00325}
+  - {s_from_mm: 18.8, s_to_mm: 19.05, speed_m_s: 0.0035}
+  - {s_from_mm: 19.05, s_to_mm: 19.3, speed_m_s: 0.00375}
+  - {s_from_mm: 27.05, s_to_mm: 27.3, speed_m_s: 0.00375}
+  - {s_from_mm: 27.3, s_to_mm: 27.55, speed_m_s: 0.0035}
+  - {s_from_mm: 27.55, s_to_mm: 27.8, speed_m_s: 0.00325}
+  - {s_from_mm: 27.8, s_to_mm: 29.05, speed_m_s: 0.003}
+  - {s_from_mm: 29.05, s_to_mm: 29.2, speed_m_s: 0.00325}
+  - {s_from_mm: 29.2, s_to_mm: 30.15, speed_m_s: 0.003}
+  - {s_from_mm: 30.15, s_to_mm: 30.4, speed_m_s: 0.00325}
+  - {s_from_mm: 30.4, s_to_mm: 30.75, speed_m_s: 0.0035}
+  - {s_from_mm: 30.75, s_to_mm: 31, speed_m_s: 0.00325}
+  - {s_from_mm: 31, s_to_mm: 32.6, speed_m_s: 0.003}
+  - {s_from_mm: 32.6, s_to_mm: 32.85, speed_m_s: 0.00325}
+  - {s_from_mm: 32.85, s_to_mm: 33.1, speed_m_s: 0.0035}
+  - {s_from_mm: 33.1, s_to_mm: 33.35, speed_m_s: 0.00375}
+  - {s_from_mm: 49.45, s_to_mm: 49.7, speed_m_s: 0.00375}
+  - {s_from_mm: 49.7, s_to_mm: 49.95, speed_m_s: 0.0035}
+  - {s_from_mm: 49.95, s_to_mm: 50.2, speed_m_s: 0.00325}
+  - {s_from_mm: 50.2, s_to_mm: 51.85, speed_m_s: 0.003}
+  - {s_from_mm: 51.85, s_to_mm: 52.1, speed_m_s: 0.00325}
+  - {s_from_mm: 52.1, s_to_mm: 52.55, speed_m_s: 0.0035}
+  - {s_from_mm: 52.55, s_to_mm: 52.8, speed_m_s: 0.00325}
+  - {s_from_mm: 52.8, s_to_mm: 53.7, speed_m_s: 0.003}
+  - {s_from_mm: 53.7, s_to_mm: 53.75, speed_m_s: 0.00325}
+  - {s_from_mm: 53.75, s_to_mm: 55.1, speed_m_s: 0.003}
+  - {s_from_mm: 55.1, s_to_mm: 55.35, speed_m_s: 0.00325}
+  - {s_from_mm: 55.35, s_to_mm: 55.6, speed_m_s: 0.0035}
+  - {s_from_mm: 55.6, s_to_mm: 55.85, speed_m_s: 0.00375}
+  - {s_from_mm: 63.6, s_to_mm: 63.85, speed_m_s: 0.00375}
+  - {s_from_mm: 63.85, s_to_mm: 64.1, speed_m_s: 0.0035}
+  - {s_from_mm: 64.1, s_to_mm: 64.35, speed_m_s: 0.00325}
+  - {s_from_mm: 64.35, s_to_mm: 65.75, speed_m_s: 0.003}
+  - {s_from_mm: 65.75, s_to_mm: 66, speed_m_s: 0.00325}
+  - {s_from_mm: 66, s_to_mm: 66.25, speed_m_s: 0.0035}
+  - {s_from_mm: 66.25, s_to_mm: 66.5, speed_m_s: 0.00375}
+  - {s_from_mm: 69.1, s_to_mm: 69.35, speed_m_s: 0.00375}
+  - {s_from_mm: 69.35, s_to_mm: 69.6, speed_m_s: 0.0035}
+  - {s_from_mm: 69.6, s_to_mm: 69.85, speed_m_s: 0.00325}
+  - {s_from_mm: 69.85, s_to_mm: 70.6, speed_m_s: 0.003}
+  - {s_from_mm: 70.6, s_to_mm: 70.75, speed_m_s: 0.00325}
+  - {s_from_mm: 70.75, s_to_mm: 72.15, speed_m_s: 0.003}
+  - {s_from_mm: 72.15, s_to_mm: 72.4, speed_m_s: 0.00325}
+  - {s_from_mm: 72.4, s_to_mm: 72.65, speed_m_s: 0.0035}
+  - {s_from_mm: 72.65, s_to_mm: 72.9, speed_m_s: 0.00375}
+  - {s_from_mm: 73.85, s_to_mm: 74.1, speed_m_s: 0.00375}
+  - {s_from_mm: 74.1, s_to_mm: 74.35, speed_m_s: 0.0035}
+  - {s_from_mm: 74.35, s_to_mm: 74.6, speed_m_s: 0.00325}
+  - {s_from_mm: 74.6, s_to_mm: 76.45, speed_m_s: 0.003}
+  - {s_from_mm: 76.45, s_to_mm: 76.7, speed_m_s: 0.00275}
+  - {s_from_mm: 76.7, s_to_mm: 76.95, speed_m_s: 0.0025}
+  - {s_from_mm: 76.95, s_to_mm: 77.2, speed_m_s: 0.00225}
+  - {s_from_mm: 77.2, s_to_mm: 82.84, speed_m_s: 0.002}

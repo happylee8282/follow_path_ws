@@ -1,0 +1,56 @@
+# 기본 실행은 fin_json/latest.json의 마지막 전체(all) PLANNED Reference를 사용합니다.
+# id_real 묶음은 launch의 preview_result:=.../fin_json/<run>/result.json으로 명시 선택합니다.
+# check_only와 실제 실행 결과는 fin_json/execution_runs 아래에 남깁니다.
+# execute_path.launch.py는 실행하면 검증 후 실제 궤적을 전송합니다.
+# 검사만 하려면 launch 인자 check_only:=true를 사용하세요.
+execute_path:
+  ros__parameters:
+    preview_result: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/latest.json
+    output_dir: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/execution_runs
+    approach_scale: 0.1 # home↔경로 시작점 MoveIt 이동의 속도·가속도 배율 (0.03 → 0.1, 2026-10-20)
+    check_only: false
+    wait_for_enter_at_path_start: false # 2026-10-21: Enter 없이 시작점 도착 후 바로 도포 시작 (true면 시작점에서 Enter 대기)
+    start_joint_tolerance_rad: 0.001 # 접근 종료·시작 관절 허용오차 (unicon 정밀화: 0.01 → 0.001, 컨트롤러 goal 0.0005 이상이어야 함)
+    start_position_tolerance_m: 0.0005 # 시작 TCP 위치 허용오차 0.5 mm (0.002 → 0.0005)
+    start_orientation_tolerance_rad: 0.002 # 시작 TCP 회전 허용오차 약 0.11° (0.02 → 0.002)
+    fine_start_joint_tolerance_rad: 0.0002 # 경로 실행 직전 관절 목표 허용오차
+    fine_start_position_tolerance_m: 0.0001 # FK와 새 TF 모두 TCP 시작 오차 0.1 mm 이내
+    fine_start_orientation_tolerance_rad: 0.001
+    fine_start_max_correction_rad: 0.005 # 작은 보정만 허용; 초과하면 실행 중단
+    fine_start_duration_sec: 3.0
+    fine_start_settle_sec: 0.5 # 정밀 보정 후 새 관절/TF 값이 안정될 때까지 대기
+    path_joint_tolerance_rad: 0.08 # 실행 중 관절 추종 허용오차 약 4.6°. 실기 추종 지연 약 0.5 s × 최대 j4 명령 속도 0.136 rad/s ≈ 0.068 rad 기준 최소값 (0.03에서 label 2 중단, 2026-10-20)
+    goal_joint_tolerance_rad: 0.0002 # 구간 끝(도포 시작·끝 점)·종료 관절 허용오차. 0.0005에서는 TCP 0.33 mm까지 벌어져 0.0002로 낮춤
+    boundary_joint_tolerance_rad: 0.0004 # 컨트롤러가 도착(0.0002 rad)을 알린 뒤 새 관절값 재확인 기준. 측정 잡음 여유 (0.000204 rad로 멈춘 일, 2026-10-20)
+    goal_position_tolerance_m: 0.0003 # 구간 끝·종료 TCP 위치 허용오차 0.3 mm (0.002 → 0.0003)
+    goal_orientation_tolerance_rad: 0.002 # 구간 끝·종료 TCP 회전 허용오차 약 0.11° (0.02 → 0.002)
+    goal_time_tolerance_sec: 3.0 # 구간 끝에서 0.0002 rad까지 정착할 시간 여유 (2 → 3 s)
+    timeout_margin_sec: 15.0
+    state_max_age_sec: 0.5
+    service_timeout_sec: 15.0
+    cancel_timeout_sec: 5.0
+    validation_step_sec: 0.05
+    validation_joint_step_rad: 0.02
+    # 디스펜서 연동: 각 label의 start(ON)→end(OFF) 구간에서 궤적을 나눠 실행한다.
+    # fairino_dispense(dispense.service)가 ROS_DOMAIN_ID 119에 떠 있어야 한다.
+    dispense_enabled: true
+    dispense_with_mock: false # mock 하드웨어에서는 DO를 출력하지 않고 SIMULATED로 기록
+    wait_for_enter_each_label: false # part 전체를 label 사이 Enter 없이 한 번에 진행 (경로 시작 Enter는 wait_for_enter_at_path_start)
+    dispense_on_dwell_sec: 0.0 # ON 확인 후 출발 전 정지 시간; 토출 지연 실측 후 조정
+    dispense_off_dwell_sec: 0.0 # OFF 확인 후 retract 전 정지 시간
+    dispense_confirm_timeout_sec: 1.0 # SetDO 응답과 dispense/state 확인 대기
+    dispense_heartbeat_sec: 0.1 # 도포 중 dispense/cmd True 주기; 노드 cmd_timeout 0.5 s보다 짧게 (최대 0.2)
+    # 고정 시작/종료 자세: 실행 시작 시 init_set으로 이동한 뒤 경로 시작점으로 가고,
+    # 경로가 끝나면 init_set으로 돌아온다. init_set_save로 현재 자세를 반올림해 저장한다.
+    use_init_set: true
+    init_set_file: src/frcobot_ros2/fairino5_v6_moveit2_config/config/init_set.yaml # ~/unicon 기준 상대 경로
+    # 실행 전 경로 검사. minimal: 관절 한계·corridor는 모든 샘플, 충돌·기울기(FK)는 1초 간격
+    # (preview가 0.1 mm 간격으로 이미 검사). full: 모든 샘플에서 충돌·기울기까지 검사(느림).
+    validation_mode: minimal
+    minimal_service_interval_sec: 1.0
+    # 같은 묶음을 같은 Planning Scene·로봇 모델·관절 한계로 이미 검사했으면 경로 재검사를 건너뛴다.
+    # 케이스·URDF·묶음·검사 설정이 하나라도 바뀌면 다시 검사한다. false면 매번 검사.
+    reuse_validation: true
+    # 경로 실행 중 실제 TCP·관절 기록 주기 (50 Hz). 끝나면 path_error_summary.md에 CSV 대비 오차를 정리한다.
+    tracking_sample_period_sec: 0.02
+    use_sim_time: false

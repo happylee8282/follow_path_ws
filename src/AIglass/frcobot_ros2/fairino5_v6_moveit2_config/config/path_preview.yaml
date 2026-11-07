@@ -1,0 +1,99 @@
+# 이 파일을 수정한 뒤 preview_path.launch.py만 재시작하세요. 재빌드 불필요.
+# id:=all 또는 id_real 성공 시 reference_dir 아래에 joint/TCP/path/trajectory 기준 묶음을 저장합니다.
+# 상대 파일 경로는 launch를 실행한 디렉터리 기준: cd /home/jet/fairino_ws
+preview_path:
+  ros__parameters:
+    # all: 1~20 전체. 숫자/N-M: 확인용 미리보기. 실제 실행 묶음은 id_real:=N-M로 생성.
+    id: all
+    csv_file: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1103/path1.csv # 2026-11-03 aiglass_ws: 1030 → 1103 (11-02·03 현장 조정 경로, bonding_path1103/README.md). 그 전 — 2026-10-30: 1029 → 1030 경로. path1~3은 1029와 같고 path4·5는 U자·ㄱ자 구간을 따로 한 획으로 끊음(split_path_strokes.py, README 5절)
+    label_path_dir: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path
+    start_pose_file: '' # 절대 Base 좌표 + 법선 자세 + base_vector에서는 capture_start 불필요
+    output_dir: captures/path_preview_part1
+    # id:=all 성공 결과의 latest.json과 id_real 실행 묶음을 저장하는 폴더
+    reference_dir: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json
+    csv_coordinate_mode: base_link_absolute # CSV 주석 frame=robot_base; x/y/z [mm] 절대좌표
+    required_tool_link: dispenser_tcp # demo_gripper의 디스펜서 모델이 아니면 미리보기 실패
+    csv_x_axis: '+x'
+    csv_z_axis: '+z'
+    # part1 CSV의 XY 방향이 현재 작업 지그/native base_link와 이미 일치한다.
+    # 따라서 추가 Z축 회전은 적용하지 않는다. 양수는 +Z 기준 반시계 방향 회전이다.
+    # 위치ㆍ표면 법선ㆍroll 기준은 이 값을 함께 적용한다.
+    csv_to_base_yaw_deg: 0.0
+
+    # surface_normal: 법선 기반 자세 / fixed_saved: 저장한 자세 고정
+    orientation_mode: surface_normal
+    preferred_direction_base: [0.0, 0.0, -1.0]  # fr5_tool_tcp +Z의 선호 방향, base_link 기준 아래쪽
+    # unicon 2026-10-20: CSV 법선을 따르되 10도까지만 허용 (30°: label 2·9·14·19 실패, 20°: label 2·19 도포 감속).
+    target_max_tilt_deg: 10.0  # 목표 자세 생성 한계: base_link -Z에서 10도 안쪽 (20개 label 통일)
+    max_tilt_deg: 12.0  # 실제 MoveIt FK 궤적의 절대 안전 한계: base_link -Z에서 최대 12도
+    cone_soft_transition_deg: 0.5  # 목표 자세 생성 한계 0.5도 전부터 자세 변화를 부드럽게 전환
+    # unicon (2026-10-29, 사용자 승인): 1029 path1의 label 5·7·8 측면 비드 법선이 수직에서 최대 95도까지 기울어
+    # (TCP 편차 89.4도) 80도에서 95도로 올렸다. 1026 path1까지는 최대 편차 약 74.92도였다.
+    max_surface_normal_deviation_deg: 95.0
+    tangent_smoothing_window: 151  # 홀수; 법선 변화로 생기는 손목 관절 가속도 완화
+    normal_smoothing_window: 151
+    roll_reference_mode: base_vector  # saved_x를 쓰려면 start_pose_file에 캡처 파일 지정
+    roll_reference_base: [0.0, -1.0, 0.0]  # rosbag 자세와 같은 TCP X/디스펜서 회전 방향
+    roll_offset_deg: 0.0  # 법선 축을 중심으로 한 공구 회전
+    max_orientation_step_deg: 65.0  # 서로 다른 stroke의 retract->approach 자세 변화 최대 약 64도; MoveIt 동역학 검사 필요
+
+    # blend_saved: 첫 자세를 저장한 쿼터니언으로 유지하고 법선 자세로 전환
+    # surface_normal: 첫 점부터 법선 자세 사용(CSV 절대 위치는 유지)
+    start_orientation: surface_normal  # 첫 점도 법선을 따름; 저장한 TCP와 방향이 다를 수 있음
+    start_blend_distance_m: 0.02  # 경로를 따라 자세를 전환할 길이; 위로 띄우는 높이가 아님
+
+    # 0.0이면 CSV 중심 경로 그대로. 0.02이면 2 cm 이격.
+    path_offset_m: 0.0
+    offset_direction: base_z  # base_z: base +Z / surface_normal: 표면 바깥쪽 원래 법선
+    # 이격을 켜면 첫 점도 저장점에서 해당 거리만큼 이동함.
+    # 공구 각도 제한으로 표면 법선/이격 방향을 바꾸지 않음.
+
+    check_moveit: true
+    step_between_labels: true # N-M/all 확인 시 각 label 도착 후 Enter를 눌러 다음 label 재생
+    max_step_m: 0.0001 # 0.1 mm Cartesian 보간 간격
+    max_joint_step_rad: 0.05 # 제한 공간에서 인접 Cartesian 샘플 간 최대 관절 변화 약 2.86도
+
+    # 이 파일이 preview/실행 모두의 단일 joint corridor 원본입니다.
+    # native base_link 기준 작업 경로의 첫 충돌-없는 IK는
+    # j1=-0.08952 rad(-5.13도)에서 시작해 label 1이 Y -63.55 ->
+    # +63.37 mm를 따라가며 더 낮아진다. j1=-0.50 rad(-28.65도)까지
+    # 허용하고, j2/j3는 rosbag 범위를 그대로 유지한다.
+    # j4~j6에는 corridor를 적용하지 않고 URDF 관절 한계 안에서 자유롭게 계획합니다.
+    # 변경 후 preview를 다시 생성해야 하며 execute는 저장된 동일 설정을 재검증합니다.
+    joint_corridor_enabled: true
+    joint_corridor_apply_to_approach: true
+    joint_corridor_names: [j1, j2, j3]
+    # unicon (2026-10-20, 사용자 승인): init_set(j2=-110도, j3=150도)이 들어가도록 5도 여유를 두고 넓혔다.
+    # j2 하한 -115도(-2.007129 rad), j3 상한 155도(2.705260 rad). 접근ㆍ작업 경로 검사에도 적용된다.
+    # unicon (2026-10-20, 사용자 승인): part4·part5(x -723 mm까지)는 j2가 최대 -46.7도까지 필요해
+    # j2 상한을 5도 여유를 둔 -41.7도(-0.728600 rad)로 넓혔다(이전 -0.903241). 접근ㆍ작업 경로 검사에도 적용된다.
+    # unicon (2026-10-25, 사용자 승인): 토출 테스트 경로(dispense_test_path, y +120 mm 시작점)는 j1이 -34.3도가 필요해
+    # j1 하한을 -40도(-0.698132 rad)로 넓혔다(이전 -0.500000, -28.6도). 접근ㆍ작업 경로 검사에도 적용된다.
+    # fairino_ws는 j1 하한 -0.500000, j2 하한 -1.500131, j2 상한 -0.903241, j3 상한 2.165689 유지.
+    joint_corridor_min_rad: [-0.698132, -2.007129, 1.300652]
+    joint_corridor_max_rad: [1.620655, -0.728600, 2.705260]
+
+    scale: 0.05 # MoveIt 초기 경로 생성 배율; 아래 TCP 속도 재배분 후에는 최종 속도를 뜻하지 않음
+    target_tcp_speed_mm_s: 2.0 # label YAML이 없을 때 work_speed_m_s=0.002의 생성 기본값 (unicon 2026-10-25: 4 → 2)
+    default_approach_speed_m_s: 0.020 # 새 label YAML의 접근 속도 기본값 (20 mm/s)
+    default_retreat_speed_m_s: 0.020 # 새 label YAML의 후퇴 속도 기본값 (20 mm/s)
+    tcp_acceleration_mm_s2: 100.0 # TCP 가감속 (unicon 2026-10-20: 0.4 → 100). 관절 한계 0.7 rad/s²를 넘는 구간은 retime이 자동으로 늘림
+    # 실기 추종 지연 대응: 모든 관절의 계획 속도를 이 값(rad/s) 이하로 제한한다(0이면 끔).
+    # 2026-10-20: ServoJ 큐 누적으로 지연이 0.85~1.4 s까지 커져 0.06 rad/s로 낮췄다가, 드라이버가 큐를
+    # 4~5개로 묶은 뒤(지연 0.07 s) 0.3 rad/s로 올렸다. 0.3 × 0.07 ≈ 0.021 rad (path_joint_tolerance 0.08 안).
+    tracking_joint_speed_rad_s: 0.6 # 0.3 → 0.6 (2026-10-20). 0.6 × 지연 0.09 s ≈ 0.054 rad < path_joint_tolerance 0.08
+    # unicon 2026-10-20: approach/retract만 경로점을 줄여 IK 떨림으로 인한 감속을 없앤다.
+    # 줄인 구간의 실제 스플라인 TCP가 원래 경로에서 이 거리/각도 안에 있어야 한다(0이면 끔). 도포 구간은 그대로.
+    move_knot_tolerance_mm: 0.1
+    move_knot_orientation_tolerance_deg: 0.2
+    # 2026-11-03: 계획 표본마다의 기울기·법선 검사는 오프라인 체인 FK 로 하고, MoveIt /compute_fk 는
+    # 처음·끝과 N 개마다 한 표본만 다시 계산해 1e-6 m·1e-6 rad 안에서 맞는지 확인한다 (1 이면 모든 표본, 예전처럼 느림).
+    tilt_fk_check_stride: 25
+    # 2026-10-21: 실기 launch를 다시 띄우면 케이스가 빠진다. 케이스 없이 계획하지 않도록 필수로 한다.
+    require_case_obstacle: true
+    planned_tcp_speed_tolerance_mm_s: 0.02 # check_only에서 계획 속도 허용 편차
+    use_lead_segments: false # CSV에 각 20개 구간의 approach/retract가 이미 포함됨
+    lead_distance_factor: 1.1 # 진입 길이 = factor × speed²/(2×acceleration); 변경 후 충돌 검사 필수
+    max_process_duration_sec: 300.0 # 추가 tangent lead를 사용할 때만 적용되는 작업 구간 상한
+    service_timeout_sec: 30.0
+    use_sim_time: false

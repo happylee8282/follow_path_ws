@@ -1,0 +1,102 @@
+{
+ "ok": true,
+ "checks": [
+  {
+   "name": "지그 정합: 스캔 점 위치 오차 최대 (정답 T 대비)",
+   "value": 0.016312884963600418,
+   "limit": 0.05
+  },
+  {
+   "name": "[path] 부품 강체 위치 오차 중앙 (경로 토출 점)",
+   "value": 0.008000060812103277,
+   "limit": 0.03
+  },
+  {
+   "name": "[path] 부품 강체 위치 오차 최대",
+   "value": 0.01327570363495854,
+   "limit": 0.1
+  },
+  {
+   "name": "[path] 국소 높이 오차 중앙 (측정된 점 108)",
+   "value": 0.00215,
+   "limit": 0.04
+  },
+  {
+   "name": "[path] 국소 높이 오차 95%",
+   "value": 0.010084999999999992,
+   "limit": 0.1
+  },
+  {
+   "name": "[path] 보정 CSV 재읽기 ↔ path_points new_* 차이 최대",
+   "value": 5.0000000042960124e-05,
+   "limit": 0.0002
+  },
+  {
+   "name": "[path] SPEAKER_R 자세 불확실도 (실측 반쪽 빼고 다시 맞춘 차이)",
+   "value": 0.023926096112191233,
+   "limit": 0.12
+  },
+  {
+   "name": "[surface] 부품 강체 위치 오차 중앙 (경로 토출 점)",
+   "value": 0.008000060812103277,
+   "limit": 0.03
+  },
+  {
+   "name": "[surface] 부품 강체 위치 오차 최대",
+   "value": 0.01327570363495854,
+   "limit": 0.1
+  },
+  {
+   "name": "[surface] 국소 높이 오차 중앙 (측정된 점 108)",
+   "value": 0.00215,
+   "limit": 0.04
+  },
+  {
+   "name": "[surface] 국소 높이 오차 95%",
+   "value": 0.008029999999999999,
+   "limit": 0.1
+  },
+  {
+   "name": "[surface] 보정 CSV 재읽기 ↔ path_points new_* 차이 최대",
+   "value": 5.0000000042960124e-05,
+   "limit": 0.0002
+  },
+  {
+   "name": "[surface] SPEAKER_R 자세 불확실도 (실측 반쪽 빼고 다시 맞춘 차이)",
+   "value": 0.023926096112191233,
+   "limit": 0.12
+  },
+  {
+   "name": "[surface] 구멍 점 17 개 중 안 채운 비율",
+   "value": 0.0,
+   "limit": 0.5
+  },
+  {
+   "name": "[surface] 구멍 점 h 오차 중앙 (정답 들뜸 중앙 0.000)",
+   "value": 0.0009,
+   "limit": 0.15
+  },
+  {
+   "name": "[surface] 구멍 점 h 오차 최대",
+   "value": 0.0045,
+   "limit": 0.3
+  }
+ ],
+ "same_rows": {
+  "path": true,
+  "surface": true
+ },
+ "hole": {
+  "points": 17,
+  "unmeasured": true,
+  "filled": 17,
+  "err_med_path": 0.01,
+  "err_med_surface": 0.0009
+ },
+ "robot_check": {
+  "ok": true,
+  "points": 130,
+  "labels": 1
+ },
+ "path": "/home/jet/unicon/src/AIglass/path_generator/path/bonding_path1019/part3_path.csv"
+}

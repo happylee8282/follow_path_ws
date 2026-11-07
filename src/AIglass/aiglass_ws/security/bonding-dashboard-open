@@ -1,0 +1,11 @@
+#!/bin/bash
+# 작업자(model) 화면: 본딩 대시보드(8080, jet 권한으로 부팅 때 뜸)가 뜰 때까지 기다렸다가 앱 창으로 연다.
+# /usr/local/bin/bonding-dashboard-open 로 설치된다 (~/aiglass_ws/security/setup_operator.sh). 작업자는 jet 의 파일을 열 수 없어
+# ~/dashboard/open_dashboard.sh 대신 이것을 쓴다 — 대시보드를 띄우지는 않고 기다리기만 한다.
+# --enable-unsafe-swiftshader: 이 Jetson 의 snap Chromium 은 GPU 를 못 써서 이것이 없으면 3D(WebGL) 화면이 안 뜬다.
+URL=http://localhost:8080/
+for _ in $(seq 180); do
+    curl -s -o /dev/null --max-time 1 "$URL" && break
+    sleep 1
+done
+exec /snap/bin/chromium --app="$URL" --class=BondingDashboard --enable-unsafe-swiftshader

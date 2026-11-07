@@ -1,0 +1,56 @@
+# label 13 경로 설정 (속도 단위: m/s)
+
+# 0. 경로 번호
+id: 13
+
+# 1. 작업 경로 추종 속도 (m/s)
+work_speed_m_s: 0.004 # 2026-11-05 사용자: 최대 4 mm/s · 곡선(반지름 < 3 mm) 3 mm/s · 가감속 1 mm/s per mm (0.25 계단) — 그 전 0.003 (백업 post_process/bak_l12ext_speed_20261105/)
+
+# 2. 작업 시작 위치로 접근하는 속도 (m/s)
+approach_speed_m_s: 0.04 # 2026-11-05 사용자: 20 → 40 mm/s (본딩 시간 3분 30초 목표, 토출 밖 이동만)
+
+# 3. 작업 종료 후 후퇴하는 속도 (m/s)
+retreat_speed_m_s: 0.04 # 2026-11-05 사용자: 20 → 40 mm/s (본딩 시간 3분 30초 목표, 토출 밖 이동만)
+
+# 4. TCP 자세 제한 (deg)
+# 목표 자세 생성 한계: 실제 안전 한계보다 안쪽으로 설정
+target_max_tilt_deg: 10 # 20개 label 통일 10° (20°에서 label 2·19 도포 구간이 관절 한계로 느려짐, unicon 2026-10-20)
+# 계획 후 FK로 검사하는 절대 안전 한계
+max_tilt_deg: 12 # 실제 계획 궤적의 절대 한계 (목표 10° + 2° 여유)
+max_surface_normal_deviation_deg: 80
+
+# 5. 노즐 TCP 높이 (mm, nozzle_mount -> 노즐 끝 z)
+# null: URDF 값 사용. 숫자(mm, 예: 5.5): 이 label만 TCP 높이를 그 값으로 계산 (URDF와 ±3 mm 이내)
+tcp_z_mm: null
+
+# 6. 도포 구간 일부 감속 (선택): s = 도포 시작점(start)부터 CSV 경로를 따라 잰 거리(mm)
+#    속도 단위는 m/s(0.001 = 1 mm/s). 여러 구간을 적을 수 있고, 겹치면 느린 값을 쓴다.
+# speed_zones:
+#   - {s_from_mm: 130, s_to_mm: 165, speed_m_s: 0.001}
+speed_zones:
+# 2026-11-05 speed_plan: 곡선 3 mm/s · 기존 느린 구간(콧등 양 끝 2 mm/s 등) 유지 · 앞뒤 가감속 0.25 mm/s 계단
+  - {s_from_mm: 0, s_to_mm: 0.15, speed_m_s: 0.00325}
+  - {s_from_mm: 0.15, s_to_mm: 0.7, speed_m_s: 0.003}
+  - {s_from_mm: 0.7, s_to_mm: 0.95, speed_m_s: 0.00325}
+  - {s_from_mm: 0.95, s_to_mm: 1.2, speed_m_s: 0.0035}
+  - {s_from_mm: 1.2, s_to_mm: 1.45, speed_m_s: 0.00375}
+  - {s_from_mm: 1.85, s_to_mm: 2.1, speed_m_s: 0.00375}
+  - {s_from_mm: 2.1, s_to_mm: 2.35, speed_m_s: 0.0035}
+  - {s_from_mm: 2.35, s_to_mm: 2.6, speed_m_s: 0.00325}
+  - {s_from_mm: 2.6, s_to_mm: 4.65, speed_m_s: 0.003}
+  - {s_from_mm: 4.65, s_to_mm: 4.9, speed_m_s: 0.00325}
+  - {s_from_mm: 4.9, s_to_mm: 5.15, speed_m_s: 0.0035}
+  - {s_from_mm: 5.15, s_to_mm: 5.3, speed_m_s: 0.00375}
+  - {s_from_mm: 5.3, s_to_mm: 5.55, speed_m_s: 0.0035}
+  - {s_from_mm: 5.55, s_to_mm: 5.8, speed_m_s: 0.00325}
+  - {s_from_mm: 5.8, s_to_mm: 7.45, speed_m_s: 0.003}
+  - {s_from_mm: 7.45, s_to_mm: 7.7, speed_m_s: 0.00325}
+  - {s_from_mm: 7.7, s_to_mm: 7.95, speed_m_s: 0.0035}
+  - {s_from_mm: 7.95, s_to_mm: 8.2, speed_m_s: 0.00375}
+  - {s_from_mm: 8.95, s_to_mm: 9.2, speed_m_s: 0.00375}
+  - {s_from_mm: 9.2, s_to_mm: 9.45, speed_m_s: 0.0035}
+  - {s_from_mm: 9.45, s_to_mm: 9.7, speed_m_s: 0.00325}
+  - {s_from_mm: 9.7, s_to_mm: 11.05, speed_m_s: 0.003}
+  - {s_from_mm: 11.05, s_to_mm: 11.3, speed_m_s: 0.00325}
+  - {s_from_mm: 11.3, s_to_mm: 11.55, speed_m_s: 0.0035}
+  - {s_from_mm: 11.55, s_to_mm: 11.8, speed_m_s: 0.00375}

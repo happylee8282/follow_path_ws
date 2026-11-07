@@ -1,0 +1,153 @@
+{
+  "sample_count": 1973,
+  "time_tracking_tf_position_error_mm": {
+    "sample_count": 1973,
+    "mae": 0.4273795788958823,
+    "rmse": 0.5403327024372753,
+    "p95_abs": 0.8967516488072765,
+    "max_abs": 2.9633262652412675
+  },
+  "time_tracking_tf_axis_error_mm": {
+    "x": {
+      "sample_count": 1973,
+      "mae": 0.21054643653238844,
+      "rmse": 0.29395088407231773,
+      "p95_abs": 0.47489820959651924,
+      "max_abs": 2.3822319964825756
+    },
+    "y": {
+      "sample_count": 1973,
+      "mae": 0.22417240234814714,
+      "rmse": 0.31998730577190737,
+      "p95_abs": 0.5221194626788394,
+      "max_abs": 2.301514765686019
+    },
+    "z": {
+      "sample_count": 1973,
+      "mae": 0.17603376271173496,
+      "rmse": 0.3211859760654374,
+      "p95_abs": 0.7067619741613071,
+      "max_abs": 2.1996675459199784
+    }
+  },
+  "time_tracking_tf_orientation_error_deg": {
+    "sample_count": 1973,
+    "mae": 0.17758144040445067,
+    "rmse": 0.28467186120356747,
+    "p95_abs": 0.6694152104063875,
+    "max_abs": 1.2706474022134973
+  },
+  "time_tracking_controller_position_error_mm": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "time_tracking_controller_orientation_error_deg": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "joint_tracking_error_deg": {
+    "j1": {
+      "sample_count": 1973,
+      "mae": 0.04433641476090842,
+      "rmse": 0.06475544215345999,
+      "p95_abs": 0.14852805894719537,
+      "max_abs": 0.2938925358499049
+    },
+    "j2": {
+      "sample_count": 1973,
+      "mae": 0.035535306224964334,
+      "rmse": 0.05102071353845998,
+      "p95_abs": 0.09355243282089462,
+      "max_abs": 0.30950705316344557
+    },
+    "j3": {
+      "sample_count": 1973,
+      "mae": 0.09364025344140323,
+      "rmse": 0.1372736080165509,
+      "p95_abs": 0.342415399535731,
+      "max_abs": 0.4595750957352896
+    },
+    "j4": {
+      "sample_count": 1973,
+      "mae": 0.1847341372216265,
+      "rmse": 0.29436511449392416,
+      "p95_abs": 0.7596448422379238,
+      "max_abs": 0.9783896749306942
+    },
+    "j5": {
+      "sample_count": 1973,
+      "mae": 0.04408648292813005,
+      "rmse": 0.06449666128021823,
+      "p95_abs": 0.1430177903024887,
+      "max_abs": 0.296417310706427
+    },
+    "j6": {
+      "sample_count": 1973,
+      "mae": 0.0936048183406001,
+      "rmse": 0.19504735041918778,
+      "p95_abs": 0.512082049359239,
+      "max_abs": 1.0011575766771554
+    }
+  },
+  "tf_cross_track_error_mm": {
+    "sample_count": 1973,
+    "mae": 0.06000042381208265,
+    "rmse": 0.08212542049255679,
+    "p95_abs": 0.18226986008274879,
+    "max_abs": 0.39134328905779464
+  },
+  "tf_process_cross_track_error_mm": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "controller_cross_track_error_mm": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "controller_vs_tf_position_difference_mm": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "controller_vs_tf_orientation_difference_deg": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "controller_tcp_samples": 0,
+  "target_tcp_speed_mm_s": null,
+  "tf_cruise_speed_mm_s": {
+    "sample_count": 0,
+    "min": null,
+    "median": null,
+    "p95": null,
+    "max": null
+  },
+  "tf_cruise_speed_error_mm_s": {
+    "sample_count": 0,
+    "mae": null,
+    "rmse": null,
+    "p95_abs": null,
+    "max_abs": null
+  },
+  "physical_tool_to_workpiece_error_mm": null,
+  "physical_process_error_note": "No external tool-to-workpiece measurement is connected; TF cannot certify 0.03 mm process error.",
+  "tcp_source_note": "TF is derived from /joint_states; controller TCP comes from /nonrt_state_data in mm and degrees.",
+  "csv_file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/execution_runs/20261021T112907_808803Z_cafc7a/tracking_samples.csv"
+}

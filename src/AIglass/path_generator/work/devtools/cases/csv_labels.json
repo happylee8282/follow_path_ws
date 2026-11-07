@@ -1,0 +1,30 @@
+{
+ "ids": [
+  887,
+  1408,
+  276,
+  211,
+  240,
+  253,
+  926,
+  924,
+  977,
+  252,
+  168,
+  779
+ ],
+ "set": {
+  "#pbead": "1.00",
+  "#pbeadh": "0.40",
+  "#poverflow": "none"
+ },
+ "timeout": 300,
+ "port": 9363,
+ "nofocus": true,
+ "after": [
+  [
+   "(async function(){\n  let blob=null; const orig=URL.createObjectURL, click=HTMLAnchorElement.prototype.click;\n  URL.createObjectURL=b=>{ blob=b; return orig.call(URL,b); }; HTMLAnchorElement.prototype.click=function(){};\n  try{ document.querySelector('#pcsv').click(); } finally { URL.createObjectURL=orig; HTMLAnchorElement.prototype.click=click; }\n  if(!blob) return 'CSV 없음';\n  const L=(await blob.text()).split('\\n'), hdr=L[1], H=hdr.split(','), li=H.indexOf('label'), ti=H.indexOf('type');\n  const rows=L.slice(2).filter(r=>r).map(r=>r.split(','));\n  const n=window.__pathDebug.LAST().res.stats.nChains;\n  const di=H.indexOf('dispense');\n  let mono=true, prev=0; const seen=new Set(), seqs=new Map();\n  rows.forEach(r=>{ const v=+r[li]; if(v<prev) mono=false; prev=v; seen.add(v);\n    if(!seqs.has(v)) seqs.set(v,[]); seqs.get(v).push(r[ti]+':'+r[di]); });\n  // 경로마다 approach:0 → start:1 → path:1 … → end:1 → retract:0 이어야 한다\n  let structOk=true;\n  seqs.forEach(t=>{ if(!/^approach:0,start:1,(path:1,)*end:1,retract:0$/.test(t.join(','))) structOk=false; });\n  const labs=[...seen].sort((a,b)=>a-b);\n  const contiguous = labs.length===n && labs[0]===1 && labs[labs.length-1]===n;\n  const sprites=[]; if(window.PATHG) window.PATHG.traverse(o=>{ if(o.isSprite) sprites.push(o); });\n  return 'header '+hdr+' | rows '+rows.length+' | labels '+labs[0]+'..'+labs[labs.length-1]+' of '+n+' paths | contiguous '+contiguous+\n         ' | monotonic '+mono+' | structOk '+structOk+' | screen labels '+sprites.length;\n})()",
+   null
+  ]
+ ]
+}

@@ -1,0 +1,28 @@
+[INFO] [launch]: All log files can be found below /home/jet/.ros/log/2026-10-29-21-46-07-517784-jet-desktop-1047819
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [execute_path.py-1]: process started with pid [1047875]
+[execute_path.py-1] [INFO] [1793277972.103672170] [execute_path]: This bundle already passed validation with the same Planning Scene, robot model and limits; skipping the spline re-check (reuse_validation:=false to force it)
+[execute_path.py-1] [INFO] [1793277972.104544902] [execute_path]: Approach init_set_start: already at target (0.000199 rad)
+[execute_path.py-1] [INFO] [1793277972.116437040] [execute_path]: Planning approach: path_start
+[execute_path.py-1] [INFO] [1793277972.236471438] [execute_path]: Planning approach: init_set_end
+[execute_path.py-1] [INFO] [1793277972.305925906] [execute_path]: init_set -> path start and path end -> init_set approaches are collision-aware and planned
+[execute_path.py-1] [INFO] [1793277972.394798494] [execute_path]: Approach init_set_start: already at target (0.000203 rad)
+[execute_path.py-1] [INFO] [1793277972.403161592] [execute_path]: Moving approach: path_start
+[execute_path.py-1] [WARN] [1793277979.162608328] [execute_path]: EXECUTING saved TCP path: 221.18s, 1626 points, 36 segments, dispenser REAL
+[execute_path.py-1] [INFO] [1793277979.224400715] [execute_path]: EXEC label 1 (1/12) | phase=approach | label 3.7% (1.3s remaining) | total 0.0% (221.1s remaining) | target TCP 20.000 mm/s
+[execute_path.py-1] [INFO] [1793277979.654394190] [execute_path]: Label 1: dispensing stroke
+[execute_path.py-1] [INFO] [1793277980.260901152] [execute_path]: EXEC label 1 (1/12) | phase=end | label 69.0% (0.4s remaining) | total 0.4% (220.3s remaining) | target TCP 3.000 mm/s
+[execute_path.py-1] [INFO] [1793277981.285878753] [execute_path]: EXEC label 2 (2/12) | phase=retract | label 9.2% (3.4s remaining) | total 0.7% (219.5s remaining) | target TCP 20.000 mm/s
+[execute_path.py-1] [INFO] [1793277982.340876462] [execute_path]: EXEC label 2 (2/12) | phase=start | label 37.4% (2.3s remaining) | total 1.2% (218.5s remaining) | target TCP 20.000 mm/s
+[execute_path.py-1] [INFO] [1793277982.723752959] [execute_path]: Label 2: dispensing stroke
+[execute_path.py-1] [INFO] [1793277983.380692439] [execute_path]: EXEC label 2 (2/12) | phase=path | label 63.2% (1.4s remaining) | total 1.7% (217.5s remaining) | target TCP 3.000 mm/s
+[execute_path.py-1] [INFO] [1793277984.380712688] [execute_path]: EXEC label 2 (2/12) | phase=end | label 89.9% (0.4s remaining) | total 2.1% (216.5s remaining) | target TCP 3.000 mm/s
+[execute_path.py-1] [INFO] [1793277985.381665468] [execute_path]: EXEC label 4 (3/12) | phase=retract | label 6.7% (4.8s remaining) | total 2.4% (215.8s remaining) | target TCP 20.000 mm/s
+[execute_path.py-1] [INFO] [1793277986.431508827] [execute_path]: EXEC label 4 (3/12) | phase=approach | label 27.3% (3.7s remaining) | total 2.9% (214.7s remaining) | target TCP 20.000 mm/s
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [execute_path.py-1]: sending signal 'SIGINT' to process[execute_path.py-1]
+[execute_path.py-1] [ERROR] [1793277987.279726816] [execute_path]: Execution interrupted
+[execute_path.py-1] [WARN] [1793277987.339549736] [execute_path]: No fresh /nonrt_state_data TCP samples were captured; controller TCP metrics are empty
+[execute_path.py-1] [INFO] [1793277987.702355207] [execute_path]: Actual TCP vs CSV in strokes: mean 0.092, p95 0.307, max 0.354 mm (height p95 0.306, lateral p95 0.051); per label: /home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_205703/run/20261029T124609_095089Z_b43892/path_error_summary.md
+[execute_path.py-1] [INFO] [1793277987.718729978] [execute_path]: INTERRUPTED: /home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/corrected/path1/20261029_205703/run/20261029T124609_095089Z_b43892/result.json
+[ERROR] [execute_path.py-1]: process has died [pid 1047875, exit code 1, cmd '/home/jet/aiglass_ws/install/fairino5_v6_moveit2_config/lib/fairino5_v6_moveit2_config/execute_path.py --ros-args -r __node:=execute_path --params-file /home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/config/path_execution.yaml --params-file /tmp/launch_params_50ur3wfv'].

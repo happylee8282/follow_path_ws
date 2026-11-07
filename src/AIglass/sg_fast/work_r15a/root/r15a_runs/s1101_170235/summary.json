@@ -1,0 +1,225 @@
+{
+ "series": "s1101_170235",
+ "in_root": "/home/jet/sg_fast/work_r15a/root",
+ "out_root": "/home/jet/sg_fast/work_r15a/root",
+ "opts": {
+  "flags": "gjig,qpcg,lpcg",
+  "starts": [
+   "R12",
+   "design",
+   "R12_pert1"
+  ],
+  "exp_prefix": "R15aF",
+  "record": true,
+  "blas_threads": 2,
+  "sched_scale": null
+ },
+ "wall_total_s": 182.3344612121582,
+ "preimport_s": 13.629859209060669,
+ "fit_wall_s": 150.61825394630432,
+ "write_wall_s": 18.057591676712036,
+ "cpu_children_s": 279.577405,
+ "load_end": [
+  41.75390625,
+  38.2275390625,
+  28.7373046875
+ ],
+ "procs": {
+  "b1_R12": {
+   "rc": 0,
+   "end_s": 74.29284954071045
+  },
+  "b1_design": {
+   "rc": 0,
+   "end_s": 103.57828164100647
+  },
+  "b1_R12_pert1": {
+   "rc": 0,
+   "end_s": 150.36997389793396
+  },
+  "b2_R12": {
+   "rc": 0,
+   "end_s": 150.31144309043884
+  },
+  "b2_design": {
+   "rc": 0,
+   "end_s": 150.26688957214355
+  },
+  "b2_R12_pert1": {
+   "rc": 0,
+   "end_s": 150.1624252796173
+  },
+  "b3_R12": {
+   "rc": 0,
+   "end_s": 150.070894241333
+  },
+  "b3_design": {
+   "rc": 0,
+   "end_s": 149.90953469276428
+  },
+  "b3_R12_pert1": {
+   "rc": 0,
+   "end_s": 149.87668108940125
+  }
+ },
+ "writes": {
+  "b1": {
+   "rc": 0,
+   "end_s": 18.02104640007019
+  },
+  "b2": {
+   "rc": 0,
+   "end_s": 18.007611513137817
+  },
+  "b3": {
+   "rc": 0,
+   "end_s": 17.99199080467224
+  }
+ },
+ "bodies": {
+  "1": {
+   "best": "R12_pert1",
+   "runs": {
+    "R12": {
+     "trunc_l2": 0.030997112857853754,
+     "tukey": 0.0072026993213357695,
+     "ratio": 0.8231272936605023,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 34,
+     "max_excess": 3.4533306367268146e-08,
+     "face_max_excess": 0.0035820502743724586,
+     "fit_s": 63.18076181411743,
+     "wall_s": 73.77434992790222,
+     "cpu_s": 32.051221663999996
+    },
+    "design": {
+     "trunc_l2": 0.03157526276139898,
+     "tukey": 0.007283192579899702,
+     "ratio": 0.8151399582643736,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 46,
+     "max_excess": 7.552773402114132e-07,
+     "face_max_excess": 0.008604497559909899,
+     "fit_s": 94.99679827690125,
+     "wall_s": 103.26591730117798,
+     "cpu_s": 52.321371488000004
+    },
+    "R12_pert1": {
+     "trunc_l2": 0.03097779777968055,
+     "tukey": 0.00720279539249969,
+     "ratio": 0.8239907893790026,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 57,
+     "max_excess": 4.885179286512331e-07,
+     "face_max_excess": 0.0039052857002141866,
+     "fit_s": 145.75799942016602,
+     "wall_s": 150.21028232574463,
+     "cpu_s": 77.467029216
+    }
+   },
+   "exp": "R15aF_lift_CR_h15_lb1"
+  },
+  "2": {
+   "best": "R12",
+   "runs": {
+    "R12": {
+     "trunc_l2": 0.026240343694370234,
+     "tukey": 0.00620316256016729,
+     "ratio": 0.8462256054330386,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 22,
+     "max_excess": 5.035902373023982e-07,
+     "face_max_excess": 0.0,
+     "fit_s": 33.43341827392578,
+     "wall_s": 37.044246196746826,
+     "cpu_s": 16.33910224
+    },
+    "design": {
+     "trunc_l2": 0.026370786890791868,
+     "tukey": 0.006217904325461154,
+     "ratio": 0.8448076420761969,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 26,
+     "max_excess": 0.0,
+     "face_max_excess": 0.0,
+     "fit_s": 34.6685049533844,
+     "wall_s": 43.291645765304565,
+     "cpu_s": 17.500665376
+    },
+    "R12_pert1": {
+     "trunc_l2": 0.02625601556600406,
+     "tukey": 0.006220585216074798,
+     "ratio": 0.846598753684839,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 17,
+     "max_excess": 0.0,
+     "face_max_excess": 0.0,
+     "fit_s": 31.34047245979309,
+     "wall_s": 40.7572078704834,
+     "cpu_s": 13.69681456
+    }
+   },
+   "exp": "R15aF_lift_CR_h15_lb1_b2"
+  },
+  "3": {
+   "best": "design",
+   "runs": {
+    "R12": {
+     "trunc_l2": 0.018249367921478406,
+     "tukey": 0.004433355902573123,
+     "ratio": 0.8920882084293854,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 25,
+     "max_excess": 0.0,
+     "face_max_excess": 0.0,
+     "fit_s": 36.43749499320984,
+     "wall_s": 40.436665534973145,
+     "cpu_s": 16.167760895999997
+    },
+    "design": {
+     "trunc_l2": 0.017923382958223842,
+     "tukey": 0.0043721644484220725,
+     "ratio": 0.8957853072941586,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 42,
+     "max_excess": 0.0,
+     "face_max_excess": 0.0,
+     "fit_s": 46.85218024253845,
+     "wall_s": 55.681419134140015,
+     "cpu_s": 22.868008576
+    },
+    "R12_pert1": {
+     "trunc_l2": 0.01827058592527087,
+     "tukey": 0.004437782611667809,
+     "ratio": 0.8921317037101475,
+     "feasible": true,
+     "converged": true,
+     "stop_reason": "stationary",
+     "iterations": 23,
+     "max_excess": 0.0,
+     "face_max_excess": 0.0,
+     "fit_s": 33.715354204177856,
+     "wall_s": 41.12942862510681,
+     "cpu_s": 15.081445536
+    }
+   },
+   "exp": "R15aF_lift_CR_h15_lb1_b3"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="fairino5_v6_robot_ros2_control"
+      params="name initial_positions_file use_mock_hardware read_only controller_ip fallback_to_initial_positions">
+    <xacro:property name="initial_positions"
+                    value="${xacro.load_yaml(initial_positions_file)['initial_positions']}"/>
+    <ros2_control name="${name}" type="system">
+      <hardware>
+        <xacro:if value="${use_mock_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:if>
+        <xacro:unless value="${use_mock_hardware}">
+          <plugin>fairino_hardware/FairinoHardwareInterface</plugin>
+          <param name="controller_ip">${controller_ip}</param>
+          <param name="read_only">${read_only}</param>
+          <param name="fallback_to_initial_positions">${fallback_to_initial_positions}</param>
+        </xacro:unless>
+      </hardware>
+      <xacro:macro name="controlled_joint" params="joint_name">
+        <joint name="${joint_name}">
+          <command_interface name="position"/>
+          <state_interface name="position">
+            <param name="initial_value">${initial_positions[joint_name]}</param>
+          </state_interface>
+        </joint>
+      </xacro:macro>
+      <xacro:controlled_joint joint_name="j1"/>
+      <xacro:controlled_joint joint_name="j2"/>
+      <xacro:controlled_joint joint_name="j3"/>
+      <xacro:controlled_joint joint_name="j4"/>
+      <xacro:controlled_joint joint_name="j5"/>
+      <xacro:controlled_joint joint_name="j6"/>
+    </ros2_control>
+  </xacro:macro>
+</robot>

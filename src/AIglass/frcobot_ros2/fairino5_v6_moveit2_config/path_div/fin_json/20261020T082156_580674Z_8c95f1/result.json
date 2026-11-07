@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "status": "PLANNED",
+  "preview_only": true,
+  "execution_requested": false,
+  "reference_frame": "base_link",
+  "tcp_frame": "fr5_tool_tcp",
+  "orientation_mode": "surface_normal",
+  "csv_x_axis": "+x",
+  "csv_z_axis": "+z",
+  "csv_to_base_yaw_deg": 0.0,
+  "scope": "Selected CSV process path only; nozzle ON/OFF is externally controlled. Collision checking is sampled and limited to the registered scene.",
+  "orientation_settings": {
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 80.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "orientation_metrics": {
+    "max_tilt_deg": 10.00000000000005,
+    "max_step_deg": 14.036960268546707,
+    "max_surface_normal_deviation_deg": 18.26654734882644,
+    "start_saved_orientation_difference_deg": null
+  },
+  "start_offset_base_m": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_length_m": 0.3325682151101006,
+  "length_m": 0.3325682151101006,
+  "saved_position_m": null,
+  "orientation_xyzw": null,
+  "rotation_csv_to_base": [
+    [
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "csv_file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1019/part5_path.csv",
+  "csv_sha256": "d1d9e36dd7c44d93927fe33953d42e52b764db1994473b4ae3509b930ff24bf6",
+  "start_pose_file": "",
+  "start_pose_sha256": null,
+  "csv_first_point_m": [
+    -0.59199341,
+    -0.040741280000000005,
+    0.03905931000000001
+  ],
+  "csv_first_point_source_m": [
+    -0.59199341,
+    -0.040741280000000005,
+    0.03905931000000001
+  ],
+  "csv_coordinate_mode": "base_link_absolute",
+  "path_format": "aiglass_xyz_normals_v1",
+  "path_segments": [
+    {
+      "label": 1,
+      "first_index": 0,
+      "last_index": 704,
+      "point_count": 705,
+      "process_length_m": 0.21064832140682604,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ]
+    },
+    {
+      "label": 2,
+      "first_index": 705,
+      "last_index": 977,
+      "point_count": 273,
+      "process_length_m": 0.08106450296174526,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ]
+    },
+    {
+      "label": 3,
+      "first_index": 978,
+      "last_index": 1009,
+      "point_count": 32,
+      "process_length_m": 0.008448431036201938,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ]
+    },
+    {
+      "label": 4,
+      "first_index": 1010,
+      "last_index": 1024,
+      "point_count": 15,
+      "process_length_m": 0.003642961175229236,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ]
+    },
+    {
+      "label": 5,
+      "first_index": 1025,
+      "last_index": 1039,
+      "point_count": 15,
+      "process_length_m": 0.003529168110607624,
+      "source_speed_mm_s": [
+        3.3,
+        120.0
+      ]
+    }
+  ],
+  "available_labels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "selected_labels": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "dispense_point_count": 1030,
+  "source_process_speed_mm_s": [
+    3.3,
+    120.0
+  ],
+  "id": "1-5",
+  "id_real": "1-5",
+  "execution_bundle_requested": true,
+  "selection_mode": "id_real_execution_bundle",
+  "label_path_dir": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path",
+  "label_config_files": [
+    {
+      "id": 1,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path/yaml_file/label_1.yaml",
+      "sha256": "714ca4f3b99925d904eafed01f719fc83c8cc3a2beef4625dcf9a73ba204a1d9",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.005,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0
+    },
+    {
+      "id": 2,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path/yaml_file/label_2.yaml",
+      "sha256": "96b9148aefc0fd01e9406bfd44c030e3a8aa89bb74cda43d96069eda34556c7f",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.005,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0
+    },
+    {
+      "id": 3,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path/yaml_file/label_3.yaml",
+      "sha256": "078bcf96b928f0acc7fe0ea040045388be4e57945c199908b07ce9ab396a15e8",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.005,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0
+    },
+    {
+      "id": 4,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path/yaml_file/label_4.yaml",
+      "sha256": "aab6a7ddf1e942b33e8b81e2ee03842e41d27ac9eb5e3db240eca2e91a62c6de",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.005,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0
+    },
+    {
+      "id": 5,
+      "file": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path/yaml_file/label_5.yaml",
+      "sha256": "2ce740b035172bc88fba75e662973e13651a132cb500690275e3b1373810eabd",
+      "source": "label_yaml",
+      "work_speed_m_s": 0.005,
+      "approach_speed_m_s": 0.02,
+      "retreat_speed_m_s": 0.02,
+      "target_max_tilt_deg": 10.0,
+      "max_tilt_deg": 12.0,
+      "max_surface_normal_deviation_deg": 80.0
+    }
+  ],
+  "label_config_files_created": [],
+  "effective_parameters": {
+    "id": "all",
+    "id_real": "1-5",
+    "csv_file": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1019/part5_path.csv",
+    "start_pose_file": "",
+    "label_path_dir": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part5_path",
+    "output_dir": "captures/path_preview_part5",
+    "reference_dir": "src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json",
+    "csv_x_axis": "+x",
+    "csv_z_axis": "+z",
+    "csv_to_base_yaw_deg": 0.0,
+    "csv_coordinate_mode": "base_link_absolute",
+    "required_tool_link": "dispenser_tcp",
+    "check_moveit": true,
+    "step_between_labels": false,
+    "max_step_m": 0.0001,
+    "max_joint_step_rad": 0.05,
+    "scale": 0.05,
+    "target_tcp_speed_mm_s": 5.0,
+    "default_approach_speed_m_s": 0.02,
+    "default_retreat_speed_m_s": 0.02,
+    "tcp_acceleration_mm_s2": 100.0,
+    "planned_tcp_speed_tolerance_mm_s": 0.02,
+    "tracking_joint_speed_rad_s": 0.6,
+    "use_lead_segments": false,
+    "lead_distance_factor": 1.1,
+    "max_process_duration_sec": 300.0,
+    "service_timeout_sec": 300.0,
+    "use_sim_time": false,
+    "joint_corridor_enabled": true,
+    "joint_corridor_apply_to_approach": true,
+    "joint_corridor_names": [
+      "j1",
+      "j2",
+      "j3"
+    ],
+    "joint_corridor_min_rad": [
+      -0.5,
+      -2.007129,
+      1.300652
+    ],
+    "joint_corridor_max_rad": [
+      1.620655,
+      -0.7286,
+      2.70526
+    ],
+    "orientation_mode": "surface_normal",
+    "preferred_direction_base": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "target_max_tilt_deg": 10.0,
+    "max_tilt_deg": 12.0,
+    "cone_soft_transition_deg": 0.5,
+    "max_surface_normal_deviation_deg": 80.0,
+    "tangent_smoothing_window": 151,
+    "normal_smoothing_window": 151,
+    "roll_reference_mode": "base_vector",
+    "roll_reference_base": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "roll_offset_deg": 0.0,
+    "max_orientation_step_deg": 65.0,
+    "start_orientation": "surface_normal",
+    "start_blend_distance_m": 0.02,
+    "path_offset_m": 0.0,
+    "offset_direction": "base_z"
+  },
+  "settings_file": "/home/jet/unicon/install/fairino5_v6_moveit2_config/share/fairino5_v6_moveit2_config/config/path_preview.yaml",
+  "settings_file_sha256": "573782916ed554991de9b9bd97ccc16d8f95035672db6fd1506037958bb69943",
+  "effective_parameters_sha256": "1c1c2ff7cf638cb2fd45a91f30c8cfb203f7fc42b7253029e4fb472bc410f216",
+  "path_start_source": "csv_absolute_base_link",
+  "point_count": 1040,
+  "start_position_m": [
+    -0.59199341,
+    -0.040741280000000005,
+    0.03905931000000001
+  ],
+  "end_position_m": [
+    -0.5919118499999999,
+    -0.04904866,
+    0.03904225
+  ],
+  "max_step_m": 0.0001,
+  "joint_step_limit_rad": 0.05,
+  "joint_corridor": {
+    "enabled": true,
+    "apply_to_approach": true,
+    "bounds_rad": {
+      "j1": [
+        -0.5,
+        1.620655
+      ],
+      "j2": [
+        -2.007129,
+        -0.7286
+      ],
+      "j3": [
+        1.300652,
+        2.70526
+      ]
+    }
+  },
+  "velocity_acceleration_scale": 0.05,
+  "updated_at_utc": "2026-10-20T08:22:10.082894+00:00",
+  "kinematic_model_sha256": "6918973fce703bf7627e3160dea3fca7afbe4c92de09001d106083cbd2179636",
+  "semantic_model_sha256": "f351e67a2045de6ec5dcf5561cfd3b6c93a65f9e7a98e0ae52dca36dfdef0933",
+  "robot_description_sha256": "2ffbf097d6b221fa3ceba08123e61a23682931997f6da817706d7fcc8b139e9f",
+  "world_object_ids": [],
+  "start_ik_error_code": 1,
+  "start_ik_joint_positions_rad": {
+    "j1": -0.13722504929080834,
+    "j2": -1.0855336623196343,
+    "j3": 2.0674058789762713,
+    "j4": -1.1577552847925348,
+    "j5": 1.4356631246299967,
+    "j6": 0.014190963070702159
+  },
+  "start_ik_fk_error_m": 1.056753399189343e-08,
+  "start_ik_fk_orientation_error_rad": 0.0,
+  "cartesian_fraction": 1.0,
+  "cartesian_error_code": 1,
+  "trajectory_start_fk_error_m": 1.056753399189343e-08,
+  "trajectory_start_fk_orientation_error_rad": 0.0,
+  "final_fk_error_m": 1.20785794984006e-08,
+  "final_fk_orientation_error_rad": 2.904771073105625e-07,
+  "tcp_reference_samples_checked": 488,
+  "planned_max_tilt_deg": 10.000000100907242,
+  "planned_max_surface_normal_deviation_deg": 18.82944031530695,
+  "planned_tilt_samples_checked": 488,
+  "planned_tilt_numerical_tolerance_deg": 1e-06,
+  "planned_orientation_metrics_by_label": {
+    "1": {
+      "max_tilt_deg": 10.000000100907242,
+      "max_surface_normal_deviation_deg": 18.82944031530695
+    },
+    "2": {
+      "max_tilt_deg": 9.999991867710389,
+      "max_surface_normal_deviation_deg": 4.6884968998061884
+    },
+    "3": {
+      "max_tilt_deg": 9.999957441672755,
+      "max_surface_normal_deviation_deg": 3.197730996892162
+    },
+    "4": {
+      "max_tilt_deg": 9.999986524354613,
+      "max_surface_normal_deviation_deg": 2.31132944115324
+    },
+    "5": {
+      "max_tilt_deg": 9.999978196948996,
+      "max_surface_normal_deviation_deg": 2.2841084926543047
+    }
+  },
+  "redundant_tcp_samples_removed": 0,
+  "speed_profile": {
+    "mode": "per_label",
+    "tcp_acceleration_mm_s2": 100.0,
+    "path_length_mm": 330.00089402595,
+    "duration_sec": 72.97858853502429,
+    "stop_samples": [
+      0,
+      5,
+      269,
+      273,
+      322,
+      396,
+      400,
+      425,
+      437,
+      443,
+      456,
+      463,
+      467,
+      475,
+      482,
+      487
+    ],
+    "minimum_knot_speed_mm_s": 0.0,
+    "maximum_knot_speed_mm_s": 17.863613067605932,
+    "label_profiles": [
+      {
+        "id": 1,
+        "work_speed_mm_s": 5.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 2,
+        "work_speed_mm_s": 5.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 3,
+        "work_speed_mm_s": 5.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 4,
+        "work_speed_mm_s": 5.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      },
+      {
+        "id": 5,
+        "work_speed_mm_s": 5.0,
+        "approach_speed_mm_s": 20.0,
+        "retreat_speed_mm_s": 20.0
+      }
+    ],
+    "label_sample_ranges": [
+      {
+        "id": 1,
+        "start_sample": 0,
+        "end_sample": 273,
+        "start_time_sec": 0.0,
+        "end_time_sec": 43.340203746237336,
+        "duration_sec": 43.340203746237336
+      },
+      {
+        "id": 2,
+        "start_sample": 273,
+        "end_sample": 400,
+        "start_time_sec": 43.340203746237336,
+        "end_time_sec": 63.14804793745054,
+        "duration_sec": 19.807844191213206
+      },
+      {
+        "id": 3,
+        "start_sample": 400,
+        "end_sample": 443,
+        "start_time_sec": 63.14804793745054,
+        "end_time_sec": 67.60023359048255,
+        "duration_sec": 4.452185653032004
+      },
+      {
+        "id": 4,
+        "start_sample": 443,
+        "end_sample": 467,
+        "start_time_sec": 67.60023359048255,
+        "end_time_sec": 70.8803500091618,
+        "duration_sec": 3.280116418679256
+      },
+      {
+        "id": 5,
+        "start_sample": 467,
+        "end_sample": 487,
+        "start_time_sec": 70.8803500091618,
+        "end_time_sec": 72.97858853502429,
+        "duration_sec": 2.0982385258624845
+      }
+    ],
+    "dispense_windows": [
+      {
+        "id": 1,
+        "on_sample": 5,
+        "off_sample": 269,
+        "retract_sample": 273,
+        "on_time_sec": 0.3861816564679812,
+        "off_time_sec": 43.04384060644693,
+        "retract_time_sec": 43.340203746237336
+      },
+      {
+        "id": 2,
+        "on_sample": 322,
+        "off_sample": 396,
+        "retract_sample": 400,
+        "on_time_sec": 46.4245609254145,
+        "off_time_sec": 62.86421061589418,
+        "retract_time_sec": 63.14804793745054
+      },
+      {
+        "id": 3,
+        "on_sample": 425,
+        "off_sample": 437,
+        "retract_sample": 443,
+        "on_time_sec": 65.25785538229769,
+        "off_time_sec": 67.14159730974202,
+        "retract_time_sec": 67.60023359048255
+      },
+      {
+        "id": 4,
+        "on_sample": 456,
+        "off_sample": 463,
+        "retract_sample": 467,
+        "on_time_sec": 69.5844945295003,
+        "off_time_sec": 70.60126477843815,
+        "retract_time_sec": 70.8803500091618
+      },
+      {
+        "id": 5,
+        "on_sample": 475,
+        "off_sample": 482,
+        "retract_sample": 487,
+        "on_time_sec": 71.88950383846058,
+        "off_time_sec": 72.70443707145125,
+        "retract_time_sec": 72.97858853502429
+      }
+    ],
+    "joint_limited_segments": 105,
+    "planned_tcp_speed_tolerance_mm_s": 0.02
+  },
+  "retimed_max_joint_velocity_rad_s": 0.33863558693491336,
+  "retimed_max_joint_acceleration_rad_s2": 1.3273440189740462,
+  "route_order": [
+    "label_1",
+    "label_2",
+    "label_3",
+    "label_4",
+    "label_5"
+  ],
+  "trajectory_points": 488,
+  "max_joint_step_rad": 0.015999977269706034,
+  "execution_trajectory_file": "execution_trajectory.json",
+  "execution_trajectory_sha256": "68785dab838f47f749a5ee1ba58732282ad728ec9bfed72883c27f8a7069ad8a",
+  "reference_dir": "/home/jet/unicon/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json/20261020T082156_580674Z_8c95f1",
+  "reference_joint_file": "joint_reference.csv",
+  "reference_joint_sha256": "e41d1018ad359b985cb53f80a9df568c3874b9ade622644c439a6ef3394b9ac5",
+  "reference_tcp_file": "tcp_reference.csv",
+  "reference_tcp_sha256": "7daf8637e9fa96ea2558a3d82e61f2d539c8b2105ca8012c698536c5dbcdd4ac",
+  "reference_path_file": "path_base.csv",
+  "reference_path_sha256": "d2f08b36e80e50f4ca0133379078b87cc238221b0f6b8af3e5c60ab4634a48d9",
+  "reference_trajectory_file": "execution_trajectory.json",
+  "reference_effective_parameters_file": "effective_parameters.yaml"
+}

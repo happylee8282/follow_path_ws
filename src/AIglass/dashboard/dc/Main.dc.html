@@ -1,0 +1,1627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>작업자 메인 대시보드</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2F4F7}
+*{box-sizing:border-box}
+button{font-family:inherit}
+a{color:#1F5FD6}a:hover{color:#1748A8}
+a:focus-visible,button:focus-visible,pre:focus-visible,input:focus-visible{outline:3px solid #8DB3F5;outline-offset:2px}
+@keyframes mn-blink{0%,100%{opacity:1}50%{opacity:.3}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F2F4F7; color: #121722; font-family: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 32px; background: #FFFFFF; border-bottom: 1px solid #E2E7EE;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div style="width: 42px; height: 42px; flex: none; border-radius: 12px; background: #121722; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM17 9.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7zM10.5 13h3M3.5 12L2 9M20.5 12L22 9"></path></svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 1px;">
+<div style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em;">스마트 글라스 본딩</div>
+<div style="font-size: 13px; color: #5B6573;">작업자 화면</div>
+</div>
+</div>
+<nav aria-label="화면 이동" style="display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: #EEF1F5;">
+<a href="Main.dc.html" aria-current="page" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 124px; height: 44px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #121722; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.10);">작업 화면</a>
+<a href="Status.dc.html" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 124px; gap: 8px; height: 44px; padding: 0 12px; border-radius: 10px; color: #4A5565; font-size: 15px; font-weight: 500; text-decoration: none;">장비 상태<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: {{ navDot }};"></span></a>
+</nav>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;">
+<span style="font-size: 15px; color: #4A5565; white-space: nowrap; font-variant-numeric: tabular-nums;">{{ clock }}</span>
+<button type="button" data-rep-btn="1" onClick="{{ openRep }}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4M9 12.5h6M9 16h6"></path></svg>작업 리포트</button>
+<button type="button" data-set-btn="1" onClick="{{ openSet }}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4"></path></svg>작업 설정<span style="padding: 2px 7px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #F0F2F5; color: #4A5565;">{{ setv.lockCount }}</span></button>
+<button type="button" data-dev-btn="1" onClick="{{ openPin }}" aria-haspopup="dialog" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"></path></svg>개발자 모드</button>
+</div>
+</header>
+
+<main style="max-width: 1440px; margin: 0 auto; padding: 20px 32px 40px; display: flex; flex-direction: column; gap: 16px;">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px;">
+<div style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px; border-radius: 16px; background: {{ cam.bg }}; border: {{ cam.border }};">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ cam.iconBg }}; color: {{ cam.iconFg }};">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.camera }}"></path></svg>
+</div>
+<div style="flex: 1 1 auto; min-width: 0;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"><span style="font-size: 17px; font-weight: 700; color: {{ cam.titleFg }};">카메라</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: {{ cam.chipBg }}; color: {{ cam.chipFg }};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor;"></span>{{ cam.chip }}</span></div>
+<div style="font-size: 13px; color: #4A5565; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;">{{ cam.sub }}</div>
+</div>
+<sc-if value="{{ cam.warming }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: #F3E6CF;"><div style="height: 100%; background: #C77700; width: {{ cam.pct }};"></div></div>
+</sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: {{ rb.border }};">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: {{ rb.iconBg }}; color: {{ rb.iconFg }};">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.robot }}"></path></svg>
+</div>
+<div style="flex: 1 1 auto; min-width: 0;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"><span style="font-size: 17px; font-weight: 700;">로봇팔</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: {{ rb.chipBg }}; color: {{ rb.chipFg }};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor;"></span>{{ rb.chip }}</span></div>
+<div style="font-size: 13px; color: #4A5565; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ rb.sub }}</div>
+</div>
+</div>
+<a href="Status.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E2E7EE; color: #121722; text-decoration: none;">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EEF1F5; color: #4A5565;">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.pc }}"></path></svg>
+</div>
+<div style="flex: 1 1 auto; min-width: 0;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"><span style="font-size: 17px; font-weight: 700;">PC</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: #E5F4EC; color: #0A6A4A;"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor;"></span>정상</span></div>
+<div style="font-size: 13px; color: #4A5565; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;">CPU {{ pcv.cpu }} · 메모리 {{ pcv.mem }} · 저장공간 {{ pcv.disk }}</div>
+</div>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A8494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg>
+</a>
+<button type="button" data-nz-btn="1" onClick="{{ nz.open }}" aria-haspopup="dialog" aria-label="{{ nz.aria }}" style="display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 16px; border-radius: 16px; background: #FFFFFF; border: {{ nz.border }}; color: #121722; text-align: left; font: inherit; cursor: pointer;">
+<div style="width: 44px; height: 44px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #EAF1FE; color: #1F5FD6;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.nozzle }}"></path></svg>
+</div>
+<div style="flex: 1 1 auto; min-width: 0;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"><span style="font-size: 17px; font-weight: 700;">노즐 · 압력</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: {{ nz.chipBg }}; color: {{ nz.chipFg }};"><span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: currentColor;"></span>{{ nz.chip }}</span></div>
+<div style="font-size: 13px; color: #4A5565; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;">{{ nz.sub }}</div>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 600; white-space: nowrap; color: {{ nz.actFg }};">{{ nz.act }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg></span>
+</button>
+</div>
+
+<section aria-label="작업 진행" style="border-radius: 20px; padding: 22px 24px; background: #FFFFFF; border: {{ hd.border }}; display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px;">
+<div style="display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 420px;">
+<div style="width: 60px; height: 60px; flex: none; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: {{ hd.iconBg }}; color: {{ hd.iconFg }};">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ hd.icon }}"></path></svg>
+</div>
+<div style="min-width: 0;">
+<div style="font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-wrap: pretty;">{{ hd.title }}</div>
+<div style="font-size: 17px; line-height: 1.5; color: #4A5565; margin-top: 4px; text-wrap: pretty;">{{ hd.desc }}</div>
+</div>
+</div>
+<div style="flex: none; text-align: right;">
+<div style="font-size: 14px; color: #5B6573;">{{ hd.timeLabel }}</div>
+<div style="font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 46px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: {{ hd.timeFg }};">{{ hd.time }}</div>
+</div>
+<div style="flex: 0 1 300px; min-width: 240px; display: flex; flex-direction: column; gap: 8px;">
+<sc-if value="{{ act.showStart }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ act.primary }}" disabled="{{ act.disabled }}" style="width: 100%; min-height: 84px; padding: 12px 16px; border: none; border-radius: 18px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; background: {{ act.bg }}; color: {{ act.fg }}; box-shadow: {{ act.shadow }}; cursor: {{ act.cursor }};">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="{{ act.iconFill }}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ act.icon }}"></path></svg>
+<span>{{ act.label }}</span>
+</button>
+<sc-if value="{{ act.showRep }}" hint-placeholder-val="{{ false }}">
+<button type="button" data-rep-act="1" onClick="{{ openRepLast }}" aria-haspopup="dialog" style="width: 100%; min-height: 48px; padding: 8px 14px; border-radius: 14px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 16px; font-weight: 700; cursor: pointer;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4M9 12.5h6M9 16h6"></path></svg>{{ act.repLabel }}</button>
+</sc-if>
+</sc-if>
+<sc-if value="{{ act.showStop }}" hint-placeholder-val="{{ false }}">
+<button type="button" data-stopbtn="1" onClick="{{ askStop }}" aria-haspopup="dialog" style="width: 100%; min-height: 84px; padding: 12px 16px; border-radius: 18px; border: 2px solid #D92D20; background: #FFFFFF; color: #B42318; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; justify-content: center; gap: 12px; box-shadow: 0 10px 24px -16px rgba(180, 35, 24, 0.6); cursor: pointer;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7z"></path></svg>
+<span>작업 중단</span>
+</button>
+</sc-if>
+<sc-if value="{{ act.showFail }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ retry }}" style="width: 100%; min-height: 64px; border: none; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 700; background: #1F5FD6; color: #FFFFFF; box-shadow: 0 14px 30px -14px rgba(31, 95, 214, 0.75); cursor: pointer;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.refresh }}"></path></svg>
+다시 정합
+</button>
+<button type="button" onClick="{{ cancel }}" style="width: 100%; height: 44px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; font-size: 15px; font-weight: 600; cursor: pointer;">작업 취소</button>
+</sc-if>
+<sc-if value="{{ act.showRecheck }}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{ recheck }}" style="width: 100%; min-height: 84px; border-radius: 18px; border: 2px solid #E3A8A3; background: #FFFFFF; color: #B42318; font-size: 20px; font-weight: 700; cursor: pointer;">로봇 상태 다시 확인</button>
+</sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px;">
+<sc-for list="{{ seg }}" as="sg" hint-placeholder-count="4">
+<div style="position: relative; flex: {{ sg.grow }} 1 0; min-width: 108px; height: 62px; border-radius: 12px; overflow: hidden; background: {{ sg.bg }}; box-shadow: {{ sg.ring }};">
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; bottom: 0; width: {{ sg.pct }}; background: {{ sg.tint }};"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; bottom: 0; height: 4px; width: {{ sg.pct }}; background: {{ sg.bar }};"></div>
+<div style="position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 12px; min-width: 0;">
+<span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{ sg.labelFg }};">{{ sg.label }}</span>
+<span style="font-size: 17px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; color: {{ sg.timeFg }};">{{ sg.time }}</span>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-top: -6px; font-size: 14px; color: #4A5565; font-variant-numeric: tabular-nums;">
+<span>{{ hd.left }}</span>
+<span style="font-weight: 600;">{{ hd.right }}</span>
+</div>
+</section>
+
+<section aria-label="작업 화면" style="border-radius: 20px; padding: 20px 24px 24px; background: #FFFFFF; border: 1px solid #E2E7EE; display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;">
+<div style="display: flex; align-items: baseline; gap: 10px; min-width: 0;">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700;">작업 화면</h2>
+<span style="font-size: 15px; font-weight: 600; color: {{ stage.labelFg }};">{{ stage.label }}</span>
+</div>
+<span style="font-size: 14px; color: #5B6573;">{{ stage.hint }}</span>
+</div>
+<dc-import name="StageView" mode="{{ stage.mode }}" part="{{ stage.part }}" progress="{{ stage.progress }}" align="{{ stage.align }}" fail="{{ stage.fail }}" sel="{{ stage.sel }}" order="{{ stage.order }}" bonded="{{ stage.bonded }}" missing="{{ stage.missing }}" picker="{{ pickPart }}" caption="{{ stage.caption }}" coords="{{ false }}" demo="{{ false }}" hint-size="100%,557px"></dc-import>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 4px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700;">본딩 순서</h3>
+<span style="font-size: 14px; color: #5B6573;">{{ schedNote }}</span>
+</div>
+<div style="display: flex; gap: 8px;">
+<button type="button" onClick="{{ addAll }}" disabled="{{ sch.locked }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 14px; font-weight: 600; opacity: {{ sch.op }}; cursor: {{ sch.cursor }};">전체 추가</button>
+<button type="button" onClick="{{ clearAll }}" disabled="{{ sch.locked }}" style="height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 14px; font-weight: 600; opacity: {{ sch.op }}; cursor: {{ sch.cursor }};">비우기</button>
+</div>
+</div>
+<div style="margin-top: -4px; padding: 10px; border-radius: 18px; background: #F5F7FA; border: 1px solid #E2E7EE;">
+<div data-sched="1" onPointerMove="{{ dragMove }}" onPointerUp="{{ dragUp }}" onPointerCancel="{{ dragUp }}" style="display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden; padding: 6px 4px 8px;">
+<sc-for list="{{ blocks }}" as="q" hint-placeholder-count="5">
+<div data-slot="1" style="position: relative; flex: 0 0 224px; transform: {{ q.tf }}; transition: {{ q.tr }}; z-index: {{ q.z }};">
+<button type="button" onPointerDown="{{ q.down }}" onKeyDown="{{ q.key }}" aria-label="{{ q.aria }}" style="width: 100%; min-height: 98px; display: flex; flex-direction: column; gap: 8px; padding: 12px 44px 12px 12px; border-radius: 16px; text-align: left; font: inherit; color: #121722; touch-action: pan-y; user-select: none; -webkit-user-select: none; background: {{ q.bg }}; border: {{ q.border }}; box-shadow: {{ q.shadow }}; cursor: {{ q.cursor }};">
+<span style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+<sc-if value="{{ q.showGrip }}" hint-placeholder-val="{{ true }}">
+<svg width="12" height="16" viewBox="0 0 12 16" fill="#98A2B3" aria-hidden="true" style="flex: none;"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="8" r="1.6"></circle><circle cx="9" cy="8" r="1.6"></circle><circle cx="3" cy="13" r="1.6"></circle><circle cx="9" cy="13" r="1.6"></circle></svg>
+</sc-if>
+<span style="width: 28px; height: 28px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; background: {{ q.numBg }}; color: {{ q.numFg }};">
+<sc-if value="{{ q.done }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg></sc-if>
+<sc-if value="{{ q.notDone }}" hint-placeholder-val="{{ true }}">{{ q.no }}</sc-if>
+</span>
+<span style="font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ q.name }}</span>
+</span>
+<span style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums;">
+<span style="font-weight: 600; color: {{ q.stateFg }};">{{ q.state }}</span>
+<span style="color: #5B6573; white-space: nowrap;">{{ q.time }}</span>
+</span>
+<span aria-hidden="true" style="display: block; height: 6px; border-radius: 999px; background: #E6EAF0; overflow: hidden;"><span style="display: block; height: 100%; border-radius: 999px; width: {{ q.pct }}; background: {{ q.bar }};"></span></span>
+</button>
+<sc-if value="{{ q.canRemove }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ q.remove }}" aria-label="{{ q.removeLabel }}" style="position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; border: none; border-radius: 12px; background: transparent; color: #5B6573; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</sc-if>
+</div>
+</sc-for>
+<sc-for list="{{ empties }}" as="em" hint-placeholder-count="0">
+<div aria-hidden="true" style="flex: 0 0 224px; min-height: 98px; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 16px; border: 1.5px dashed #C3CCD7; color: #5B6573; font-size: 14px; line-height: 1.4;">
+<span style="width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1.5px dashed #AEB8C5; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #5B6573;">{{ em.no }}</span>
+<span>{{ em.text }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="노즐 · 압력 기록" style="border-radius: 20px; padding: 18px 24px 14px; background: #FFFFFF; border: 1px solid #E2E7EE; display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px;">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;">
+<h2 style="margin: 0; font-size: 18px; font-weight: 700;">노즐 · 압력 기록</h2>
+<span style="font-size: 14px; color: #5B6573;">값을 바꿀 때와 작업을 시작할 때 자동으로 남아요</span>
+</div>
+<span style="font-size: 14px; color: #5B6573; font-variant-numeric: tabular-nums;">{{ nzRec.note }}</span>
+</div>
+<div style="overflow-x: auto;">
+<div role="table" aria-label="노즐 · 압력 기록" style="min-width: 640px; font-size: 15px; font-variant-numeric: tabular-nums;">
+<div role="row" style="display: grid; grid-template-columns: 96px 112px minmax(150px, 1fr) minmax(130px, 1fr) minmax(180px, 2fr); border-bottom: 1px solid #E8ECF1;">
+<div role="columnheader" style="padding: 6px 8px; font-size: 13px; font-weight: 600; color: #5B6573;">시각</div>
+<div role="columnheader" style="padding: 6px 8px; font-size: 13px; font-weight: 600; color: #5B6573;">구분</div>
+<div role="columnheader" style="padding: 6px 8px; font-size: 13px; font-weight: 600; color: #5B6573;">노즐</div>
+<div role="columnheader" style="padding: 6px 8px; font-size: 13px; font-weight: 600; color: #5B6573;">압력</div>
+<div role="columnheader" style="padding: 6px 8px; font-size: 13px; font-weight: 600; color: #5B6573;">내용</div>
+</div>
+<sc-for list="{{ nzRec.rows }}" as="nr" hint-placeholder-count="5">
+<div role="row" style="display: grid; grid-template-columns: 96px 112px minmax(150px, 1fr) minmax(130px, 1fr) minmax(180px, 2fr); align-items: center; border-bottom: 1px solid #F0F2F5; background: {{ nr.bg }};">
+<div role="cell" style="padding: 9px 8px; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; color: #4A5565;">{{ nr.t }}</div>
+<div role="cell" style="padding: 9px 8px;"><span style="display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: {{ nr.kBg }}; color: {{ nr.kFg }};">{{ nr.kind }}</span></div>
+<div role="cell" style="padding: 9px 8px; font-weight: 600; white-space: nowrap;">{{ nr.nozzle }}</div>
+<div role="cell" style="padding: 9px 8px; font-weight: 600; white-space: nowrap;">{{ nr.p }}</div>
+<div role="cell" style="padding: 9px 8px; color: #4A5565; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ nr.note }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</main>
+
+<sc-if value="{{ sd.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="alertdialog" aria-modal="true" aria-labelledby="mn-stop-title" aria-describedby="mn-stop-desc" onKeyDown="{{ sd.key }}" style="width: 100%; max-width: 500px; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #FDECEA; color: #B42318;">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10H7z"></path></svg>
+</div>
+<h2 id="mn-stop-title" style="margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3;">정말 작업을 중단할까요?</h2>
+</div>
+<p id="mn-stop-desc" style="margin: 0; font-size: 17px; line-height: 1.55; color: #4A5565; text-wrap: pretty;">{{ sd.desc }}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 12px 14px; border-radius: 14px; background: #F5F7FA; font-size: 15px; font-variant-numeric: tabular-nums;">
+<span style="font-weight: 600; color: #1748A8; min-width: 0;">{{ sd.now }}</span>
+<span style="color: #4A5565; white-space: nowrap;">{{ sd.elapsed }}</span>
+</div>
+<div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 14px; background: #FFF7EA; color: #6B3B00; font-size: 15px; line-height: 1.5;">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 1px;"><path d="{{ ic.alert }}"></path></svg>
+<span>사람이 다칠 위험이 있으면 화면 대신 로봇의 비상정지 버튼을 바로 누르세요.</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;">
+<button type="button" data-stopdlg="keep" onClick="{{ sd.keep }}" style="height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;">계속 작업</button>
+<button type="button" onClick="{{ sd.confirm }}" style="height: 52px; min-width: 120px; padding: 0 22px; border-radius: 12px; border: none; background: #D92D20; color: #FFFFFF; font-size: 17px; font-weight: 700; cursor: pointer;">확인</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pinv.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="mn-pin-title" onKeyDown="{{ pinv.dlgKey }}" style="width: 100%; max-width: 440px; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; gap: 14px;">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #FFF1DB; color: #8A4B00;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6zM12 14.5v2.5"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 2px;">
+<h2 id="mn-pin-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">개발자 모드</h2>
+<span style="font-size: 14px; color: #5B6573;">담당 개발자만 들어갈 수 있어요</span>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 14px; font-weight: 600; color: #4A5565;">비밀번호</span>
+<input type="password" inputmode="numeric" autocomplete="off" data-pin-input="1" value="{{ pinv.pin }}" onChange="{{ pinv.input }}" onKeyDown="{{ pinv.key }}" disabled="{{ pinv.blocked }}" aria-invalid="{{ pinv.invalid }}" aria-describedby="mn-pin-msg" placeholder="숫자 4자리" style="height: 56px; padding: 0 16px; border-radius: 14px; font-size: 22px; letter-spacing: 0.12em; border: {{ pinv.border }}; background: #FFFFFF; color: #121722;">
+</label>
+<div id="mn-pin-msg" role="status" style="min-height: 22px; font-size: 14px; font-weight: 600; color: {{ pinv.msgFg }};">{{ pinv.msg }}</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;">
+<button type="button" onClick="{{ pinv.close }}" style="height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;">취소</button>
+<sc-if value="{{ pinv.ok }}" hint-placeholder-val="{{ false }}">
+<a href="Debug.dc.html" data-pin-go="1" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; min-width: 150px; padding: 0 22px; border-radius: 12px; background: #1F5FD6; color: #FFFFFF; font-size: 17px; font-weight: 700; text-decoration: none;">개발자 모드 열기<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg></a>
+</sc-if>
+<sc-if value="{{ pinv.notOk }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ pinv.submit }}" disabled="{{ pinv.blocked }}" style="height: 52px; min-width: 120px; padding: 0 22px; border-radius: 12px; border: none; font-size: 17px; font-weight: 700; background: {{ pinv.btnBg }}; color: {{ pinv.btnFg }}; cursor: {{ pinv.cursor }};">확인</button>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #5B6573;">{{ pinv.hint }}</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ setv.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 55; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="mn-set-title" onKeyDown="{{ setv.key }}" style="width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 14px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 id="mn-set-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">작업 설정</h2>
+<span style="font-size: 14px; line-height: 1.5; color: #4A5565;">잠긴 항목은 개발자 모드에서만 바꿀 수 있어요.</span>
+</div>
+<button type="button" data-set-close="1" onClick="{{ setv.close }}" aria-label="작업 설정 닫기" style="width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</div>
+<div style="display: flex; flex-direction: column;">
+<sc-for list="{{ setv.rows }}" as="sr" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 0; border-top: 1px solid #EEF1F5;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+<span style="font-size: 16px; font-weight: 700;">{{ sr.name }}</span>
+<span style="font-size: 14px; color: #4A5565; font-variant-numeric: tabular-nums;">{{ sr.v }}</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; flex: none; padding: 5px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; background: {{ sr.chipBg }}; color: {{ sr.chipFg }};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ sr.icon }}"></path></svg>{{ sr.chip }}</span>
+</div>
+<sc-if value="{{ sr.isEnum }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: #EEF1F5;">
+<sc-for list="{{ sr.opts }}" as="so" hint-placeholder-count="4">
+<button type="button" onClick="{{ so.pick }}" aria-pressed="{{ so.on }}" style="height: 44px; padding: 0 4px; border: none; border-radius: 9px; font-size: 15px; white-space: nowrap; font-weight: {{ so.w }}; background: {{ so.bg }}; color: {{ so.fg }}; box-shadow: {{ so.shadow }}; cursor: pointer;">{{ so.t }}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ sr.isNum }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 10px;">
+<button type="button" onClick="{{ sr.dec }}" disabled="{{ sr.decOff }}" aria-label="{{ sr.decLabel }}" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 20px; font-weight: 600; cursor: pointer;">−</button>
+<span style="min-width: 110px; text-align: center; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums;">{{ sr.v }}</span>
+<button type="button" onClick="{{ sr.inc }}" disabled="{{ sr.incOff }}" aria-label="{{ sr.incLabel }}" style="width: 48px; height: 48px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 20px; font-weight: 600; cursor: pointer;">+</button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F5F7FA; color: #4A5565; font-size: 14px; line-height: 1.5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"></path></svg><span>설정을 바꿔야 하면 담당 개발자에게 요청해 주세요. 개발자 모드의 [작업자 설정]에서 값을 바꾸거나 작업자 변경을 허용할 수 있어요.</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ nzd.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 58; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="mn-nz-title" onKeyDown="{{ nzd.key }}" style="width: 100%; max-width: 600px; max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 18px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+<div style="display: flex; flex-direction: column; gap: 4px;">
+<h2 id="mn-nz-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">노즐 · 압력 설정</h2>
+<span style="font-size: 15px; line-height: 1.5; color: #4A5565;">{{ nzd.desc }}</span>
+</div>
+<button type="button" data-nz-close="1" onClick="{{ nzd.close }}" aria-label="노즐 · 압력 설정 닫기" style="width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</div>
+<sc-if value="{{ nzd.locked }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #F5F7FA; color: #4A5565; font-size: 14px; line-height: 1.5;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px;"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z"></path></svg><span>{{ nzd.lockText }}</span></div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700;">노즐 굵기</h3>
+<span style="font-size: 14px; color: #5B6573;">게이지 · 안지름</span>
+</div>
+<div role="group" aria-label="노즐 굵기" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{ nzd.nozzles }}" as="nzo" hint-placeholder-count="8">
+<button type="button" onClick="{{ nzo.pick }}" aria-pressed="{{ nzo.on }}" disabled="{{ nzd.locked }}" style="min-height: 60px; padding: 8px 6px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit; border: {{ nzo.border }}; background: {{ nzo.bg }}; color: {{ nzo.fg }}; cursor: {{ nzd.cursor }};"><span style="font-size: 17px; font-weight: 700;">{{ nzo.t }}</span><span style="font-size: 13px; font-variant-numeric: tabular-nums; color: {{ nzo.subFg }};">{{ nzo.sub }}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{ nzd.custom }}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; gap: 10px; font-size: 15px; color: #4A5565;">
+<span style="white-space: nowrap;">안지름</span>
+<input type="number" inputmode="decimal" step="0.01" min="0.1" max="1.5" value="{{ nzd.idStr }}" onChange="{{ nzd.idInput }}" disabled="{{ nzd.locked }}" aria-label="노즐 안지름 (mm)" style="width: 120px; height: 48px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #C3CCD7; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums;">
+<span>mm</span>
+</label>
+</sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+<h3 style="margin: 0; font-size: 17px; font-weight: 700;">토출 압력</h3>
+<span style="font-size: 14px; color: #5B6573; font-variant-numeric: tabular-nums;">{{ nzd.conv }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+<button type="button" onClick="{{ nzd.pDec }}" disabled="{{ nzd.locked }}" aria-label="압력 10 kPa 낮추기" style="width: 52px; height: 52px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 22px; font-weight: 600; cursor: {{ nzd.cursor }};">−</button>
+<label style="display: flex; align-items: center; gap: 8px;">
+<input type="number" inputmode="numeric" step="10" min="50" max="700" value="{{ nzd.pStr }}" onChange="{{ nzd.pInput }}" disabled="{{ nzd.locked }}" aria-label="토출 압력 (kPa)" style="width: 120px; height: 52px; padding: 0 12px; border-radius: 12px; border: 1.5px solid #C3CCD7; font-size: 22px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums;">
+<span style="font-size: 16px; color: #4A5565;">kPa</span>
+</label>
+<button type="button" onClick="{{ nzd.pInc }}" disabled="{{ nzd.locked }}" aria-label="압력 10 kPa 높이기" style="width: 52px; height: 52px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 22px; font-weight: 600; cursor: {{ nzd.cursor }};">+</button>
+<div role="group" aria-label="자주 쓰는 압력" style="display: flex; gap: 6px;">
+<sc-for list="{{ nzd.quick }}" as="qk" hint-placeholder-count="4">
+<button type="button" onClick="{{ qk.pick }}" aria-pressed="{{ qk.on }}" disabled="{{ nzd.locked }}" style="height: 44px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; border: {{ qk.border }}; background: {{ qk.bg }}; color: {{ qk.fg }}; cursor: {{ nzd.cursor }};">{{ qk.t }}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 17px; font-weight: 700;">메모 <span style="font-size: 14px; font-weight: 500; color: #5B6573;">(선택)</span></span>
+<input type="text" value="{{ nzd.memo }}" onChange="{{ nzd.memoInput }}" disabled="{{ nzd.locked }}" maxlength="40" placeholder="예: 노즐 교체, 새 본딩액 로트" style="height: 48px; padding: 0 14px; border-radius: 12px; border: 1.5px solid #C3CCD7; font-size: 16px;">
+</label>
+<div role="status" style="min-height: 20px; font-size: 14px; font-weight: 600; color: {{ nzd.msgFg }};">{{ nzd.msg }}</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px;">
+<button type="button" onClick="{{ nzd.close }}" style="height: 52px; padding: 0 22px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;">취소</button>
+<button type="button" onClick="{{ nzd.save }}" disabled="{{ nzd.saveOff }}" style="height: 52px; min-width: 150px; padding: 0 22px; border-radius: 12px; border: none; font-size: 17px; font-weight: 700; background: {{ nzd.saveBg }}; color: {{ nzd.saveFg }}; cursor: {{ nzd.saveCursor }};">저장하고 기록</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ rep.open }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 57; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(18, 23, 34, 0.45);">
+<div role="dialog" aria-modal="true" aria-labelledby="mn-rep-title" aria-describedby="mn-rep-desc" onKeyDown="{{ rep.key }}" style="width: 100%; max-width: 820px; max-height: calc(100vh - 32px); overflow-y: auto; border-radius: 20px; padding: 24px; background: #FFFFFF; box-shadow: 0 24px 60px -20px rgba(16, 24, 40, 0.45); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
+<div style="display: flex; align-items: center; gap: 14px; min-width: 0;">
+<div style="width: 52px; height: 52px; flex: none; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #EAF1FE; color: #1F5FD6;"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4M9 12.5h6M9 16h6"></path></svg></div>
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0;">
+<h2 id="mn-rep-title" style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em;">작업 리포트</h2>
+<span id="mn-rep-desc" style="font-size: 15px; line-height: 1.5; color: #4A5565;">본딩한 부품과 그때의 노즐 · 압력 · 본딩 시간을 Markdown(.md) 파일로 저장해요.</span>
+</div>
+</div>
+<button type="button" data-rep-close="1" onClick="{{ rep.close }}" aria-label="작업 리포트 닫기" style="width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #4A5565; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"></path></svg></button>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px;">
+<span style="font-size: 15px; font-weight: 700; color: #4A5565;">어떤 작업을 넣을까요?</span>
+<div role="group" aria-label="리포트 범위" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;">
+<sc-for list="{{ rep.ranges }}" as="rg2" hint-placeholder-count="3">
+<button type="button" onClick="{{ rg2.pick }}" aria-pressed="{{ rg2.on }}" style="min-height: 68px; padding: 8px 12px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; font: inherit; border: {{ rg2.border }}; background: {{ rg2.bg }}; color: {{ rg2.fg }}; cursor: pointer;"><span style="font-size: 17px; font-weight: 700;">{{ rg2.t }}</span><span style="font-size: 14px; font-variant-numeric: tabular-nums; color: {{ rg2.subFg }};">{{ rg2.sub }}</span></button>
+</sc-for>
+</div>
+</div>
+
+<p style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #F7F9FC; border: 1px solid #E8ECF1; font-size: 15px; font-weight: 600; line-height: 1.5; font-variant-numeric: tabular-nums;">{{ rep.summary }}</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;">
+<div role="group" aria-label="보기" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #EEF1F5;">
+<sc-for list="{{ rep.views }}" as="rv" hint-placeholder-count="2">
+<button type="button" onClick="{{ rv.pick }}" aria-pressed="{{ rv.on }}" style="height: 40px; padding: 0 16px; border: none; border-radius: 9px; font-size: 15px; white-space: nowrap; font-weight: {{ rv.w }}; background: {{ rv.bg }}; color: {{ rv.fg }}; box-shadow: {{ rv.shadow }}; cursor: pointer;">{{ rv.t }}</button>
+</sc-for>
+</div>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: #4A5565; font-variant-numeric: tabular-nums;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5zM14 3.5V8h4"></path></svg><span style="font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #121722; overflow-wrap: anywhere;">{{ rep.file }}</span><span style="white-space: nowrap;">{{ rep.size }}</span></span>
+</div>
+
+<sc-if value="{{ rep.isPreview }}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; max-height: 400px; overflow: auto; border-radius: 14px; border: 1px solid #E2E7EE; background: #FFFFFF;">
+<sc-if value="{{ rep.empty }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 24px 16px; text-align: center; font-size: 15px; color: #5B6573;">{{ rep.emptyText }}</div>
+</sc-if>
+<sc-if value="{{ rep.hasRows }}" hint-placeholder-val="{{ true }}">
+<div role="table" aria-label="본딩 리포트" style="min-width: {{ rep.minW }}; font-size: 14px; font-variant-numeric: tabular-nums;">
+<div role="row" style="position: sticky; top: 0; display: grid; grid-template-columns: {{ rep.cols }}; padding: 0 8px; background: #F7F9FC; border-bottom: 1px solid #E8ECF1;"><sc-for list="{{ rep.head }}" as="rh" hint-placeholder-count="6"><div role="columnheader" style="text-align: {{ rh.al }}; padding: 8px; font-size: 13px; font-weight: 600; color: #5B6573; white-space: nowrap;">{{ rh.t }}</div></sc-for></div>
+<sc-for list="{{ rep.rows }}" as="rr" hint-placeholder-count="8"><div role="row" style="display: grid; grid-template-columns: {{ rep.cols }}; padding: 0 8px; border-bottom: 1px solid #F0F2F5; background: {{ rr.bg }};"><sc-for list="{{ rr.cells }}" as="rcl" hint-placeholder-count="6"><div role="cell" style="text-align: {{ rcl.al }}; padding: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{ rcl.fg }}; font-weight: {{ rcl.fw }}; font-family: {{ rcl.ff }};">{{ rcl.t }}</div></sc-for></div></sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ rep.isMd }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px;">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;">
+<span style="font-size: 14px; color: #5B6573;">파일에 저장되는 내용 그대로예요</span>
+<button type="button" onClick="{{ rep.selectAll }}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 14px; font-weight: 600; cursor: pointer;">전체 선택</button>
+</div>
+<pre data-rep-md="1" tabindex="0" aria-label="Markdown 원문" style="margin: 0; max-height: 400px; overflow: auto; padding: 14px 16px; border-radius: 14px; border: 1px solid #E2E7EE; background: #F7F9FC; color: #121722; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.6; white-space: pre; tab-size: 2;">{{ rep.md }}</pre>
+</div>
+</sc-if>
+
+<div role="status">
+<sc-if value="{{ rep.hasMsg }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px 14px; border-radius: 12px; font-size: 15px; font-weight: 600; line-height: 1.5; background: {{ rep.msgBg }}; color: {{ rep.msgFg }};">{{ rep.msg }}</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;">
+<span style="font-size: 13px; color: #5B6573;">{{ rep.note }}</span>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-left: auto;">
+<button type="button" onClick="{{ rep.close }}" style="height: 52px; padding: 0 20px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;">닫기</button>
+<button type="button" onClick="{{ rep.copy }}" disabled="{{ rep.saveOff }}" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; padding: 0 20px; border-radius: 12px; border: 1px solid #D5DBE3; background: #FFFFFF; color: #121722; font-size: 17px; font-weight: 600; cursor: pointer;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9h10v11H9zM5 15V4h10"></path></svg>복사</button>
+<button type="button" onClick="{{ rep.save }}" disabled="{{ rep.saveOff }}" style="display: inline-flex; align-items: center; gap: 8px; height: 52px; min-width: 170px; padding: 0 22px; border-radius: 12px; border: none; font-size: 17px; font-weight: 700; background: {{ rep.saveBg }}; color: {{ rep.saveFg }}; cursor: {{ rep.saveCursor }};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"></path></svg>.md 파일 저장</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast.on }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 70; max-width: calc(100% - 32px); display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 14px; background: #121722; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: 0 18px 40px -18px rgba(16, 24, 40, 0.6);">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7DD3A8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"></path></svg>
+<span>{{ toast.text }}</span>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["카메라 예열 중","준비 완료","작업 진행 중","정합 실패","작업 완료","로봇 비상정지"],"default":"카메라 예열 중"},"failDemo":{"editor":"enum","options":["없음","안경테","L 스피커","R 스피커","L 안경다리","R 안경다리"],"default":"없음"},"allowPreset":{"editor":"boolean","default":false,"section":"작업자 권한 (개발자 모드에서 허용)"},"allowSpeed":{"editor":"boolean","default":false,"section":"작업자 권한 (개발자 모드에서 허용)"},"allowOrder":{"editor":"boolean","default":true,"section":"작업자 권한 (개발자 모드에서 허용)"},"allowNozzle":{"editor":"boolean","default":true,"section":"작업자 권한 (개발자 모드에서 허용)"},"$preview":{"width":1440,"height":1780}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.last = Date.now();
+    this.dg = null;
+    this.state = this.scenario(this.props.scenario ?? '카메라 예열 중');
+  }
+
+  cfg() {
+    if (this._c) return this._c;
+    this._c = {
+      warmTotal: 20,
+      nozzles: [{ g: '18G', id: 0.84 }, { g: '20G', id: 0.6 }, { g: '21G', id: 0.51 }, { g: '22G', id: 0.41 }, { g: '23G', id: 0.33 }, { g: '25G', id: 0.25 }, { g: '27G', id: 0.2 }],
+      // earlier today (demo, same story as the developer screen): two nozzle · pressure settings and 11 jobs
+      hist: {
+        sets: [
+          { m: 184, g: '21G', id: 0.51, p: 220, note: '작업 준비 · 새 본딩액 로트' },
+          { m: 153, g: '22G', id: 0.41, p: 250, note: '노즐 교체 · 비드가 넓어서 22G로' },
+        ],
+        jobs: [
+          { no: 1, m: 178, parts: 'all' }, { no: 2, m: 165, parts: 'all' }, { no: 3, m: 147, parts: ['frame', 'templeL'] },
+          { no: 4, m: 134, parts: 'all', stopAt: 'templeL', note: '작업자 중단 · L 안경다리 본딩 중' },
+          { no: 5, m: 120, parts: 'all' }, { no: 6, m: 106, parts: 'all', regFail: 'speakerR', note: 'R 스피커 정합 실패 1회 → 재정합 후 완료' },
+          { no: 7, m: 92, parts: 'all' }, { no: 8, m: 77, parts: 'all' }, { no: 9, m: 63, parts: ['speakerL', 'speakerR'] },
+          { no: 10, m: 50, parts: 'all' }, { no: 11, m: 37, parts: 'all' },
+        ],
+      },
+      cap: { est: 4, act: 3.6 },
+      reg: { est: 1.6, act: 1.72 },
+      post: { est: 4, act: 3.4 },
+      steps: [
+        { key: 'capture', name: '촬영', icon: 'scan', desc: '3D 카메라가 제품을 찍고 있어요.' },
+        { key: 'align', name: '정합', icon: 'target', desc: '찍은 데이터에 부품 모델을 맞추고 있어요.' },
+        { key: 'post', name: '검증', icon: 'verify', desc: '본딩 경로가 실제 부품 표면과 맞는지 확인하고 있어요. 통과해야 로봇팔이 움직여요.' },
+        { key: 'bond', name: '본딩', icon: 'nozzle', desc: '로봇팔이 접착제를 바르고 있어요. 작업 영역에 손을 넣지 마세요.' },
+      ],
+      parts: [
+        { id: 'frame', no: 1, name: '안경테', est: 20.3 },
+        { id: 'speakerL', no: 2, name: 'L 스피커', est: 3 },
+        { id: 'speakerR', no: 3, name: 'R 스피커', est: 3 },
+        { id: 'templeL', no: 4, name: 'L 안경다리', est: 11.9 },
+        { id: 'templeR', no: 5, name: 'R 안경다리', est: 11.8 },
+      ],
+      icons: {
+        camera: 'M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.4-2h6.6l1.4 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zM12 9.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z',
+        robot: 'M4 20h10M9 20v-4M9 12.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM10.3 12.7L13.7 9.3M15 6.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM16.3 9.3L19 12v3',
+        pc: 'M5 4.5h14A1.5 1.5 0 0 1 20.5 6v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 14V6A1.5 1.5 0 0 1 5 4.5zM9 19.5h6M12 15.5v4',
+        scan: 'M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+        target: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 7a5 5 0 1 0 0 10a5 5 0 1 0 0-10z',
+        route: 'M5 18c3 0 3-6 7-6s4-6 7-6M5 16.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6zM19 4.2a1.8 1.8 0 1 0 0 3.6a1.8 1.8 0 1 0 0-3.6z',
+        verify: 'M12 3l7 3v5c0 4.4-3 8.3-7 9.5C8 19.3 5 15.4 5 11V6zM9.5 12l1.8 1.8L15 10',
+        nozzle: 'M9 3h6v5l-2 3h-2L9 8zM12 14.5c1.5 2 2.2 3.2 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-.9.7-2.1 2.2-4.1z',
+        check: 'M5 12.5l4.2 4.2L19 7',
+        thermo: 'M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0zM12 9v7',
+        alert: 'M12 4L2.8 19.5h18.4zM12 10v4.5M12 17.2v.3',
+        clock: 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 1 0 0-17zM12 7.5V12l3 2',
+        refresh: 'M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6',
+        play: 'M8 5.5v13l10.5-6.5z',
+        stop: 'M7 7h10v10H7z',
+        hand: 'M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 10.5V5a1.5 1.5 0 0 1 3 0v5.5M14 10.5V6.5a1.5 1.5 0 0 1 3 0V14c0 3.6-2.4 6-6 6c-2.6 0-4-1.2-5.4-3.4L4 13.5a1.5 1.5 0 0 1 2.6-1.5L8 14',
+      },
+    };
+    return this._c;
+  }
+
+  part(id) {
+    const ps = this.cfg().parts;
+    return ps.find((p) => p.id === id) || ps[0];
+  }
+
+  partsLabel(ids) {
+    const n = this.cfg().parts.length;
+    if (!ids.length) return '부품 없음';
+    return ids.length === n ? '부품 ' + n + '개' : this.part(ids[0]).name + (ids.length > 1 ? ' 외 ' + (ids.length - 1) + '개' : '');
+  }
+
+  nzText(g, id) {
+    return (g === '직접' ? '직접 입력' : g) + ' (' + Number(id).toFixed(2) + ' mm)';
+  }
+
+  // today's records: nozzle · pressure settings and finished jobs (each part keeps the nozzle, pressure and bonding time it was bonded with)
+  history(now) {
+    const c = this.cfg();
+    const H = c.hist;
+    const ALL = c.parts.map((p) => p.id);
+    const recs = [];
+    const jobs = [];
+    H.sets.forEach((st) => recs.push({ ts: now - st.m * 60000, kind: 'set', g: st.g, id: st.id, p: st.p, note: st.note }));
+    H.jobs.forEach((j) => {
+      const xs = H.sets.filter((st) => st.m > j.m);
+      const z = xs[xs.length - 1] || H.sets[0];
+      const ids = j.parts === 'all' ? ALL : j.parts;
+      const t0 = now - j.m * 60000;
+      const reg = ids.length * 1.72 + (j.regFail ? 31.72 : 0);
+      let t = 3.6 + reg + 3.4;
+      let stopped = false;
+      const parts = ids.map((id) => {
+        const pt = this.part(id);
+        const k = c.parts.indexOf(pt);
+        const full = Math.round(pt.est * (1 + 0.015 * Math.sin(j.no * 2.17 + k * 1.31)) * 10) / 10;
+        if (stopped) return { id, dur: 0, st: 'skip' };
+        if (j.stopAt === id) { stopped = true; t += 6.2; return { id, dur: 6.2, st: 'stop' }; }
+        t += full;
+        return { id, dur: full, st: 'done' };
+      });
+      jobs.push({ no: j.no, ts: t0, bondAt: t0 + (3.6 + reg + 3.4) * 1000, end: t0 + t * 1000, g: z.g, gid: z.id, p: z.p, parts, result: stopped ? 'stopped' : 'done', cyc: t, note: j.note || '' });
+      recs.push({ ts: t0, kind: 'job', g: z.g, id: z.id, p: z.p, note: '작업 #' + j.no + ' · ' + this.partsLabel(ids) });
+    });
+    recs.sort((a, b) => a.ts - b.ts);
+    return { recs, jobs };
+  }
+
+  // a finished / stopped / cancelled run becomes one job record
+  jobFrom(st, result) {
+    const nz = st.runNz || { g: st.nozzle.g, id: st.nozzle.id, p: st.pressure };
+    const parts = st.run.map((id, k) => {
+      const dur = Math.round(((st.bondEl || [])[k] || 0) * 10) / 10;
+      if (result === 'done' || (st.step === 3 && k < st.bondIdx)) return { id, dur, st: 'done' };
+      if (result === 'stopped' && st.step === 3 && k === st.bondIdx) return { id, dur, st: 'stop' };
+      return { id, dur: 0, st: 'skip' };
+    });
+    const stepName = this.cfg().steps[st.step] ? this.cfg().steps[st.step].name : '';
+    const note = result === 'stopped' ? '작업자 중단 · ' + (st.step === 3 ? this.part(st.run[st.bondIdx]).name + ' 본딩 중' : stepName + ' 단계') : result === 'canceled' ? '정합 실패로 작업 취소 · 로봇팔은 움직이지 않음' : st.hadFail ? '정합 실패 → 재정합 후 완료' : '';
+    const ts = st.runAt || Date.now() - st.cyc * 1000;
+    return { no: st.runNo || st.jobSeq + 1, ts, bondAt: ts + ((st.el[0] || 0) + (st.el[1] || 0) + (st.el[2] || 0)) * 1000, end: Date.now(), g: nz.g, gid: nz.id, p: nz.p, parts, result, cyc: st.cyc, note };
+  }
+
+  scenario(name) {
+    const c = this.cfg();
+    const now = Date.now();
+    const all = c.parts.map((p) => p.id);
+    const regAll = (res) => {
+      const r = {};
+      all.forEach((id) => { r[id] = { p: 1, res }; });
+      return r;
+    };
+    const hist = this.history(now);
+    const s = { warm: 1, cam: 'ready', robot: 'ready', phase: 'idle', sched: all.slice(), lastPick: '', run: [], step: 0, el: [0, 0, 0, 0], cyc: 0, capP: 0, reg: {}, regQ: [], postP: 0, bondIdx: 0, bondP: 0, failPart: '', retry: false, doneAt: 0, drag: null, askStop: false, pinOpen: false, pin: '', pinErr: '', pinTries: 0, pinLockUntil: 0, setOpen: false, opPreset: 'std', opSpeed: 25,
+      nozzle: { g: '22G', id: 0.41 }, pressure: 250, nzOpen: false, nzDraft: null, toast: null,
+      nzRecs: hist.recs, jobs: hist.jobs, jobSeq: hist.jobs.length,
+      runNo: 0, runAt: 0, runNz: null, bondEl: [], hadFail: false,
+      repOpen: false, repRange: 'today', repView: 'preview', repMsg: '', repTone: '', repFrom: '',
+      now };
+    const runPatch = (sec) => {
+      const z = { g: s.nozzle.g, id: s.nozzle.id, p: s.pressure };
+      return { runNo: s.jobSeq + 1, runAt: now - sec * 1000, runNz: z, nzRecs: s.nzRecs.concat([{ ts: now - sec * 1000, kind: 'job', g: z.g, id: z.id, p: z.p, note: '작업 #' + (s.jobSeq + 1) + ' · ' + this.partsLabel(all) }]) };
+    };
+    if (name === '카메라 예열 중') return Object.assign(s, { warm: 0.5, cam: 'warming' });
+    if (name === '작업 진행 중') return Object.assign(s, runPatch(23.9), { phase: 'running', run: all, step: 3, el: [3.6, 8.6, 3.4, 8.3], cyc: 23.9, capP: 1, reg: regAll('ok'), postP: 1, bondIdx: 0, bondP: 8.3 / 20.3, bondEl: [8.3, 0, 0, 0, 0] });
+    if (name === '정합 실패') {
+      const reg = regAll('ok');
+      reg.templeL = { p: 1, res: 'fail' };
+      return Object.assign(s, runPatch(12.2), { phase: 'failed', run: all, step: 1, el: [3.6, 8.6, 0, 0], cyc: 12.2, capP: 1, reg, hadFail: true });
+    }
+    if (name === '작업 완료') {
+      const d = Object.assign({}, s, runPatch(65.6), { run: all, step: 3, el: [3.6, 8.6, 3.4, 50.0], cyc: 65.6, bondIdx: 4, bondEl: all.map((id) => this.part(id).est) });
+      const job = Object.assign(this.jobFrom(d, 'done'), { end: now });
+      return Object.assign(d, { phase: 'done', capP: 1, reg: regAll('ok'), postP: 1, bondP: 1, doneAt: now, jobs: s.jobs.concat([job]), jobSeq: job.no, repRange: 'last' });
+    }
+    if (name === '로봇 비상정지') return Object.assign(s, { robot: 'estop' });
+    return s;
+  }
+
+  componentDidMount() {
+    this.last = Date.now();
+    this.timer = setInterval(() => this.tick(), 50);
+  }
+
+  componentWillUnmount() {
+    clearInterval(this.timer);
+  }
+
+  componentDidUpdate(prev) {
+    const a = prev.scenario ?? '카메라 예열 중';
+    const b = this.props.scenario ?? '카메라 예열 중';
+    if (a !== b) { this.dg = null; this.setState(this.scenario(b)); }
+  }
+
+  tick() {
+    const now = Date.now();
+    const dt = Math.min(0.25, (now - this.last) / 1000);
+    this.last = now;
+    const s = this.state;
+    const c = this.cfg();
+    const p = {};
+    let live = false;
+    if (s.cam === 'warming') {
+      live = true;
+      const w = Math.min(1, s.warm + dt / c.warmTotal);
+      p.warm = w;
+      if (w >= 1) p.cam = 'ready';
+    }
+    if (s.phase === 'running') {
+      live = true;
+      const el = s.el.slice();
+      el[s.step] += dt;
+      p.el = el;
+      p.cyc = s.cyc + dt;
+      if (s.step === 0) {
+        const v = s.capP + dt / c.cap.act;
+        p.capP = Math.min(1, v);
+        if (v >= 1) p.step = 1;
+      } else if (s.step === 1) {
+        const id = s.regQ[0];
+        if (!id) {
+          p.step = 2;
+        } else {
+          const cur = s.reg[id] || { p: 0, res: '' };
+          const v = cur.p + dt / c.reg.act;
+          const reg = Object.assign({}, s.reg);
+          if (v >= 1) {
+            reg[id] = { p: 1, res: id === s.failPart ? 'fail' : 'ok' };
+            const q = s.regQ.slice(1);
+            p.regQ = q;
+            if (!q.length) {
+              const anyFail = s.run.some((x) => reg[x] && reg[x].res === 'fail');
+              if (anyFail) { p.phase = 'failed'; p.hadFail = true; }
+              else p.step = 2;
+            }
+          } else {
+            reg[id] = { p: v, res: '' };
+          }
+          p.reg = reg;
+        }
+      } else if (s.step === 2) {
+        const v = s.postP + dt / c.post.act;
+        p.postP = Math.min(1, v);
+        if (v >= 1) { p.step = 3; p.bondIdx = 0; p.bondP = 0; }
+      } else {
+        const id = s.run[s.bondIdx];
+        const be = (s.bondEl || []).slice();
+        be[s.bondIdx] = (be[s.bondIdx] || 0) + dt;
+        p.bondEl = be;
+        const v = s.bondP + dt / this.part(id).est;
+        if (v >= 1) {
+          const ni = s.bondIdx + 1;
+          if (ni >= s.run.length) {
+            p.phase = 'done'; p.bondP = 1; p.doneAt = now;
+            const job = this.jobFrom(Object.assign({}, s, p), 'done');
+            p.jobs = (s.jobs || []).concat([job]).slice(-200);
+            p.jobSeq = job.no;
+          } else { p.bondIdx = ni; p.bondP = 0; }
+        } else {
+          p.bondP = v;
+        }
+      }
+    }
+    if (s.askStop && p.phase && p.phase !== 'running') p.askStop = false;
+    if (s.toast && now > s.toast.until) p.toast = null;
+    if (live || 'toast' in p || now - s.now >= 1000) {
+      p.now = now;
+      this.setState(p);
+    }
+  }
+
+  remain(s) {
+    const c = this.cfg();
+    const ids = s.run;
+    const n = ids.length;
+    const bond = ids.reduce((a, id) => a + this.part(id).est, 0);
+    if (s.step === 0) return Math.max(0.3, c.cap.est - s.el[0]) + n * c.reg.est + c.post.est + bond;
+    if (s.step === 1) {
+      const q = s.regQ;
+      const curP = q.length && s.reg[q[0]] ? s.reg[q[0]].p : 0;
+      return Math.max(0.2, (q.length - curP) * c.reg.est) + c.post.est + bond;
+    }
+    if (s.step === 2) return Math.max(0.3, c.post.est - s.el[2]) + bond;
+    let r = 0;
+    ids.forEach((id, j) => {
+      if (j > s.bondIdx) r += this.part(id).est;
+      else if (j === s.bondIdx) r += (1 - s.bondP) * this.part(id).est;
+    });
+    return r;
+  }
+
+  failId() {
+    const m = { '안경테': 'frame', 'L 스피커': 'speakerL', 'R 스피커': 'speakerR', 'L 안경다리': 'templeL', 'R 안경다리': 'templeR' };
+    return m[this.props.failDemo] || '';
+  }
+
+  editable() {
+    const p = this.state.phase;
+    return p !== 'running' && p !== 'failed';
+  }
+
+  canOrder() {
+    return this.editable() && (this.props.allowOrder ?? true);
+  }
+
+  // developer mode gate: the password dialog swaps its [확인] for a link to the developer screen once the PIN matches
+  openPin(e) {
+    this.setState({ pinOpen: true, pin: '', pinErr: '' });
+    this.focusLater(e, '[data-pin-input]');
+  }
+
+  closePin(e) {
+    this.setState({ pinOpen: false, pin: '', pinErr: '' });
+    this.focusLater(e, '[data-dev-btn]');
+  }
+
+  pinInput(e) {
+    const v = String((e && e.target && e.target.value) || '').replace(/\D/g, '').slice(0, 8);
+    this.setState({ pin: v, pinErr: '' });
+  }
+
+  pinKey(e) {
+    if (e && e.key === 'Enter') {
+      if (e.preventDefault) e.preventDefault();
+      if (this.state.pin === '1234') this.focusLater(e, '[data-pin-go]');
+      else this.pinSubmit();
+    }
+  }
+
+  pinSubmit() {
+    const s = this.state;
+    const now = Date.now();
+    if (s.pinLockUntil > now || s.pin === '1234') return;
+    if (!s.pin) { this.setState({ pinErr: '비밀번호를 입력해 주세요.' }); return; }
+    const tries = s.pinTries + 1;
+    if (tries >= 5) this.setState({ pinTries: 0, pin: '', pinErr: '', pinLockUntil: now + 30000 });
+    else this.setState({ pinTries: tries, pin: '', pinErr: '비밀번호가 맞지 않아요. (' + tries + '/5)' });
+  }
+
+  // nozzle (gauge · inner diameter) + dispensing pressure: set by the operator, every change and every job start is recorded
+  canNozzle() {
+    return (this.props.allowNozzle ?? true) && this.state.phase !== 'running';
+  }
+
+  openNz(e) {
+    const s = this.state;
+    const preset = this.cfg().nozzles.some((n) => n.g === s.nozzle.g);
+    this.setState({ nzOpen: true, nzDraft: { g: s.nozzle.g, idStr: String(s.nozzle.id), custom: !preset, pStr: String(s.pressure), memo: '' } });
+    this.focusLater(e, '[data-nz-close]');
+  }
+
+  closeNz(e) {
+    this.setState({ nzOpen: false, nzDraft: null });
+    this.focusLater(e, '[data-nz-btn]');
+  }
+
+  nzPatch(patch) {
+    if (!this.state.nzDraft || !this.canNozzle()) return;
+    this.setState({ nzDraft: Object.assign({}, this.state.nzDraft, patch) });
+  }
+
+  nzDraftVals() {
+    const d = this.state.nzDraft || { g: '22G', idStr: '0.41', custom: false, pStr: '250', memo: '' };
+    const id = d.custom ? parseFloat(d.idStr) : (this.cfg().nozzles.find((n) => n.g === d.g) || { id: NaN }).id;
+    const p = parseInt(d.pStr, 10);
+    const idOk = isFinite(id) && id >= 0.1 && id <= 1.5;
+    const pOk = isFinite(p) && p >= 50 && p <= 700;
+    return { d, id, p, idOk, pOk, g: d.custom ? '직접' : d.g };
+  }
+
+  nzSave(e) {
+    const s = this.state;
+    if (!this.canNozzle() || !s.nzDraft) return;
+    const v = this.nzDraftVals();
+    if (!v.idOk || !v.pOk) return;
+    const same = v.g === s.nozzle.g && Math.abs(v.id - s.nozzle.id) < 1e-6 && v.p === s.pressure;
+    const diff = [];
+    if (v.g !== s.nozzle.g || Math.abs(v.id - s.nozzle.id) > 1e-6) diff.push('노즐 ' + s.nozzle.g + ' → ' + v.g);
+    if (v.p !== s.pressure) diff.push('압력 ' + s.pressure + ' → ' + v.p + ' kPa');
+    const note = (v.d.memo || '').trim() || (same ? '값 확인' : diff.join(' · '));
+    const rec = { ts: Date.now(), kind: same ? 'check' : 'set', g: v.g, id: v.id, p: v.p, note };
+    this.setState({ nozzle: { g: v.g, id: v.id }, pressure: v.p, nzOpen: false, nzDraft: null, nzRecs: s.nzRecs.concat([rec]).slice(-50), toast: { text: '노즐 ' + v.g + ' · ' + v.p + ' kPa로 저장하고 기록했어요', until: Date.now() + 2800 } });
+    this.focusLater(e, '[data-nz-btn]');
+  }
+
+  // ---- report (Markdown): every bonded part with the nozzle, pressure and bonding time it was bonded with
+  openRep(e, range, from) {
+    const s = this.state;
+    this.setState({ repOpen: true, repRange: range || (s.phase === 'done' || s.phase === 'stopped' ? 'last' : 'today'), repView: 'preview', repMsg: '', repTone: '', repFrom: from || 'hdr' });
+    this.focusLater(e, '[data-rep-close]');
+  }
+
+  closeRep(e) {
+    const from = this.state.repFrom;
+    this.setState({ repOpen: false, repMsg: '' });
+    this.focusLater(e, from === 'act' ? '[data-rep-act]' : '[data-rep-btn]');
+  }
+
+  repSet(patch) {
+    this.setState(Object.assign({ repMsg: '', repTone: '' }, patch));
+  }
+
+  repDur(sec) {
+    const x = Math.max(0, sec);
+    if (x < 60) return x.toFixed(1) + '초';
+    const m = Math.floor(x / 60);
+    return m + '분 ' + (x - m * 60).toFixed(1) + '초';
+  }
+
+  repYmd(ms, sep) {
+    const d = new Date(ms);
+    const pad = (n) => String(n).padStart(2, '0');
+    const j = sep === undefined ? '-' : sep;
+    return d.getFullYear() + j + pad(d.getMonth() + 1) + j + pad(d.getDate());
+  }
+
+  repHms(ms) {
+    const d = new Date(ms);
+    const pad = (n) => String(n).padStart(2, '0');
+    return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+  }
+
+  // the report is one flat table: each bonded part with its nozzle label, the pressure used and how long it took
+  repModel() {
+    const s = this.state;
+    const now = s.now;
+    const d0 = new Date(now);
+    d0.setHours(0, 0, 0, 0);
+    const day0 = d0.getTime();
+    const all = (s.jobs || []).filter((j) => j.parts.some((x) => x.st !== 'skip'));
+    const range = s.repRange;
+    const sel = range === 'last' ? all.slice(-1) : range === 'today' ? all.filter((j) => j.end >= day0) : all;
+    const rows = [];
+    let total = 0, doneN = 0, stopN = 0;
+    sel.forEach((j) => {
+      let t = j.bondAt || j.ts;
+      j.parts.forEach((x) => {
+        if (x.st === 'skip') return;
+        rows.push({ job: '#' + j.no, ts: t, part: this.part(x.id).name, nozzle: this.nzText(j.g, j.gid), p: j.p, dur: x.dur, stop: x.st === 'stop' });
+        t += x.dur * 1000;
+        total += x.dur;
+        if (x.st === 'stop') stopN += 1; else doneN += 1;
+      });
+    });
+    const pad = (n) => String(n).padStart(2, '0');
+    const multiDay = rows.length > 1 && this.repYmd(rows[0].ts) !== this.repYmd(rows[rows.length - 1].ts);
+    const when = (ms) => { const d = new Date(ms); return (multiDay ? pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' : '') + this.repHms(ms); };
+    const last = all[all.length - 1];
+    const d = new Date(now);
+    return {
+      title: '본딩 리포트 · ' + (range === 'last' ? (last ? '작업 #' + last.no + ' (' + this.repYmd(last.ts) + ')' : '마지막 작업') : range === 'today' ? this.repYmd(now) : '전체 기록'),
+      summary: ['작업 ' + sel.length + '건', '본딩한 부품 ' + doneN + '개'].concat(stopN ? ['중단 ' + stopN + '개'] : []).concat(['본딩 시간 합계 ' + this.repDur(total)]).join(' · '),
+      head: [{ t: '작업', al: 'left' }, { t: '시각', al: 'left' }, { t: '부품', al: 'left' }, { t: '노즐', al: 'left' }, { t: '압력', al: 'right' }, { t: '본딩 시간', al: 'right' }],
+      rows: rows.map((r) => [r.job, when(r.ts), r.part, r.nozzle, r.p + ' kPa', this.repDur(r.dur) + (r.stop ? ' (중단)' : '')]),
+      stops: rows.map((r) => r.stop),
+      empty: !rows.length,
+      file: 'bonding-report_' + this.repYmd(now, '') + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '_' + (range === 'last' ? (last ? 'job' + last.no : 'last') : range) + '.md',
+      counts: { last: last ? '작업 #' + last.no + ' · ' + this.repHms(last.ts).slice(0, 5) : '기록 없음', today: all.filter((j) => j.end >= day0).length + '건', all: all.length + '건' },
+    };
+  }
+
+  repMarkdown(R) {
+    const esc = (x) => String(x).replace(/\|/g, '\\|');
+    const row = (cells) => '| ' + cells.map(esc).join(' | ') + ' |';
+    const out = ['# ' + R.title, '', R.summary, ''];
+    if (!R.rows.length) out.push('기록된 본딩이 없어요.');
+    else {
+      out.push(row(R.head.map((h) => h.t)), '| ' + R.head.map((h) => (h.al === 'right' ? '---:' : '---')).join(' | ') + ' |');
+      R.rows.forEach((r) => out.push(row(r)));
+    }
+    return out.join('\n') + '\n';
+  }
+
+  repBytes(md) {
+    try { return new TextEncoder().encode(md).length; } catch (err) { return unescape(encodeURIComponent(md)).length; }
+  }
+
+  // download through a detached <a download> (the canvas link handler never sees it); copy via the Clipboard API with an execCommand fallback
+  repSave(e, md, file) {
+    const doc = e && e.currentTarget && e.currentTarget.ownerDocument;
+    const win = doc && doc.defaultView;
+    try {
+      const blob = new win.Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = win.URL.createObjectURL(blob);
+      const a = doc.createElement('a');
+      a.href = url;
+      a.download = file;
+      a.rel = 'noopener';
+      a.click();
+      win.setTimeout(() => win.URL.revokeObjectURL(url), 4000);
+      this.setState({ repMsg: file + ' 파일을 저장했어요 · 다운로드 폴더를 확인해 주세요', repTone: 'ok' });
+    } catch (err) {
+      this.setState({ repMsg: '이 화면에서는 파일 저장이 막혀 있어요 · [복사]를 눌러 내용을 옮겨 주세요', repTone: 'warn' });
+    }
+  }
+
+  repCopy(e, md) {
+    const doc = e && e.currentTarget && e.currentTarget.ownerDocument;
+    const win = doc && doc.defaultView;
+    const done = (ok) => this.setState(ok ? { repMsg: '리포트 내용을 복사했어요 · 메신저나 문서에 붙여 넣으세요', repTone: 'ok' } : { repMsg: '자동 복사가 막혀 있어요 · [Markdown 원문]에서 [전체 선택] 후 Ctrl+C로 복사해 주세요', repTone: 'warn' });
+    const fallback = () => {
+      try {
+        const ta = doc.createElement('textarea');
+        ta.value = md;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        doc.body.appendChild(ta);
+        ta.select();
+        const ok = doc.execCommand('copy');
+        doc.body.removeChild(ta);
+        done(ok);
+      } catch (err) { done(false); }
+    };
+    try {
+      if (win && win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+        win.navigator.clipboard.writeText(md).then(() => done(true), fallback);
+        return;
+      }
+    } catch (err) { /* use the fallback */ }
+    if (doc) fallback(); else done(false);
+  }
+
+  repSelect(e) {
+    const doc = e && e.currentTarget && e.currentTarget.ownerDocument;
+    const el = doc && doc.querySelector('[data-rep-md]');
+    if (!el) return;
+    try {
+      doc.defaultView.getSelection().selectAllChildren(el);
+      el.focus();
+    } catch (err) { /* selection is optional */ }
+  }
+
+  repVals() {
+    const s = this.state;
+    const R = this.repModel();
+    const md = this.repMarkdown(R);
+    const kb = this.repBytes(md) / 1024;
+    const off = R.empty;
+    const tone = { ok: ['#E5F4EC', '#0A6A4A'], warn: ['#FFF7EA', '#8A4B00'] }[s.repTone] || ['transparent', '#4A5565'];
+    const mono = "'IBM Plex Mono', ui-monospace, monospace";
+    return {
+      open: !!s.repOpen,
+      ranges: [{ id: 'last', t: '마지막 작업', sub: R.counts.last }, { id: 'today', t: '오늘', sub: R.counts.today }, { id: 'all', t: '전체 기록', sub: R.counts.all }].map((o) => {
+        const on = o.id === s.repRange;
+        return { t: o.t, sub: o.sub, on, border: on ? '2px solid #1F5FD6' : '1px solid #D5DBE3', bg: on ? '#F3F7FF' : '#FFFFFF', fg: on ? '#1748A8' : '#121722', subFg: on ? '#1748A8' : '#5B6573', pick: () => this.repSet({ repRange: o.id }) };
+      }),
+      summary: R.summary,
+      views: [{ id: 'preview', t: '미리보기' }, { id: 'md', t: 'Markdown 원문' }].map((o) => {
+        const on = o.id === (s.repView === 'md' ? 'md' : 'preview');
+        return { t: o.t, on, w: on ? 700 : 500, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1748A8' : '#4A5565', shadow: on ? '0 1px 2px rgba(16, 24, 40, 0.14)' : 'none', pick: () => this.repSet({ repView: o.id }) };
+      }),
+      isPreview: s.repView !== 'md', isMd: s.repView === 'md',
+      cols: '64px 92px minmax(100px, 1fr) minmax(120px, 1.1fr) minmax(80px, 0.8fr) minmax(100px, 0.9fr)', minW: '620px',
+      head: R.head,
+      rows: R.rows.map((r, i) => ({ bg: R.stops[i] ? '#FFF6F5' : 'transparent', cells: r.map((t, k) => ({ t, al: R.head[k].al, fg: k === 5 && R.stops[i] ? '#B42318' : k === 0 ? '#4A5565' : '#121722', fw: k === 2 || k === 5 ? 600 : 400, ff: k === 1 ? mono : 'inherit' })) })),
+      hasRows: !off,
+      md, file: R.file,
+      size: (kb < 1 ? Math.round(kb * 1024) + ' B' : kb.toFixed(1) + ' KB') + ' · 부품 ' + R.rows.length + '줄',
+      empty: off, emptyText: '이 범위에는 끝난 작업이 없어요. 범위를 바꾸거나 작업을 마친 뒤 다시 열어 주세요.',
+      hasMsg: !!s.repMsg, msg: s.repMsg, msgBg: tone[0], msgFg: tone[1],
+      saveOff: off, saveBg: off ? '#EEF1F5' : '#1F5FD6', saveFg: off ? '#6B7585' : '#FFFFFF', saveCursor: off ? 'not-allowed' : 'pointer',
+      save: (e) => { if (!off) this.repSave(e, md, R.file); },
+      copy: (e) => { if (!off) this.repCopy(e, md); },
+      selectAll: (e) => this.repSelect(e),
+      close: (e) => this.closeRep(e),
+      key: (e) => { if (e && e.key === 'Escape') this.closeRep(e); },
+      note: '지난 기록은 시연용 예시예요',
+    };
+  }
+
+  openSet(e) {
+    this.setState({ setOpen: true });
+    this.focusLater(e, '[data-set-close]');
+  }
+
+  closeSet(e) {
+    this.setState({ setOpen: false });
+    this.focusLater(e, '[data-set-btn]');
+  }
+
+  setPreset(id) {
+    if (this.props.allowPreset ?? false) this.setState({ opPreset: id });
+  }
+
+  stepSpeed(d) {
+    if (!(this.props.allowSpeed ?? false)) return;
+    this.setState({ opSpeed: Math.max(15, Math.min(35, this.state.opSpeed + d)) });
+  }
+
+  idlePatch() {
+    const p = this.state.phase;
+    if (p === 'done' || p === 'stopped') return { phase: 'idle', run: [], step: 0, el: [0, 0, 0, 0], cyc: 0, capP: 0, reg: {}, regQ: [], postP: 0, bondIdx: 0, bondP: 0, retry: false, doneAt: 0 };
+    return {};
+  }
+
+  start() {
+    const s = this.state;
+    if (s.cam !== 'ready' || s.robot !== 'ready' || !this.editable()) return;
+    const run = s.sched.slice();
+    if (!run.length) return;
+    const reg = {};
+    run.forEach((id) => { reg[id] = { p: 0, res: '' }; });
+    this.last = Date.now();
+    this.dg = null;
+    const no = (s.jobSeq || 0) + 1;
+    const now = Date.now();
+    const rec = { ts: now, kind: 'job', g: s.nozzle.g, id: s.nozzle.id, p: s.pressure, note: '작업 #' + no + ' · ' + this.partsLabel(run) };
+    this.setState({ phase: 'running', run, step: 0, el: [0, 0, 0, 0], cyc: 0, capP: 0, reg, regQ: run.slice(), postP: 0, bondIdx: 0, bondP: 0, failPart: this.failId(), retry: false, doneAt: 0, drag: null, askStop: false, nzRecs: s.nzRecs.concat([rec]).slice(-50), runNo: no, runAt: now, runNz: { g: s.nozzle.g, id: s.nozzle.id, p: s.pressure }, bondEl: run.map(() => 0), hadFail: false });
+  }
+
+  // 작업 중단: 버튼 → 확인 대화상자 → [확인]일 때만 정지. 대화상자가 떠 있는 동안 작업은 계속 진행된다.
+  askStop(e) {
+    if (this.state.phase !== 'running') return;
+    this.setState({ askStop: true });
+    this.focusLater(e, '[data-stopdlg="keep"]');
+  }
+
+  keepGoing(e) {
+    this.setState({ askStop: false });
+    this.focusLater(e, '[data-stopbtn]');
+  }
+
+  confirmStop() {
+    const s = this.state;
+    if (s.phase === 'running') {
+      const job = this.jobFrom(s, 'stopped');
+      this.setState({ phase: 'stopped', askStop: false, jobs: (s.jobs || []).concat([job]).slice(-200), jobSeq: job.no });
+    } else this.setState({ askStop: false });
+  }
+
+  stopKey(e) {
+    if (e && e.key === 'Escape') {
+      if (e.preventDefault) e.preventDefault();
+      this.keepGoing(e);
+    }
+  }
+
+  focusLater(e, sel) {
+    const doc = e && e.currentTarget && e.currentTarget.ownerDocument;
+    if (!doc) return;
+    setTimeout(() => {
+      const el = doc.querySelector(sel);
+      if (el && el.focus) el.focus();
+    }, 40);
+  }
+
+  retry() {
+    const s = this.state;
+    if (s.phase !== 'failed') return;
+    const failed = s.run.filter((id) => s.reg[id] && s.reg[id].res === 'fail');
+    const reg = Object.assign({}, s.reg);
+    failed.forEach((id) => { reg[id] = { p: 0, res: '' }; });
+    this.last = Date.now();
+    this.setState({ phase: 'running', step: 1, reg, regQ: failed, failPart: '', retry: true, askStop: false });
+  }
+
+  cancel() {
+    const s = this.state;
+    const patch = { phase: 'idle', run: [], step: 0, el: [0, 0, 0, 0], cyc: 0, capP: 0, reg: {}, regQ: [], postP: 0, bondIdx: 0, bondP: 0, retry: false };
+    if (s.phase === 'failed' && s.run.length) {
+      const job = this.jobFrom(s, 'canceled');
+      patch.jobs = (s.jobs || []).concat([job]).slice(-200);
+      patch.jobSeq = job.no;
+    }
+    this.setState(patch);
+  }
+
+  recheck() {
+    this.setState({ robot: 'ready' });
+  }
+
+  pickPart(id) {
+    if (!this.canOrder()) return;
+    const sched = this.state.sched.slice();
+    const i = sched.indexOf(id);
+    if (i >= 0) sched.splice(i, 1);
+    else sched.push(id);
+    this.dg = null;
+    this.setState(Object.assign(this.idlePatch(), { sched, drag: null, lastPick: i >= 0 ? '' : id }));
+  }
+
+  addAll() {
+    if (!this.canOrder()) return;
+    const cur = this.state.sched;
+    const sched = cur.concat(this.cfg().parts.map((p) => p.id).filter((id) => cur.indexOf(id) < 0));
+    this.setState(Object.assign(this.idlePatch(), { sched }));
+  }
+
+  clearAll() {
+    if (!this.canOrder()) return;
+    this.setState(Object.assign(this.idlePatch(), { sched: [] }));
+  }
+
+  moveBy(id, delta) {
+    if (!this.canOrder()) return;
+    const sched = this.state.sched.slice();
+    const i = sched.indexOf(id);
+    const j = Math.max(0, Math.min(sched.length - 1, i + delta));
+    if (i < 0 || i === j) return;
+    sched.splice(i, 1);
+    sched.splice(j, 0, id);
+    this.setState(Object.assign(this.idlePatch(), { sched }));
+  }
+
+  keyMove(id, e) {
+    const k = e.key;
+    if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); this.moveBy(id, -1); }
+    else if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); this.moveBy(id, 1); }
+    else if (k === 'Delete' || k === 'Backspace') { e.preventDefault(); this.pickPart(id); }
+  }
+
+  dragDown(id, e) {
+    if (!this.canOrder()) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    const el = e.currentTarget;
+    const box = el && el.closest ? el.closest('[data-sched]') : null;
+    if (!box) return;
+    const slots = Array.prototype.slice.call(box.querySelectorAll('[data-slot]'));
+    const rects = slots.map((n) => {
+      const r = n.getBoundingClientRect();
+      return { left: r.left, top: r.top, w: r.width, h: r.height };
+    });
+    const from = this.state.sched.indexOf(id);
+    if (from < 0 || rects.length !== this.state.sched.length) return;
+    try { el.setPointerCapture(e.pointerId); } catch (err) { /* pointer capture is optional */ }
+    this.dg = { id, from, rects, x0: e.clientX, y0: e.clientY, moved: false };
+  }
+
+  dragMove(e) {
+    const dg = this.dg;
+    if (!dg) return;
+    const raw = e.clientX - dg.x0;
+    if (!dg.moved && Math.abs(raw) < 6) return;
+    dg.moved = true;
+    const r0 = dg.rects[dg.from];
+    const first = dg.rects[0];
+    const last = dg.rects[dg.rects.length - 1];
+    // the block only slides along the queue and never leaves its frame
+    const dx = Math.max(first.left - r0.left - 8, Math.min(last.left - r0.left + 8, raw));
+    const cx = r0.left + r0.w / 2 + dx;
+    let over = dg.from;
+    let best = Infinity;
+    dg.rects.forEach((r, i) => {
+      const d = Math.abs(cx - (r.left + r.w / 2));
+      if (d < best) { best = d; over = i; }
+    });
+    this.setState({ drag: { id: dg.id, from: dg.from, over, dx, dy: 0 } });
+  }
+
+  dragUp() {
+    const dg = this.dg;
+    this.dg = null;
+    if (!dg) return;
+    const d = this.state.drag;
+    if (dg.moved && d) {
+      const sched = this.state.sched.slice();
+      const m = sched.splice(d.from, 1)[0];
+      sched.splice(d.over, 0, m);
+      this.setState(Object.assign(this.idlePatch(), { sched, drag: null }));
+    } else if (d) {
+      this.setState({ drag: null });
+    }
+  }
+
+  renderVals() {
+    const c = this.cfg();
+    const s = this.state;
+    const ic = c.icons;
+    const pad = (n) => String(n).padStart(2, '0');
+    const fmtS = (v) => {
+      const x = Math.max(0, v);
+      if (x >= 60) {
+        const m = Math.floor(x / 60);
+        const r = Math.floor(x - m * 60);
+        return m + '분' + (r ? ' ' + r + '초' : '');
+      }
+      if (x < 10) {
+        const r = Math.round(x * 10) / 10;
+        return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)) + '초';
+      }
+      return Math.floor(x) + '초';
+    };
+    const mmss = (v) => {
+      const x = Math.max(0, Math.ceil(v - 0.001));
+      return Math.floor(x / 60) + ':' + pad(x % 60);
+    };
+    const hms = (ms) => {
+      const d = new Date(ms);
+      return pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+    };
+    const pc = (x) => (Math.max(0, Math.min(1, x)) * 100).toFixed(1) + '%';
+    const nd = new Date(s.now);
+    const clock = (nd.getMonth() + 1) + '월 ' + nd.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][nd.getDay()] + ') ' + pad(nd.getHours()) + ':' + pad(nd.getMinutes());
+
+    const phase = s.phase;
+    const active = phase !== 'idle';
+    const running = phase === 'running';
+    const failedPhase = phase === 'failed';
+    const editable = this.canOrder();
+    const orderLocked = !(this.props.allowOrder ?? true);
+    const camReady = s.cam === 'ready';
+    const robotOK = s.robot === 'ready';
+    const ids = active ? s.run : s.sched;
+    const n = ids.length;
+    const bondSum = ids.reduce((a, id) => a + this.part(id).est, 0);
+    const est = [c.cap.est, c.reg.est * n, c.post.est, bondSum];
+    const estTotal = n ? est.reduce((a, b) => a + b, 0) : 0;
+    const failedIds = active ? s.run.filter((id) => s.reg[id] && s.reg[id].res === 'fail') : [];
+    const remain = active && phase !== 'done' ? this.remain(s) : 0;
+    const warmLeft = (1 - s.warm) * c.warmTotal;
+    const curBondId = ids[s.bondIdx];
+    const bondDoneEst = ids.slice(0, s.bondIdx).reduce((a, id) => a + this.part(id).est, 0);
+    const prog = [
+      s.capP,
+      n ? ids.reduce((a, id) => a + (s.reg[id] ? s.reg[id].p : 0), 0) / n : 0,
+      s.postP,
+      bondSum ? (bondDoneEst + (curBondId ? this.part(curBondId).est * s.bondP : 0)) / bondSum : 0,
+    ];
+    const stStatus = (i) => {
+      if (!active) return 'wait';
+      if (phase === 'done') return 'done';
+      if (failedPhase) return i === 0 ? 'done' : i === 1 ? 'fail' : 'lock';
+      if (i < s.step) return 'done';
+      if (i === s.step) return phase === 'stopped' ? 'stop' : 'run';
+      return 'wait';
+    };
+
+    const SG = {
+      wait: { bg: '#F0F2F5', tint: 'transparent', bar: 'transparent', ring: 'none', labelFg: '#4A5565', timeFg: '#4A5565' },
+      run: { bg: '#F0F2F5', tint: '#D6E4FD', bar: '#1F5FD6', ring: 'inset 0 0 0 2px #1F5FD6', labelFg: '#1748A8', timeFg: '#1748A8' },
+      done: { bg: '#F0F2F5', tint: '#DDF1E6', bar: '#0B7A55', ring: 'none', labelFg: '#0A6A4A', timeFg: '#0A6A4A' },
+      stop: { bg: '#F0F2F5', tint: '#FBE3E0', bar: '#D92D20', ring: 'inset 0 0 0 2px #D92D20', labelFg: '#B42318', timeFg: '#B42318' },
+      fail: { bg: '#FBE3E0', tint: '#FBE3E0', bar: '#D92D20', ring: 'inset 0 0 0 2px #D92D20', labelFg: '#B42318', timeFg: '#B42318' },
+      lock: { bg: '#F5F6F8', tint: 'transparent', bar: 'transparent', ring: 'inset 0 0 0 1px #D5DBE3', labelFg: '#5B6573', timeFg: '#5B6573' },
+    };
+    const seg = c.steps.map((st, i) => {
+      const status = stStatus(i);
+      const k = SG[status];
+      const el = s.el[i] || 0;
+      let v = 0;
+      let time = '';
+      let timeFg = k.timeFg;
+      if (status === 'wait') time = est[i] > 0 ? '예상 ' + fmtS(est[i]) : '—';
+      else if (status === 'run') { v = prog[i]; time = fmtS(el) + ' / ' + fmtS(est[i]); }
+      else if (status === 'done') {
+        v = 1;
+        const late = el > est[i] + 0.4;
+        time = fmtS(el) + (late ? ' · 늦음' : ' · 완료');
+        if (late) timeFg = '#8A4B00';
+      } else if (status === 'stop') { v = prog[i]; time = fmtS(el) + ' · 중단'; }
+      else if (status === 'fail') { v = 1; time = '실패 ' + failedIds.length + '개'; }
+      else time = '정합 후 진행';
+      return { grow: Math.max(1, est[i]).toFixed(2), pct: pc(v), bg: k.bg, tint: k.tint, bar: k.bar, ring: k.ring, labelFg: k.labelFg, timeFg, label: (i + 1) + ' ' + st.name, time };
+    });
+
+    const overall = phase === 'done' ? 1 : active ? s.cyc / Math.max(0.001, s.cyc + remain) : 0;
+    const tones = { blue: ['#EAF1FE', '#1F5FD6'], green: ['#E5F4EC', '#0B7A55'], amber: ['#FFF1DB', '#A15C00'], red: ['#FDECEA', '#B42318'] };
+    let hd;
+    if (failedPhase) {
+      const names = failedIds.map((id) => this.part(id).name);
+      hd = { tone: 'red', icon: ic.alert, title: '정합 실패 · ' + (names.length > 1 ? names[0] + ' 외 ' + (names.length - 1) + '개' : names[0] || ''), desc: '부품이 지그에 없거나 제자리에 놓이지 않았어요. 부품을 확인한 뒤 [다시 정합]을 눌러 주세요. 그 전까지 로봇팔은 움직이지 않아요.', timeLabel: '경과 시간', time: mmss(s.cyc), left: '정합까지 ' + mmss(s.cyc), right: '로봇팔 동작 잠금' };
+    } else if (running) {
+      const st = c.steps[s.step];
+      let title = st.name + ' 중';
+      if (s.step === 1 && s.regQ.length) {
+        const nm = this.part(s.regQ[0]).name;
+        title = s.retry ? '재정합 중 · ' + nm : '정합 중 · ' + nm + ' (' + Math.min(n, n - s.regQ.length + 1) + '/' + n + ')';
+      }
+      if (s.step === 3 && curBondId) title += ' · ' + this.part(curBondId).name + ' (' + (s.bondIdx + 1) + '/' + n + ')';
+      hd = { tone: 'blue', icon: ic[st.icon], title, desc: st.desc, timeLabel: '남은 시간', time: mmss(remain), left: '전체 ' + Math.round(overall * 100) + '% · 경과 ' + mmss(s.cyc), right: '완료 예정 ' + hms(s.now + remain * 1000) };
+    } else if (phase === 'stopped') {
+      hd = { tone: 'red', icon: ic.stop, title: '작업 중단됨', desc: s.step === 3 ? '로봇팔이 멈췄어요. 본딩이 덜 된 부품이 있으니 제품 상태를 확인한 뒤 [처음부터 다시]를 눌러 주세요.' : '작업을 멈췄어요. 로봇팔은 움직이지 않았어요. 준비되면 [처음부터 다시]를 눌러 주세요.', timeLabel: '경과 시간', time: mmss(s.cyc), left: c.steps[s.step].name + ' 단계에서 중단', right: '' };
+    } else if (phase === 'done') {
+      hd = { tone: 'green', icon: ic.check, title: '작업 완료', desc: '완성된 제품을 꺼내고 다음 제품을 올려 주세요.', timeLabel: '총 소요 시간', time: mmss(s.cyc), left: '부품 ' + n + '개 · 총 ' + fmtS(s.cyc), right: '완료 ' + hms(s.doneAt || s.now) };
+    } else if (!robotOK) {
+      hd = { tone: 'red', icon: ic.alert, title: '로봇팔 비상정지', desc: '비상정지 버튼을 해제한 뒤 [로봇 상태 다시 확인]을 눌러 주세요.', timeLabel: '', time: '', left: n ? '부품 ' + n + '개 선택' : '선택된 부품 없음', right: '' };
+    } else if (!camReady) {
+      hd = { tone: 'amber', icon: ic.thermo, title: '카메라 예열 중', desc: '예열이 끝나면 [작업 시작] 버튼이 켜져요. 그동안 작업할 부품을 골라 두세요.', timeLabel: '예열 남은 시간', time: mmss(warmLeft), left: n ? '부품 ' + n + '개 · 예상 ' + fmtS(estTotal) : '선택된 부품 없음', right: '' };
+    } else if (!n) {
+      hd = { tone: 'amber', icon: ic.hand, title: '작업할 부품을 골라 주세요', desc: '아래 작업 화면에서 부품을 누르면 본딩 순서에 들어가요.', timeLabel: '', time: '', left: '선택된 부품 없음', right: '' };
+    } else {
+      hd = { tone: 'green', icon: ic.check, title: '작업 준비 완료', desc: '제품을 지그에 올리고 [작업 시작]을 눌러 주세요.', timeLabel: '예상 소요 시간', time: mmss(estTotal), left: '부품 ' + n + '개 · 예상 ' + fmtS(estTotal), right: '노즐 ' + s.nozzle.g + ' · ' + s.pressure + ' kPa' };
+    }
+    hd.iconBg = tones[hd.tone][0];
+    hd.iconFg = tones[hd.tone][1];
+    hd.timeFg = hd.tone === 'red' ? '#B42318' : '#121722';
+    hd.border = hd.tone === 'red' ? '1.5px solid #E3A8A3' : '1px solid #E2E7EE';
+
+    const camBusy = running && s.step === 0;
+    const cam = camReady
+      ? { bg: '#FFFFFF', border: '1px solid #E2E7EE', iconBg: '#EAF1FE', iconFg: '#1F5FD6', titleFg: '#121722', sub: camBusy ? '지그를 촬영하고 있어요' : '3D 카메라 · 프리셋 ' + ({ std: '기본', gloss: '고반사', matte: '저반사', fine: '정밀' }[s.opPreset] || '기본'), chip: camBusy ? '촬영 중' : '활성', chipBg: camBusy ? '#EAF1FE' : '#E5F4EC', chipFg: camBusy ? '#1748A8' : '#0A6A4A', warming: false, pct: '100%' }
+      : { bg: '#F6F7F9', border: '1.5px dashed #C3CCD7', iconBg: '#E6E9EE', iconFg: '#7A8494', titleFg: '#4A5565', sub: '예열 ' + Math.floor(s.warm * 100) + '% · 약 ' + fmtS(warmLeft) + ' 남음 · 끝나면 자동 활성화', chip: '비활성 · 예열 중', chipBg: '#FFF1DB', chipFg: '#8A4B00', warming: true, pct: pc(s.warm) };
+
+    let rb;
+    if (!robotOK) rb = { border: '1.5px solid #E3A8A3', iconBg: '#FDECEA', iconFg: '#B42318', sub: '비상정지 버튼이 눌려 있어요', chip: '비상정지', chipBg: '#FDECEA', chipFg: '#B42318' };
+    else if (failedPhase) rb = { border: '1.5px solid #E3A8A3', iconBg: '#FDECEA', iconFg: '#B42318', sub: '정합이 성공할 때까지 움직이지 않아요', chip: '동작 잠금', chipBg: '#FDECEA', chipFg: '#B42318' };
+    else if (running && s.step === 3 && curBondId) rb = { border: '1px solid #E2E7EE', iconBg: '#EAF1FE', iconFg: '#1F5FD6', sub: this.part(curBondId).name + ' 경로를 따라 움직이는 중', chip: '본딩 중', chipBg: '#EAF1FE', chipFg: '#1748A8' };
+    else rb = { border: '1px solid #E2E7EE', iconBg: '#EAF1FE', iconFg: '#1F5FD6', sub: '원점에서 대기 중', chip: '준비 완료', chipBg: '#E5F4EC', chipFg: '#0A6A4A' };
+
+    const tt = s.now / 1000;
+    const heavy = running && (s.step === 1 || s.step === 2);
+    const pcv = {
+      cpu: Math.round(18 + 5 * Math.sin(tt / 2.3) + (heavy ? 38 : running ? 12 : 0)) + '%',
+      mem: Math.round(39 + 2 * Math.sin(tt / 7) + (running ? 7 : 0)) + '%',
+      disk: '41%',
+    };
+
+    const actBase = { showRep: phase === 'done' || phase === 'stopped', repLabel: phase === 'stopped' ? '중단된 작업 리포트 (.md)' : '이번 작업 리포트 (.md)', showStart: false, showStop: false, showFail: false, showRecheck: false, disabled: true, label: '작업 시작', icon: ic.play, iconFill: 'currentColor', bg: '#E4E8ED', fg: '#6B7585', shadow: 'none', cursor: 'not-allowed', primary: () => this.start() };
+    let act;
+    if (running) act = Object.assign(actBase, { showStop: true });
+    else if (failedPhase) act = Object.assign(actBase, { showFail: true });
+    else if (!robotOK) act = Object.assign(actBase, { showRecheck: true });
+    else {
+      const can = camReady && n > 0;
+      let label = '작업 시작';
+      let icon = ic.play;
+      let fill = 'currentColor';
+      if (phase === 'done') label = '다음 작업 시작';
+      if (phase === 'stopped') { label = '처음부터 다시'; icon = ic.refresh; fill = 'none'; }
+      if (!camReady) { icon = ic.clock; fill = 'none'; }
+      act = Object.assign(actBase, { showStart: true, disabled: !can, label, icon, iconFill: fill, bg: can ? '#1F5FD6' : '#E4E8ED', fg: can ? '#FFFFFF' : '#6B7585', shadow: can ? '0 14px 30px -14px rgba(31, 95, 214, 0.75)' : 'none', cursor: can ? 'pointer' : 'not-allowed' });
+    }
+
+    const josa = (w, a, b) => {
+      const ch = w.charCodeAt(w.length - 1) - 0xAC00;
+      return w + (ch >= 0 && ch <= 11171 && ch % 28 !== 0 ? a : b);
+    };
+    const sdWhat = [
+      '촬영을 멈추고 이번 작업을 끝내요. 로봇팔은 아직 움직이지 않았어요.',
+      '정합을 멈추고 이번 작업을 끝내요. 로봇팔은 아직 움직이지 않았어요.',
+      '본딩 경로 만들기를 멈추고 이번 작업을 끝내요. 로봇팔은 아직 움직이지 않았어요.',
+      '로봇팔이 그 자리에서 바로 멈춰요. 바르던 ' + josa(curBondId ? this.part(curBondId).name : '부품', '은', '는') + ' 본딩이 덜 된 채로 남아요.',
+    ][s.step] || '';
+    const sd = {
+      open: !!s.askStop && running,
+      desc: '[확인]을 누르면 ' + sdWhat + ' 중단한 뒤에는 [처음부터 다시]로 새로 시작해야 해요.',
+      now: running ? '지금 · ' + hd.title : '',
+      elapsed: '경과 ' + mmss(s.cyc) + ' · 전체 ' + Math.round(overall * 100) + '%',
+      keep: (e) => this.keepGoing(e),
+      confirm: () => this.confirmStop(),
+      key: (e) => this.stopKey(e),
+    };
+
+    const pinBlocked = s.pinLockUntil > s.now;
+    const pinOk = s.pin === '1234';
+    const pinv = {
+      open: s.pinOpen, pin: s.pin, ok: pinOk, notOk: !pinOk, blocked: pinBlocked, invalid: !!s.pinErr,
+      border: pinOk ? '1.5px solid #0B7A55' : s.pinErr ? '1.5px solid #D92D20' : '1.5px solid #C3CCD7',
+      msg: pinBlocked ? '입력이 잠겼어요 · ' + Math.ceil((s.pinLockUntil - s.now) / 1000) + '초 뒤에 다시 시도해 주세요' : pinOk ? '비밀번호가 맞아요 · [개발자 모드 열기]를 눌러 주세요' : s.pinErr,
+      msgFg: pinOk ? '#0A6A4A' : pinBlocked || s.pinErr ? '#B42318' : '#4A5565',
+      btnBg: pinBlocked ? '#EEF1F5' : '#1F5FD6', btnFg: pinBlocked ? '#6B7585' : '#FFFFFF', cursor: pinBlocked ? 'not-allowed' : 'pointer',
+      input: (e) => this.pinInput(e), key: (e) => this.pinKey(e), submit: () => this.pinSubmit(), close: (e) => this.closePin(e),
+      dlgKey: (e) => { if (e && e.key === 'Escape') this.closePin(e); },
+      hint: '5번 틀리면 30초 동안 입력할 수 없어요 · 시연용 비밀번호 1234',   // 실데이터면 js/live.js pinGate 가 서버 확인으로 바꾼다 (2026-11-06)
+    };
+    const allowP = this.props.allowPreset ?? false;
+    const allowS = this.props.allowSpeed ?? false;
+    const lockChip = (on, fn) => (on ? { chip: fn ? '사용 가능' : '변경 가능', chipBg: '#EAF1FE', chipFg: '#1748A8', icon: 'M5 12.5l4.2 4.2L19 7' } : { chip: '개발자 모드에서 잠김', chipBg: '#F0F2F5', chipFg: '#4A5565', icon: 'M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z' });
+    const presetList = [{ id: 'std', t: '기본' }, { id: 'gloss', t: '고반사' }, { id: 'matte', t: '저반사' }, { id: 'fine', t: '정밀' }];
+    const noCtl = { isEnum: false, isNum: false, opts: [], dec: () => {}, inc: () => {}, decOff: true, incOff: true, decLabel: '', incLabel: '' };
+    const setRows = [
+      Object.assign({}, noCtl, { name: '카메라 프리셋', v: (presetList.find((x) => x.id === s.opPreset) || presetList[0]).t, isEnum: allowP, opts: presetList.map((o) => { const on = o.id === s.opPreset; return { t: o.t, on, w: on ? 700 : 500, bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1748A8' : '#4A5565', shadow: on ? '0 1px 2px rgba(16, 24, 40, 0.14)' : 'none', pick: () => this.setPreset(o.id) }; }) }, lockChip(allowP)),
+      Object.assign({}, noCtl, { name: '도포 속도', v: s.opSpeed + ' mm/s', isNum: allowS, dec: () => this.stepSpeed(-1), inc: () => this.stepSpeed(1), decOff: s.opSpeed <= 15, incOff: s.opSpeed >= 35, decLabel: '도포 속도 줄이기', incLabel: '도포 속도 늘리기' }, lockChip(allowS)),
+      Object.assign({}, noCtl, { name: '정합 합격 기준', v: '점수 0.95 이상 · RMS 0.20 mm 이하' }, lockChip(false)),
+      Object.assign({}, noCtl, { name: '카메라 예열 시간', v: c.warmTotal + '초' }, lockChip(false)),
+      Object.assign({}, noCtl, { name: '부품 선택 · 본딩 순서', v: orderLocked ? '작업 화면에서 부품을 고를 수 없어요' : '작업 화면에서 부품을 고르고 순서를 바꿀 수 있어요' }, lockChip(!orderLocked, true)),
+      Object.assign({}, noCtl, { name: '노즐 · 압력', v: (this.props.allowNozzle ?? true) ? '작업 화면의 [노즐 · 압력]에서 바꾸고 기록할 수 있어요' : '개발자 모드에서만 바꿀 수 있어요' }, lockChip(this.props.allowNozzle ?? true, true)),
+    ];
+    const setv = {
+      open: s.setOpen, rows: setRows,
+      lockCount: '잠김 ' + setRows.filter((r) => r.chip === '개발자 모드에서 잠김').length,
+      close: (e) => this.closeSet(e),
+      key: (e) => { if (e && e.key === 'Escape') this.closeSet(e); },
+    };
+
+    const kpaTxt = (p) => p + ' kPa';
+    const nzLabel = (g, id) => (g === '직접' ? '직접 입력' : g) + ' · ' + Number(id).toFixed(2) + ' mm';
+    const canNz = this.canNozzle();
+    const nzAllowed = this.props.allowNozzle ?? true;
+    const nz = {
+      sub: nzLabel(s.nozzle.g, s.nozzle.id) + ' · ' + kpaTxt(s.pressure) + ' (' + (s.pressure / 100).toFixed(1) + ' bar)',
+      chip: running && s.step === 3 ? '토출 중' : running ? '작업에 사용 중' : !nzAllowed ? '잠김' : '설정됨',
+      chipBg: running && s.step === 3 ? '#EAF1FE' : !nzAllowed ? '#F0F2F5' : '#E5F4EC',
+      chipFg: running && s.step === 3 ? '#1748A8' : !nzAllowed ? '#4A5565' : '#0A6A4A',
+      act: canNz ? '변경' : running ? '작업 중' : '잠김', actFg: canNz ? '#1F5FD6' : '#5B6573',
+      border: '1px solid #E2E7EE',
+      aria: '노즐 · 압력 설정 열기. 현재 ' + nzLabel(s.nozzle.g, s.nozzle.id) + ', ' + kpaTxt(s.pressure),
+      open: (e) => this.openNz(e),
+    };
+    const dv = this.nzDraftVals();
+    const dr = dv.d;
+    const nzChanged = s.nzDraft && (dv.g !== s.nozzle.g || !(Math.abs(dv.id - s.nozzle.id) < 1e-6) || dv.p !== s.pressure);
+    const nzInvalid = !!s.nzDraft && (!dv.idOk || !dv.pOk);
+    const nzOff = !canNz || nzInvalid || (!nzChanged && !(dr.memo || '').trim());
+    const optBtn = (on) => ({ border: on ? '2px solid #1F5FD6' : '1px solid #D5DBE3', bg: on ? '#F3F7FF' : '#FFFFFF', fg: on ? '#1748A8' : '#121722', subFg: on ? '#1748A8' : '#5B6573' });
+    const nzd = {
+      open: !!s.nzOpen, locked: !canNz,
+      lockText: running ? '작업 중에는 바꿀 수 없어요. 작업이 끝난 뒤에 바꿔 주세요.' : '노즐 · 압력 설정이 개발자 모드에서 잠겨 있어요. 바꿔야 하면 담당 개발자에게 요청해 주세요.',
+      desc: '[저장하고 기록]을 누르면 기록에 남고, 다음 작업부터 적용돼요.',
+      cursor: canNz ? 'pointer' : 'not-allowed',
+      nozzles: c.nozzles.map((n) => Object.assign({ t: n.g, sub: n.id.toFixed(2) + ' mm', on: !dr.custom && dr.g === n.g, pick: () => this.nzPatch({ g: n.g, custom: false, idStr: String(n.id) }) }, optBtn(!dr.custom && dr.g === n.g)))
+        .concat([Object.assign({ t: '직접 입력', sub: '안지름 mm', on: !!dr.custom, pick: () => this.nzPatch({ custom: true, g: '직접' }) }, optBtn(!!dr.custom))]),
+      custom: !!dr.custom, idStr: dr.idStr,
+      idInput: (e) => this.nzPatch({ idStr: String((e && e.target && e.target.value) || '').slice(0, 5) }),
+      pStr: dr.pStr,
+      pInput: (e) => this.nzPatch({ pStr: String((e && e.target && e.target.value) || '').replace(/[^0-9]/g, '').slice(0, 3) }),
+      pDec: () => this.nzPatch({ pStr: String(Math.max(50, (isFinite(dv.p) ? dv.p : s.pressure) - 10)) }),
+      pInc: () => this.nzPatch({ pStr: String(Math.min(700, (isFinite(dv.p) ? dv.p : s.pressure) + 10)) }),
+      quick: [150, 200, 250, 300].map((v) => ({ t: v + ' kPa', on: dv.p === v, border: dv.p === v ? '2px solid #1F5FD6' : '1px solid #D5DBE3', bg: dv.p === v ? '#F3F7FF' : '#FFFFFF', fg: dv.p === v ? '#1748A8' : '#4A5565', pick: () => this.nzPatch({ pStr: String(v) }) })),
+      conv: dv.pOk ? '= ' + (dv.p / 100).toFixed(2) + ' bar · ' + (dv.p * 0.145038).toFixed(1) + ' psi' : '50 ~ 700 kPa',
+      memo: dr.memo || '', memoInput: (e) => this.nzPatch({ memo: String((e && e.target && e.target.value) || '').slice(0, 40) }),
+      msg: !s.nzDraft ? '' : !dv.idOk ? '노즐 안지름은 0.10 ~ 1.50 mm 사이로 입력해 주세요.' : !dv.pOk ? '압력은 50 ~ 700 kPa 사이로 입력해 주세요.' : nzChanged ? '바뀐 값: ' + [dv.g !== s.nozzle.g || Math.abs(dv.id - s.nozzle.id) > 1e-6 ? '노즐 ' + s.nozzle.g + ' → ' + dv.g + ' (' + dv.id.toFixed(2) + ' mm)' : '', dv.p !== s.pressure ? '압력 ' + s.pressure + ' → ' + dv.p + ' kPa' : ''].filter(Boolean).join(' · ') : (dr.memo || '').trim() ? '값은 그대로 두고 확인 기록만 남겨요.' : '바뀐 값이 없어요.',
+      msgFg: nzInvalid ? '#B42318' : nzChanged ? '#1748A8' : '#5B6573',
+      saveOff: nzOff, saveBg: nzOff ? '#EEF1F5' : '#1F5FD6', saveFg: nzOff ? '#6B7585' : '#FFFFFF', saveCursor: nzOff ? 'not-allowed' : 'pointer',
+      save: (e) => this.nzSave(e), close: (e) => this.closeNz(e),
+      key: (e) => { if (e && e.key === 'Escape') this.closeNz(e); },
+    };
+    const kindTone = { set: ['설정 변경', '#EAF1FE', '#1748A8'], check: ['값 확인', '#E5F4EC', '#0A6A4A'], job: ['작업 시작', '#F0F2F5', '#4A5565'] };
+    const recShown = s.nzRecs.slice(-6).reverse();
+    const nzRec = {
+      note: '최근 ' + recShown.length + '건 · 전체 ' + s.nzRecs.length + '건',
+      rows: recShown.map((r, k) => ({ t: hms(r.ts).slice(0, 5), kind: kindTone[r.kind][0], kBg: kindTone[r.kind][1], kFg: kindTone[r.kind][2], nozzle: nzLabel(r.g, r.id), p: kpaTxt(r.p), note: r.note, bg: k === 0 && Date.now() - r.ts < 8000 ? '#F7FAFF' : 'transparent' })),
+    };
+
+    const order = c.parts.map((pt) => s.sched.indexOf(pt.id) + 1);
+    const selArr = c.parts.map((pt) => ids.indexOf(pt.id) >= 0);
+    const bonded = c.parts.map((pt) => {
+      const k = ids.indexOf(pt.id);
+      if (k < 0) return false;
+      return phase === 'done' || (active && s.step === 3 && k < s.bondIdx);
+    });
+    const firstPart = (active ? s.run[0] : s.sched[0]) || 'frame';
+    const idlePart = s.lastPick && s.sched.indexOf(s.lastPick) >= 0 ? s.lastPick : firstPart;
+    let stage = { mode: 'idle', part: active ? firstPart : idlePart, progress: 0, align: c.parts.map(() => 0), fail: c.parts.map(() => false), sel: selArr, order, bonded, caption: '', label: '부품 선택', labelFg: '#1748A8', hint: '부품을 누르면 본딩 순서에 추가되고, 다시 누르면 빠져요 · 오른쪽에 본딩 경로가 보여요' };
+    if (!active) {
+      stage.caption = !robotOK ? '로봇팔 비상정지 · 해제한 뒤 시작할 수 있어요' : !camReady ? '카메라 예열 중 · 그동안 작업할 부품을 골라 두세요' : !n ? '작업할 부품을 눌러 주세요' : '';
+    } else if (phase === 'done') {
+      stage = Object.assign(stage, { mode: 'done', part: s.run[s.run.length - 1] || firstPart, label: '본딩 완료', labelFg: '#0A6A4A', hint: '부품을 누르면 다음 작업 순서를 바꿀 수 있어요' });
+    } else if (s.step === 0) {
+      stage = Object.assign(stage, { mode: 'scan', progress: s.capP, label: '3D 촬영 중', labelFg: '#1748A8', hint: '카메라가 지그 전체를 스캔하고 있어요' });
+    } else if (s.step === 1) {
+      stage = Object.assign(stage, {
+        mode: 'align',
+        part: failedPhase ? failedIds[0] || firstPart : s.regQ[0] || s.run[s.run.length - 1] || firstPart,
+        align: c.parts.map((pt) => (s.reg[pt.id] ? s.reg[pt.id].p : 0)),
+        fail: c.parts.map((pt) => !!(s.reg[pt.id] && s.reg[pt.id].res === 'fail')),
+        label: failedPhase ? '정합 실패' : '정합 중',
+        labelFg: failedPhase ? '#B42318' : '#1748A8',
+        hint: failedPhase ? '빨간색 부품이 없거나 위치가 맞지 않아요' : '촬영 데이터에 부품 모델을 맞추고 있어요',
+      });
+    } else if (s.step === 2) {
+      stage = Object.assign(stage, { mode: 'verify', progress: s.postP, label: '검증 중', labelFg: '#0E6B59', hint: '정합된 위치에서 본딩 경로가 부품 표면과 맞는지, 로봇이 닿고 부딪히지 않는지 확인해요' });
+    } else {
+      const bid = curBondId || 'frame';
+      stage = Object.assign(stage, { mode: 'bond', part: bid, progress: s.bondP, label: '본딩 중 · ' + this.part(bid).name, labelFg: '#1748A8', hint: '파란 점이 로봇이 지금 작업하는 위치예요' });
+    }
+    stage.missing = c.parts.map((pt) => active && !!s.failPart && pt.id === s.failPart);
+    if (!active && orderLocked) { stage.hint = '부품 선택 · 순서 변경이 잠겨 있어요 · 개발자 모드에서 허용할 수 있어요'; stage.caption = stage.caption || '부품 선택이 잠겨 있어요 (개발자 설정)'; }
+    if (phase === 'stopped') { stage.label = '중단됨 · ' + stage.label; stage.labelFg = '#B42318'; stage.hint = '본딩 순서를 바꾸거나 [처음부터 다시]를 눌러 주세요'; }
+
+    const SL = {
+      wait: { label: active ? '대기' : '예정', fg: '#4A5565', bg: '#FFFFFF', border: '1.5px solid #D5DBE3', numBg: '#1F5FD6', numFg: '#FFFFFF', bar: '#C9D1DB', shadow: '0 1px 2px rgba(16, 24, 40, 0.06)' },
+      run: { label: '본딩 중', fg: '#1748A8', bg: '#F3F7FF', border: '1.5px solid #1F5FD6', numBg: '#1F5FD6', numFg: '#FFFFFF', bar: '#1F5FD6', shadow: '0 0 0 2px rgba(31, 95, 214, 0.25)' },
+      done: { label: '완료', fg: '#0A6A4A', bg: '#FFFFFF', border: '1.5px solid #CFE8DA', numBg: '#0B7A55', numFg: '#FFFFFF', bar: '#0B7A55', shadow: 'none' },
+      stop: { label: '중단됨', fg: '#B42318', bg: '#FFFFFF', border: '1.5px solid #E3A8A3', numBg: '#D92D20', numFg: '#FFFFFF', bar: '#D92D20', shadow: 'none' },
+      lock: { label: '잠김', fg: '#4A5565', bg: '#F7F8FA', border: '1.5px dashed #C3CCD7', numBg: '#E6E9EE', numFg: '#4A5565', bar: '#C9D1DB', shadow: 'none' },
+    };
+    const d = s.drag;
+    const dg = this.dg;
+    let preview = s.sched;
+    if (d) {
+      preview = s.sched.slice();
+      const m = preview.splice(d.from, 1)[0];
+      preview.splice(d.over, 0, m);
+    }
+    const blocks = s.sched.map((id, j) => {
+      const pt = this.part(id);
+      let st = 'wait';
+      let v = 0;
+      if (phase === 'done') { st = 'done'; v = 1; }
+      else if (failedPhase) st = 'lock';
+      else if (active && s.step === 3) {
+        const k = s.run.indexOf(id);
+        if (k < s.bondIdx) { st = 'done'; v = 1; }
+        else if (k === s.bondIdx) { st = phase === 'stopped' ? 'stop' : 'run'; v = s.bondP; }
+      }
+      const lk = SL[st];
+      const pj = preview.indexOf(id);
+      let tf = 'none';
+      let tr = 'none';
+      let z = 1;
+      let shadow = lk.shadow;
+      if (d && dg && dg.rects.length === s.sched.length) {
+        if (id === d.id) {
+          tf = 'translate(' + d.dx.toFixed(1) + 'px, 0px) scale(1.03)';
+          z = 5;
+          shadow = '0 18px 36px -14px rgba(16, 24, 40, 0.40)';
+        } else {
+          const r0 = dg.rects[j];
+          const r1 = dg.rects[pj];
+          tf = 'translate(' + (r1.left - r0.left).toFixed(1) + 'px, ' + (r1.top - r0.top).toFixed(1) + 'px)';
+          tr = 'transform 160ms ease';
+        }
+      }
+      const time = st === 'done' ? fmtS(pt.est) + ' 걸림' : st === 'run' || st === 'stop' ? fmtS(pt.est * v) + ' / ' + fmtS(pt.est) : st === 'lock' ? '정합 후 진행' : '예상 ' + fmtS(pt.est);
+      return {
+        id, no: pj + 1, name: '#' + pt.no + ' ' + pt.name,
+        state: lk.label, stateFg: lk.fg, bg: lk.bg, border: lk.border, numBg: lk.numBg, numFg: lk.numFg, bar: lk.bar,
+        pct: pc(v), time, done: st === 'done', notDone: st !== 'done',
+        tf, tr, z, shadow,
+        cursor: editable ? (d && d.id === id ? 'grabbing' : 'grab') : 'default',
+        canRemove: editable && !d,
+        showGrip: editable,
+        aria: pt.name + ', ' + (pj + 1) + '번째' + (editable ? '. 끌거나 화살표 키로 순서를 바꾸고, Delete 키로 뺄 수 있어요' : ''),
+        removeLabel: pt.name + ' 본딩 순서에서 빼기',
+        down: (e) => this.dragDown(id, e),
+        key: (e) => this.keyMove(id, e),
+        remove: () => this.pickPart(id),
+      };
+    });
+    const schedBond = s.sched.reduce((a, id) => a + this.part(id).est, 0);
+    const slotCount = Math.max(c.parts.length, s.sched.length);
+    const empties = [];
+    for (let k = s.sched.length; k < slotCount; k++) {
+      empties.push({ no: k + 1, text: k === s.sched.length ? (s.sched.length ? '부품을 누르면 여기에 들어와요' : '작업 화면에서 부품을 누르세요') : '비어 있음' });
+    }
+
+    return {
+      empties,
+      clock,
+      navDot: !robotOK || failedPhase ? '#D92D20' : !camReady ? '#C77700' : '#12A36D',
+      ic, cam, rb, pcv, act, hd, seg, stage, blocks, sd, pinv, setv, nz, nzd, nzRec,
+      rep: this.repVals(),
+      openRep: (e) => this.openRep(e, 'today', 'hdr'),
+      openRepLast: (e) => this.openRep(e, 'last', 'act'),
+      toast: { on: !!s.toast, text: s.toast ? s.toast.text : '' },
+      openPin: (e) => this.openPin(e),
+      openSet: (e) => this.openSet(e),
+      schedEmpty: s.sched.length === 0,
+      schedNote: s.sched.length ? s.sched.length + '/' + slotCount + ' · 1번부터 차례로 본딩 · 예상 ' + fmtS(schedBond) + (editable && s.sched.length > 1 ? ' · 블록을 좌우로 끌어 순서를 바꿔요' : '') : '아직 고른 부품이 없어요',
+      sch: { locked: !editable, op: editable ? 1 : 0.5, cursor: editable ? 'pointer' : 'not-allowed' },
+      pickPart: (id) => this.pickPart(id),
+      addAll: () => this.addAll(),
+      clearAll: () => this.clearAll(),
+      dragMove: (e) => this.dragMove(e),
+      dragUp: () => this.dragUp(),
+      askStop: (e) => this.askStop(e),
+      retry: () => this.retry(),
+      cancel: () => this.cancel(),
+      recheck: () => this.recheck(),
+    };
+  }
+}
+</script>
+</body>
+</html>

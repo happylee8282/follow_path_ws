@@ -1,0 +1,28 @@
+# Dimensions from the supplied top/front drawings. Verify the measured case
+# before using its collision model for motion planning.
+case_obstacle:
+  ros__parameters:
+    frame_id: base_link
+    object_id: fr5_case          # Fixed ID used by preview/execution scene checks.
+    center_xy_m: [-0.300, 0.0]    # native FR5 base_link 기준 -X로 300 mm.
+    outer_size_xy_m: [1.2, 1.2]  # Top view: 1200 x 1200 mm.
+    base_opening_center_xy_m: [0.0, 0.0]  # Rotation pivot and floor opening: fixed robot base.
+    yaw_deg: 0.0                 # native FR5 base_link 축과 평행. 별도 좌표축 회전 없음.
+    floor_top_z_m: 0.0           # base_link origin is at the case floor surface.
+    roof_top_z_m: 1.0            # Front view: assumed overall height 1000 mm.
+    wall_thickness_m: 0.015      # T=15 mm; assumed for all six panels.
+    base_opening_xy_m: [0.20, 0.20]  # Omit the fixed base footprint from floor collision.
+    # Camera support from fr5_bonding_cell.urdf: 60.02 mm square at (-0.710, 0).
+    # Keep the existing Z range and extend the obstacle area by 20 mm on every
+    # X/Y side of the 60.02 mm column (100.02 x 100.02 mm total).
+    camera_column_center_xy_m: [-0.710, 0.0]
+    camera_column_size_xy_m: [0.10002, 0.10002]
+    camera_column_bottom_z_m: 0.466021
+    # Zivid camera body + rear connector/cable bend envelope.
+    # Its CAD camera-local X (190 mm, wide direction) maps to base_link Y;
+    # camera-local Y (150 mm) maps to base_link X.  Thus the 190 x 130 mm
+    # wide face is against the vertical camera frame at base_link X.
+    camera_body_center_xyz_m: [-0.639249985, -0.000583638, 0.517492529]
+    camera_body_size_xyz_m: [0.15, 0.19, 0.13]
+    display_alpha: 0.22
+    service_timeout_sec: 15.0

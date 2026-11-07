@@ -1,0 +1,112 @@
+{
+ "created": "2026-11-02 17:12",
+ "series": "s1101_154957",
+ "exp": "R15aF_lift_CR_h15_lb1_b3",
+ "scan": "data/PCD/zivid_20261101_154957.pcd",
+ "scan_sha256": "25d1fad3c9c61f115a408295366224612b2291910062f3d8c7457a81787e2a04",
+ "pcd_filter": null,
+ "cad": "data/CAD/BONDING_FIXING_JIG_1028_1.step",
+ "cad_sha256": "437b5009f9d65f715c12ce1553a7173a46ac89589185a340a409874e8d18906f",
+ "source_dir": "/media/jet/새 볼륨/smartglass/data/bonding_path/aiglass_ws_bonding_path1030",
+ "needle_len_mm": 12.7,
+ "magnets_accepted": [
+  "MAGNET_3X5:15",
+  "MAGNET_3X5:5",
+  "MAGNET_3X5:6"
+ ],
+ "files": {
+  "path5.csv": {
+   "body": "TEMPLE_R",
+   "source": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1030/path5.csv",
+   "source_sha256": "f366375194e7da57da461a95cc5f7c957851354ee46d5abb063925fffb94c6d4",
+   "rows": 1046,
+   "bead_points": 1038,
+   "labels": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "standoff_mm": 0.0,
+   "need_od": null,
+   "nominal_to_cad_mm": {
+    "median": 0.0009015557074047015,
+    "max": 0.08834322826138888
+   },
+   "nominal_s_mm_reproduction_max": 5.3468708273385346e-05,
+   "approach_offset_vs_normal_deg_max": 0.00034087173448474464,
+   "G_rotation_deg": 0.7365038829693448,
+   "body_center_shift_robot_mm": [
+    0.20871798951491627,
+    0.2642132855706407,
+    0.33942925633568066
+   ],
+   "lift_mm": [
+    -0.27593442408058166,
+    0.4392517117060777
+   ],
+   "move_bead_mm": {
+    "median": 0.48820206273410127,
+    "p95": 0.9458553793011105,
+    "max": 0.9836872707353395,
+    "mean_vec_robot": [
+     0.20714032645920963,
+     0.2593873036668975,
+     0.34287171158210655
+    ]
+   },
+   "flags": [],
+   "checks": {
+    "only_xyz_n_s_changed": true,
+    "on_registered_surface_max_mm": 4.923281314303009e-06,
+    "on_registered_surface": true,
+    "normal_tilt_max_deg_nominal": 28.1031570627454,
+    "normal_tilt_max_deg_corrected": 26.35591212135182,
+    "robot_loader_ok": true,
+    "robot_loader_same_labels_meta": true,
+    "labels": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   "ok": true,
+   "need_od_used": 0.72,
+   "needle": {
+    "nominal": {
+     "jig_min": 0.4194482701143918,
+     "jig_n_lt0": 0,
+     "jig_n_lt01": 0,
+     "magnet_min": 17.60215753953077,
+     "magnet_n_lt0": 0,
+     "by_label": {
+      "1": 0.8120824723018011,
+      "2": 0.5358670910895493,
+      "3": 0.4194482701143918,
+      "4": 0.43293814453476154
+     },
+     "max_tilt_deg": 10.00000000000005
+    },
+    "corrected": {
+     "jig_min": 0.6284677803463778,
+     "jig_n_lt0": 0,
+     "jig_n_lt01": 0,
+     "magnet_min": 17.584237924305867,
+     "magnet_n_lt0": 0,
+     "by_label": {
+      "1": 1.212075547148805,
+      "2": 0.7792656609575072,
+      "3": 0.6284677803463778,
+      "4": 0.69733372250567
+     },
+     "max_tilt_deg": 10.00000000000005
+    }
+   }
+  }
+ },
+ "checks": {
+  "all_ok": true
+ },
+ "time_s": 15.6
+}

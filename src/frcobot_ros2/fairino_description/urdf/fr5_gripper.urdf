@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Standalone fixed tool, dimensions in metres.
+     User confirmed: source STL is in mm; TCP is the thin rod's end centre.
+     Mounting convention: CAD disk's robot-side face Z=4 mm is the reference.
+     This face choice is the current interpretation of disk-based mounting.
+     gripper +Z points outward along the rod. Original mesh is unchanged.
+     CAD-to-link: p_link = Rx(pi) * (0.001 * p_CAD - [0,0,0.004]).
+     This standalone model does NOT define wrist3_link-to-tool mounting.
+     No fabricated mass/inertia: dynamics require measured mass properties.
+-->
+<robot name="fr5_gripper">
+  <link name="fr5_gripper_link">
+    <visual>
+      <origin xyz="0 0 0.004" rpy="3.141592653589793 0 0"/>
+      <geometry>
+        <mesh filename="package://fairino_description/meshes/gripper/fr5_gripper.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="fr5_gripper_white">
+        <color rgba="0.85 0.85 0.82 1.0"/>
+      </material>
+    </visual>
+    <!-- Initial collision geometry uses the original mesh.
+         Review non-manifold/internal faces before final collision validation. -->
+    <collision>
+      <origin xyz="0 0 0.004" rpy="3.141592653589793 0 0"/>
+      <geometry>
+        <mesh filename="package://fairino_description/meshes/gripper/fr5_gripper.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Empty frame at the rod's tip; +Z follows the rod away from the robot. -->
+  <link name="fr5_tool_tcp"/>
+  <joint name="fr5_gripper_to_tcp" type="fixed">
+    <parent link="fr5_gripper_link"/>
+    <child link="fr5_tool_tcp"/>
+    <origin xyz="0 0.0005 0.0785" rpy="0 0 0"/>
+  </joint>
+</robot>

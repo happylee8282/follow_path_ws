@@ -1,0 +1,81 @@
+{
+ "built": "BONDING_FIXING_JIG_1015_면선택_대시보드.html",
+ "ids": [
+  1039,
+  1145,
+  1207,
+  1140,
+  1189,
+  1170,
+  1833,
+  1830,
+  1506,
+  1197,
+  1188,
+  1198,
+  1211,
+  1169,
+  1146,
+  1941,
+  1943,
+  2180,
+  2052,
+  1942,
+  2030,
+  2053,
+  2037,
+  2031,
+  1944,
+  1988,
+  1040,
+  1982,
+  2217,
+  2234,
+  1087,
+  1105,
+  1104,
+  1038,
+  1277,
+  1326,
+  1274,
+  1243,
+  1559,
+  1557,
+  1680,
+  1631,
+  1244,
+  1664,
+  1710,
+  1663,
+  1681,
+  1558,
+  1600,
+  2197,
+  2392,
+  2186,
+  1989,
+  1677,
+  1584
+ ],
+ "set": {
+  "#pmode": "outer",
+  "#pstand": "0.4"
+ },
+ "timeout": 300,
+ "port": 9371,
+ "nofocus": true,
+ "after": [
+  [
+   "(function(){ const L=window.__pathDebug.LAST(); let n=0; for(const c of L.res.chains) for(const p of c.pts) if(p[0]>60&&p[0]<65&&p[1]<63) n++;\n  let m=0; for(const c of L.res.chains) for(const p of c.pts) if(p[0]<-60&&p[0]>-65&&p[1]<63) m++;\n  return 'lowstrip R '+n+' L '+m; })()",
+   null
+  ],
+  [
+   "(function(){ const ch=window.__pathDebug.LAST().res.chains; let rev=0; for(const c of ch) for(let k=2;k<c.pts.length;k++){ const a=c.pts[k-2],b=c.pts[k-1],d=c.pts[k]; const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], v=[d[0]-b[0],d[1]-b[1],d[2]-b[2]]; const lu=Math.hypot(...u), lv=Math.hypot(...v); if(lu<1e-9||lv<1e-9) continue; if((u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(lu*lv) < Math.cos(120*Math.PI/180)) rev++; }\n  return 'knots rev120 '+rev+' hairpin '+window.__nHairpin; })()",
+   null
+  ],
+  [
+   "(function(){ const D=window.__pathDebug, ch=D.LAST().res.chains;\n  const G=D.buildRegion(new Set([...D.SEL()]), 0.05, 3000000); const B=[]; for(let a=0;a<G.n;a++) if(G.bnd[a]){ const i=G.gid[a]; B.push([G.pos[i*3],G.pos[i*3+1],G.pos[i*3+2]]); }\n  const c=ch.reduce((b,c)=>{ const xs=c.pts.map(p=>p[0]); const sp=Math.max(...xs)-Math.min(...xs); return (c.len>40 && Math.min(...c.pts.map(p=>p[1]))<70 && sp>20 && sp<45 && c.len>b.len)?c:b; },{len:0,pts:[]});\n  const d=c.pts.map(p=>{ let m=1e9; for(const q of B){ const v=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2; if(v<m) m=v; } return Math.sqrt(m); }).sort((a,b)=>a-b);\n  return 'bridge offset med '+(d.length?d[Math.floor(d.length/2)].toFixed(2):'-1')+' p10 '+(d.length?d[Math.floor(d.length*0.1)].toFixed(2):'-1'); })()",
+   null
+  ]
+ ]
+}

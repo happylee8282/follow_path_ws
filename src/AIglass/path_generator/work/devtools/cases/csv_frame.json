@@ -1,0 +1,30 @@
+{
+ "ids": [
+  887,
+  1408,
+  276,
+  211,
+  240,
+  253,
+  926,
+  924,
+  977,
+  252,
+  168,
+  779
+ ],
+ "set": {
+  "#pbead": "1.00",
+  "#pbeadh": "0.40",
+  "#poverflow": "none"
+ },
+ "timeout": 300,
+ "port": 9365,
+ "nofocus": true,
+ "after": [
+  [
+   "(async function(){\n  const grab=async()=>{ let blob=null; const orig=URL.createObjectURL, click=HTMLAnchorElement.prototype.click;\n    URL.createObjectURL=b=>{ blob=b; return orig.call(URL,b); }; HTMLAnchorElement.prototype.click=function(){};\n    try{ document.querySelector('#pcsv').click(); } finally { URL.createObjectURL=orig; HTMLAnchorElement.prototype.click=click; }\n    const L=(await blob.text()).split('\\n'); const H=L[1].split(',');\n    return {note:L[0], rows:L.slice(2).filter(r=>r).map(r=>{ const c=r.split(','); const o={}; H.forEach((h,i)=>o[h]=c[i]); return o; })}; };\n  const LAST=window.__pathDebug.LAST(), o=LAST.opt, R=[[0,0,-1],[-1,0,0],[0,1,0]], t=[-640,0,10];  // 현장: 지그 −X 쪽 → A 를 Z 축 180° 회전\n  // 경로마다 start 행 = 첫 점 + 법선×이격 (CAD)\n  const exp=LAST.res.chains.map(c=>{ const p=c.pts[0], n=c.nrm[0]; return {p:[p[0]+n[0]*o.stand,p[1]+n[1]*o.stand,p[2]+n[2]*o.stand], n}; });\n  const rot=v=>R.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]);\n  const err=(rows,f)=>{ let e=0, k=0; for(const r of rows){ if(r.type!=='start') continue; const x=exp[k++], P=f(x.p,1), N=f(x.n,0);\n      e=Math.max(e, Math.abs(+r.x-P[0]),Math.abs(+r.y-P[1]),Math.abs(+r.z-P[2]),Math.abs(+r.nx-N[0]),Math.abs(+r.ny-N[1]),Math.abs(+r.nz-N[2])); } return e; };\n  const a=await grab();\n  const eA=err(a.rows,(v,isP)=>{ const r=rot(v); return isP?[r[0]+t[0],r[1]+t[1],r[2]+t[2]]:r; });\n  const zmin=Math.min(...a.rows.map(r=>+r.z)), nzUp=a.rows.filter(r=>+r.nz>0.5).length/a.rows.length;\n  const xs=a.rows.map(r=>+r.x);\n  const sel=document.querySelector('#pframe'); sel.value='cad'; sel.dispatchEvent(new Event('change'));\n  const c=await grab();\n  const eC=err(c.rows,v=>v);\n  sel.value='A'; sel.dispatchEvent(new Event('change'));\n  return 'frame A err '+eA.toExponential(2)+' | cad err '+eC.toExponential(2)+' | zmin '+zmin.toFixed(2)+' | nzUp '+nzUp.toFixed(3)+\n    ' | x '+Math.min(...xs).toFixed(1)+'..'+Math.max(...xs).toFixed(1)+' | noteA '+a.note.slice(0,40)+' | noteC '+c.note.slice(0,14)+\n    ' | ui '+document.querySelector('#pframeNote').textContent;\n})()",
+   null
+  ]
+ ]
+}

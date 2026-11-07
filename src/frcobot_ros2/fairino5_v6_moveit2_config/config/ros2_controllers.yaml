@@ -1,0 +1,28 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 125
+    fairino5_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+fairino5_controller:
+  ros__parameters:
+    joints: [j1, j2, j3, j4, j5, j6]
+    command_interfaces: [position]
+    state_interfaces: [position]
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    # MoveIt approach goals omit per-joint goal_tolerance. Without these defaults,
+    # a completed controller action does not guarantee a position near its target.
+    constraints:
+      # unicon 정밀화: 각 관절이 목표 0.0002 rad 안에 들어와야 궤적 완료 (0.01 → 0.0005 → 0.0002, goal_time 3 s 안에 정착).
+      # 0.0005 rad에서는 TCP가 최대 0.33 mm 어긋나 0.3 mm 위치 검사에 걸렸다(part2 label 2, 2026-10-20).
+      goal_time: 3.0
+      j1: {goal: 0.0002}
+      j2: {goal: 0.0002}
+      j3: {goal: 0.0002}
+      j4: {goal: 0.0002}
+      j5: {goal: 0.0002}
+      j6: {goal: 0.0002}

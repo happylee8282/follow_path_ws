@@ -1,0 +1,20 @@
+# 기본 반복 모드는 2.6 mm/s Reference를 먼저 생성합니다.
+# restart_stack_each_run과 refresh_reference_each_run을 함께 켜면 매 회차 새로 생성합니다.
+# 이 설정은 노즐을 제어하지 않고 로봇 경로만 반복·측정합니다.
+repeat_path:
+  repeat_count: 100
+  expected_tcp_speed_mm_s: 2.6
+  preview_result: captures/reference/latest.json
+  execution_params_file: src/frcobot_ros2/fairino5_v6_moveit2_config/config/path_execution.yaml
+  output_dir: captures/path_repeat
+  inter_run_delay_sec: 1.0
+  wait_for_enter_first: true
+  check_only_first: true
+  # restart_stack_each_run:=true: 각 회차마다 demo_gripper mode:=real 시작 → 케이스 등록
+  # → check_only → 실제 경로 → demo_gripper 종료. 외부 로봇 launch를 켜두지 마세요.
+  restart_stack_each_run: false
+  refresh_reference_each_run: false # true면 매 회차 새 preview를 생성하고 해당 Reference로 평가
+  preview_params_file: src/frcobot_ros2/fairino5_v6_moveit2_config/config/path_preview.yaml
+  restart_use_rviz: false # 100회 동안 RViz를 매번 열지 않음
+  stack_startup_timeout_sec: 90.0
+  stack_shutdown_timeout_sec: 40.0

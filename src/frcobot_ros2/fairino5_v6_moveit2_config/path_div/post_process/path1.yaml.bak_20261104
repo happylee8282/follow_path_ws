@@ -1,0 +1,18 @@
+# path1 label 별 오프셋 (mm) — 고친 뒤: python3 -s post_process/apply.py 1
+# 값은 base/path1.csv (11-03 기준 경로) 대비. 0 이면 base 그대로. 규칙은 매번 base 에 처음부터 적용한다.
+#   side   위에서 볼 때 진행 방향 왼쪽(+) / 오른쪽(−) 옆 이동 — label 마다 + 가 어느 쪽인지 오른쪽 주석 (그림 = 가로 −로봇 y, 세로 로봇 x)
+#   dx dy  로봇 좌표 평행 이동,  dz  높이만 (노즐 높이 자체는 label YAML tcp_z_mm 로 바꾸는 것이 보통)
+#   zones  label 일부만:  zones: [{s: "10-20", side: 0.2, ramp: 3}]  (s = base 의 도포 거리 mm, 앞뒤 ramp mm 에서 서서히)
+labels:
+  1: {side: 0, dx: 0, dy: 0, dz: 0}         # 1.7 mm, side + = 가운데에서 그림 왼쪽(로봇 +y)
+  2: {side: 0, dx: 0, dy: 0, dz: 0}         # 4.8 mm, side + = 가운데에서 그림 왼쪽(로봇 +y)
+  4: {side: 0, dx: 0, dy: 0, dz: 0}         # 4.0 mm, side + = 가운데에서 그림 아래쪽(로봇 −x)
+  5: {side: 0, dx: 0, dy: 0, dz: 0}         # 왼쪽 ㄷ자, 20.4 mm, side + = 가운데에서 그림 왼쪽(로봇 +y)
+  6: {side: 0, dx: 0, dy: 0, dz: 0}         # 양쪽 렌즈를 잇는 긴 줄, 147.8 mm, side + = 가운데에서 그림 위쪽(로봇 +x)
+  7: {side: 0, dx: 0, dy: 0, dz: 0}         # 오른쪽 ㄷ자 위, 6.6 mm, side + = 가운데에서 그림 위쪽(로봇 +x)
+  8: {side: 0, dx: 0, dy: 0, dz: 0}         # 오른쪽 ㄷ자 아래, 16.3 mm, side + = 가운데에서 그림 아래쪽(로봇 −x)
+  10: {side: 0, dx: 0, dy: 0, dz: 0}        # 오른쪽 밑테, 91.5 mm, side + = 가운데에서 그림 아래쪽(로봇 −x)
+  11: {side: 0, dx: 0, dy: 0, dz: 0}        # 13.6 mm, side + = 가운데에서 그림 위쪽(로봇 +x)
+  12: {side: 0, dx: 0, dy: 0, dz: 0}        # 콧등, 80.8 mm, side + = 가운데에서 그림 아래쪽(로봇 −x)
+  13: {side: 0, dx: 0, dy: 0, dz: 0}        # 13.3 mm, side + = 가운데에서 그림 위쪽(로봇 +x)
+  14: {side: 0, dx: 0, dy: 0, dz: 0}        # 왼쪽 밑테, 88.7 mm, side + = 가운데에서 그림 아래쪽(로봇 −x)

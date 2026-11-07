@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  aiglass_ws 로봇 스택(autostart.sh 의 robot·camera 창)이 쓰는 Fast DDS 참가자 기본 설정.
+  FASTRTPS_DEFAULT_PROFILES_FILE 로 읽는다. 바꾸는 것은 정기 알림 주기 하나 (기본 3초 → 0.5초).
+
+  2026-11-04: 새 ROS 프로세스(미리보기·실행 전 검사·실행)는 기존 참가자의 즉시 응답을 거의 늘 놓친다
+  (Fast DDS 2.6 RTPSParticipantImpl::enable() 이 첫 알림을 보낸 뒤에 수신기를 등록함). 그래서 각 참가자의
+  다음 정기 알림까지 0~3초(평균 1.6초)를 기다렸다. 0.5초면 평균 0.35초·최대 0.6초 (도메인 77 재현 측정).
+  임대 시간(leaseDuration, 기본 20초)은 그대로.
+-->
+<profiles xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <participant profile_name="aiglass_discovery" is_default_profile="true">
+    <rtps>
+      <builtin>
+        <discovery_config>
+          <leaseAnnouncement><sec>0</sec><nanosec>500000000</nanosec></leaseAnnouncement>
+        </discovery_config>
+      </builtin>
+    </rtps>
+  </participant>
+</profiles>

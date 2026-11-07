@@ -1,0 +1,34 @@
+{
+ "ids": [
+  887,
+  1408,
+  276,
+  211,
+  240,
+  253,
+  926,
+  924,
+  977,
+  252,
+  168,
+  779
+ ],
+ "set": {
+  "#pbead": "1.00",
+  "#pbeadh": "0.40",
+  "#poverflow": "none"
+ },
+ "timeout": 300,
+ "port": 9364,
+ "nofocus": true,
+ "after": [
+  [
+   "/* 경로 점마다 «선택한 면의 삼각형»까지의 실제 거리를 잰다. window.__OFF(pathsPts) → 통계 */\nwindow.__OFF = function(chains, tolList){\n  const g=MESH.geometry, P=g.attributes.position.array, FA=g.attributes.aFid.array, IX=g.index.array, nt=IX.length/3;\n  const sel=selected, cell=1.0, H=new Map(), key=(i,j,k)=>i+','+j+','+k;\n  const tris=[];\n  for(let t=0;t<nt;t++){ if(!sel.has(FA[IX[t*3]])) continue; tris.push(t);\n    const a=IX[t*3],b=IX[t*3+1],c=IX[t*3+2];\n    const lo=[0,1,2].map(k=>Math.min(P[a*3+k],P[b*3+k],P[c*3+k])), hi=[0,1,2].map(k=>Math.max(P[a*3+k],P[b*3+k],P[c*3+k]));\n    for(let i=Math.floor(lo[0]/cell);i<=Math.floor(hi[0]/cell);i++)for(let j=Math.floor(lo[1]/cell);j<=Math.floor(hi[1]/cell);j++)for(let k=Math.floor(lo[2]/cell);k<=Math.floor(hi[2]/cell);k++){\n      const kk=key(i,j,k); let e=H.get(kk); if(!e){e=[];H.set(kk,e);} e.push(t); } }\n  const sub=(u,v)=>[u[0]-v[0],u[1]-v[1],u[2]-v[2]], dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];\n  function ptTri(p,t){ // 점-삼각형 최단거리\n    const A=[P[IX[t*3]*3],P[IX[t*3]*3+1],P[IX[t*3]*3+2]], B=[P[IX[t*3+1]*3],P[IX[t*3+1]*3+1],P[IX[t*3+1]*3+2]], C=[P[IX[t*3+2]*3],P[IX[t*3+2]*3+1],P[IX[t*3+2]*3+2]];\n    const ab=sub(B,A), ac=sub(C,A), ap=sub(p,A); const d1=dot(ab,ap), d2=dot(ac,ap);\n    let q;\n    if(d1<=0&&d2<=0) q=A; else {\n      const bp=sub(p,B), d3=dot(ab,bp), d4=dot(ac,bp);\n      if(d3>=0&&d4<=d3) q=B; else { const vc=d1*d4-d3*d2;\n        if(vc<=0&&d1>=0&&d3<=0){ const v=d1/(d1-d3); q=[A[0]+ab[0]*v,A[1]+ab[1]*v,A[2]+ab[2]*v]; } else {\n          const cp=sub(p,C), d5=dot(ab,cp), d6=dot(ac,cp);\n          if(d6>=0&&d5<=d6) q=C; else { const vb=d5*d2-d1*d6;\n            if(vb<=0&&d2>=0&&d6<=0){ const w=d2/(d2-d6); q=[A[0]+ac[0]*w,A[1]+ac[1]*w,A[2]+ac[2]*w]; } else {\n              const va=d3*d6-d5*d4;\n              if(va<=0&&(d4-d3)>=0&&(d5-d6)>=0){ const w=(d4-d3)/((d4-d3)+(d5-d6)); q=[B[0]+(C[0]-B[0])*w,B[1]+(C[1]-B[1])*w,B[2]+(C[2]-B[2])*w]; } else {\n                const den=1/(va+vb+vc), v=vb*den, w=vc*den; q=[A[0]+ab[0]*v+ac[0]*w,A[1]+ab[1]*v+ac[1]*w,A[2]+ab[2]*v+ac[2]*w]; } } } } } }\n    return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);\n  }\n  function dist(p){ let best=1e9; const ci=Math.floor(p[0]/cell), cj=Math.floor(p[1]/cell), ck=Math.floor(p[2]/cell);\n    for(let r=0;r<=3 && best>r*cell;r++){\n      for(let i=ci-r;i<=ci+r;i++)for(let j=cj-r;j<=cj+r;j++)for(let k=ck-r;k<=ck+r;k++){\n        if(Math.max(Math.abs(i-ci),Math.abs(j-cj),Math.abs(k-ck))!==r) continue;\n        const e=H.get(key(i,j,k)); if(!e) continue; for(const t of e){ const d=ptTri(p,t); if(d<best) best=d; } } }\n    return best; }\n  const tol=tolList||[0.05,0.1,0.2,0.5];\n  let n=0, max=0; const cnt=tol.map(()=>0), worst=[];\n  chains.forEach((c,ci)=>{ c.forEach((p,i)=>{ const d=dist(p); n++; if(d>max) max=d; tol.forEach((t,k)=>{ if(d>t) cnt[k]++; });\n    if(d>0.1) worst.push({ci,i,d,p}); }); });\n  // 벗어난 점을 경로별 구간으로 묶는다\n  const runs=[]; worst.sort((a,b)=>a.ci-b.ci||a.i-b.i);\n  for(const w of worst){ const r=runs[runs.length-1]; if(r && r.ci===w.ci && w.i-r.i1<=2){ r.i1=w.i; r.n++; if(w.d>r.max){ r.max=w.d; r.p=w.p; } } else runs.push({ci:w.ci,i0:w.i,i1:w.i,n:1,max:w.d,p:w.p}); }\n  runs.sort((a,b)=>b.max-a.max);\n  return {n, max, cnt, tol, runs};\n};\n'ok'\n",
+   null
+  ],
+  [
+   "(function(){\n  const L=window.__pathDebug.LAST(); if(!L) return 'no result';\n  const plain=L.res.chains.filter(c=>!c.biased).map(c=>c.pts), bias=L.res.chains.filter(c=>c.biased).map(c=>c.pts);\n  const a=window.__OFF(plain,[0.05]), b=window.__OFF(bias,[0.05]);\n  return 'onfaces max '+a.max.toFixed(3)+' n '+a.n+' over '+a.cnt[0]+' | biased max '+b.max.toFixed(3)+' n '+b.n;\n})()",
+   null
+  ]
+ ]
+}

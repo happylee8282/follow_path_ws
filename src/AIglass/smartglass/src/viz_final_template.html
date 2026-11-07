@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>최종 정합 3D</title>
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --panel-2: #f7f8fa; --line: #e2e5ea; --text: #1d2330; --muted: #5d6676;
+  --accent: #2f6fdb; --accent-soft: #e6eefc; --warn: #b4321f; --ok: #23824a; --viewport: #e9ecf1;
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151a; --panel: #1a1e25; --panel-2: #20252d; --line: #2c323c; --text: #e6e9ef; --muted: #9aa3b2;
+    --accent: #6fa0ff; --accent-soft: #1f2b42; --warn: #ff8a78; --ok: #6ad391; --viewport: #171b21;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151a; --panel: #1a1e25; --panel-2: #20252d; --line: #2c323c; --text: #e6e9ef; --muted: #9aa3b2;
+  --accent: #6fa0ff; --accent-soft: #1f2b42; --warn: #ff8a78; --ok: #6ad391; --viewport: #171b21;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--bg); color: var(--text); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; overflow: hidden; }
+.app { display: grid; grid-template-columns: 360px 1fr; height: 100vh; }
+aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 14px 14px 40px; }
+h1 { font-size: 15px; margin: 0 0 2px; }
+.sub { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+.note { background: var(--accent-soft); border-radius: 8px; padding: 8px 10px; font-size: 12px; margin: 6px 0 10px; }
+section { border-top: 1px solid var(--line); padding: 10px 0 6px; }
+section h2 { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+label.row { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; user-select: none; }
+label.row input { accent-color: var(--accent); margin: 0; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.15); }
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin: 4px 0; }
+.seg.c4 { grid-template-columns: repeat(4, 1fr); }
+.seg button, .btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 4px; font: inherit; font-size: 12px; cursor: pointer; }
+.seg button.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; font: inherit; }
+.ctl { margin: 6px 0; }
+.ctl .lab { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.ctl .lab b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+input[type=range] { width: 100%; }
+.cl { display: flex; gap: 6px; align-items: center; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+.cl:hover, .cl.on { border-color: var(--accent); background: var(--accent-soft); }
+.cl .v { margin-left: auto; font-family: var(--mono); color: var(--muted); white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+th, td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td.bad { color: var(--warn); font-weight: 650; }
+td.good { color: var(--ok); font-weight: 650; }
+.tw { overflow-x: auto; }
+.legend { margin: 6px 0; }
+.legend .bar { height: 10px; border-radius: 3px; border: 1px solid var(--line); }
+.legend .ticks { display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; font-family: var(--mono); }
+.legend .t { font-size: 11.5px; margin-bottom: 2px; }
+.hint { color: var(--muted); font-size: 11.5px; }
+main { position: relative; background: var(--viewport); min-width: 0; }
+canvas { display: block; }
+#pick { position: absolute; left: 12px; bottom: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 440px; display: none; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+#pick b { font-family: var(--mono); }
+#status { position: absolute; right: 12px; top: 10px; color: var(--muted); font-size: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+#axes { position: absolute; right: 12px; bottom: 12px; color: var(--muted); font-size: 11px; font-family: var(--mono); }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 46vh 54vh; }
+  aside { order: 2; border-right: 0; border-top: 1px solid var(--line); padding: 10px 16px 30px; }
+  main { order: 1; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <h1>최종 정합 3D</h1>
+  <div class="sub" id="sub"></div>
+  <div class="note">
+    <b>정합 결과(최종)</b> = 측정(PCD)에 맞춘 실제 위치·형상. <b>설계 CAD</b> = 원래 위치. <b>R12</b> = 이전 최선 강체(비교용).<br>
+    COVER_REAR 는 강체 + 들뜸 휨 + 지그 비침투(R15), 템플·SPK 는 강체 + 지그 비침투(R14b).
+  </div>
+
+  <section>
+    <h2>촬영</h2>
+    <div class="seg" id="seriesSeg"></div>
+  </section>
+
+  <section>
+    <h2>표시</h2>
+    <label class="row"><input type="checkbox" id="tFinal" checked><span class="sw" style="background:#3f8fd2"></span><b>정합 결과 (최종 CAD)</b></label>
+    <div class="ctl"><select id="colorMode">
+      <option value="body">색: 부품별</option>
+      <option value="depth">색: 지그 침투 깊이</option>
+      <option value="move">색: 설계 대비 이동 (자세 + 휨)</option>
+      <option value="lift">색: 들뜸 휨 (COVER_REAR)</option>
+    </select></div>
+    <label class="row"><input type="checkbox" id="tDesign"><span class="sw" style="background:#9a9a9a"></span>설계 CAD (원래 위치, 회색 반투명)</label>
+    <label class="row"><input type="checkbox" id="tR12"><span class="sw" style="background:#00b5e2"></span>R12 (이전 강체, 청록 반투명)</label>
+    <label class="row"><input type="checkbox" id="tPcd" checked><span class="sw" style="background:#e04f8f"></span><b>PCD 측정 점 (제품)</b></label>
+    <div class="ctl"><select id="pcdMode">
+      <option value="rf">색: 최종 CAD 대비 오차</option>
+      <option value="r12">색: R12 대비 오차</option>
+      <option value="body">색: 부품별</option>
+    </select></div>
+    <label class="row"><input type="checkbox" id="tJigPts"><span class="sw" style="background:#8a929e"></span>PCD 측정 점 (지그, 표본)</label>
+    <label class="row"><input type="checkbox" id="tJig" checked><span class="sw" style="background:#c9ced6"></span>지그 (CAD + 휨 모델)</label>
+    <label class="row"><input type="checkbox" id="tMag" checked><span class="sw" style="background:#5b6b82"></span>지그 자석</label>
+    <label class="row"><input type="checkbox" id="tPenF" checked><span class="sw" style="background:#d1121f"></span>침투 > 0.12 mm (최종)</label>
+    <label class="row"><input type="checkbox" id="tPen12"><span class="sw" style="background:#ff8c00"></span>침투 > 0.12 mm (R12)</label>
+    <div id="bodyToggles"></div>
+    <div class="ctl"><div class="lab"><span>설계 대비 이동 과장</span><b id="vExag">×1</b></div><input type="range" id="sExag" min="1" max="10" step="1" value="1"></div>
+    <div class="ctl"><div class="lab"><span>최종 CAD 불투명도</span><b id="vOp">0.80</b></div><input type="range" id="sOp" min="0.1" max="1" step="0.05" value="0.8"></div>
+    <div class="ctl"><div class="lab"><span>지그 불투명도</span><b id="vJigOp">0.45</b></div><input type="range" id="sJigOp" min="0.05" max="1" step="0.05" value="0.45"></div>
+    <div class="ctl"><div class="lab"><span>오차 색 범위 ±</span><b id="vRange">0.20 mm</b></div><input type="range" id="sRange" min="0.05" max="0.6" step="0.05" value="0.2"></div>
+    <div class="ctl"><div class="lab"><span>점 크기</span><b id="vPt">0.12 mm</b></div><input type="range" id="sPt" min="0.03" max="0.6" step="0.01" value="0.12"></div>
+    <div class="legend" id="lgMesh"></div>
+    <div class="legend" id="lgPcd"></div>
+  </section>
+
+  <section>
+    <h2>단면 보기 (주요 접촉부)</h2>
+    <div id="sections"></div>
+    <div class="ctl"><div class="lab"><span>단면 위치 이동</span><b id="vSec">0.0 mm</b></div><input type="range" id="sSec" min="-8" max="8" step="0.1" value="0"></div>
+    <div class="seg"><button id="secOff">단면 끄기</button><button id="secFlip">단면 90° 돌리기</button></div>
+  </section>
+
+  <section>
+    <h2>보기</h2>
+    <div class="seg c4"><button id="vTop">위</button><button id="vFront">앞</button><button id="vIso">사선</button><button id="vFit">전체</button></div>
+    <div class="hint">좌표 W (CAD, Y-up, mm). 드래그 회전 · 휠 확대 · 우클릭 이동 · 클릭 값 보기.</div>
+  </section>
+
+  <section>
+    <h2>지표 (고정 평가 집합, mm)</h2>
+    <div class="tw" id="metrics"></div>
+  </section>
+  <section>
+    <h2>지그 침투 최대 깊이 (꼭짓점 기준, 정확 판정, mm)</h2>
+    <div class="tw" id="pentab"></div>
+    <div class="hint">허용 0.1 mm. 면(삼각형 내부) 기준으로는 템플·SPK 0.100–0.107 mm. COVER_REAR 는 CAD 설계 자체가 지그와 최대 0.144 mm 겹치는 코받침 팔 중앙부만 그 겹침을 허용하고, 그 밖은 0.100 mm 이하.</div>
+  </section>
+</aside>
+<main id="view"><div id="status">불러오는 중…</div><div id="pick"></div><div id="axes">X 빨강 · Y 초록 · Z 파랑</div></main>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const DATA = /*__DATA__*/null;
+const $ = id => document.getElementById(id);
+function b64(s, T) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new T(u.buffer); }
+const BODY_COLOR = {1: '#d98b2b', 2: '#3f8fd2', 3: '#2fa36b', 4: '#b05bc9', 5: '#c94f6d'};
+const NAMES = DATA.meta.body_names;
+
+// ---------- 색
+function hex(c) { return [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255]; }
+function ramp(stops, t) {
+  if (t <= stops[0][0]) return hex(stops[0][1]);
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i]; const u = (t - t0) / (t1 - t0); const a = hex(c0), b = hex(c1);
+    return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  }
+  return hex(stops[stops.length - 1][1]);
+}
+const ERR_STOPS = [[-1, '#2166ac'], [-0.5, '#67a9cf'], [-0.15, '#d1e5f0'], [0, '#f4f4f4'], [0.15, '#fddbc7'], [0.5, '#ef8a62'], [1, '#b2182b']];
+const DEP_STOPS = [[0, '#d5d9df'], [0.1, '#f3d44f'], [0.3, '#f0892a'], [0.6, '#b5121b']];
+const MOVE_STOPS = [[0, '#f2f0f7'], [0.25, '#cbc9e2'], [0.5, '#9e9ac8'], [0.75, '#756bb1'], [1.0, '#54278f']];
+const LIFT_STOPS = [[-1, '#2166ac'], [-0.4, '#92c5de'], [0, '#f4f4f4'], [0.4, '#f4a582'], [1, '#b2182b']];
+const NAN_RGB = [0.62, 0.64, 0.68];
+function grad(stops) { return `linear-gradient(90deg, ${stops.map(([t, c]) => c + ' ' + ((t - stops[0][0]) / (stops[stops.length - 1][0] - stops[0][0]) * 100).toFixed(1) + '%').join(',')})`; }
+function legend(el, title, stops, ticks) { el.innerHTML = `<div class="t">${title}</div><div class="bar" style="background:${grad(stops)}"></div><div class="ticks">${ticks.map(t => `<span>${t}</span>`).join('')}</div>`; }
+
+// ---------- 장면
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(2, window.devicePixelRatio));
+renderer.localClippingEnabled = true;
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.05, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f99, 1.6));
+const dl = new THREE.DirectionalLight(0xffffff, 1.4); dl.position.set(80, 300, 120); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff, 0.5); dl2.position.set(-120, 100, -200); scene.add(dl2);
+scene.add(new THREE.AxesHelper(20));
+function bg() { const c = getComputedStyle(document.documentElement).getPropertyValue('--viewport').trim() || '#e9ecf1'; scene.background = new THREE.Color(c); }
+bg(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', bg);
+const clip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+const clipping = [];
+function mat(o) { return new THREE.MeshStandardMaterial(Object.assign({ side: THREE.DoubleSide, roughness: 0.75, metalness: 0, clippingPlanes: clipping }, o)); }
+
+// ---------- 공용 데이터
+const meshes = DATA.meshes.map(m => ({ body: m.body, name: m.name, V: b64(m.V, Float32Array), F: b64(m.F, Uint32Array), nv: m.nv }));
+const J = { V: b64(DATA.jig.V, Float32Array), F: b64(DATA.jig.F, Uint32Array), nv: DATA.jig.nv };
+const S = {};
+for (const s in DATA.series) {
+  const d = DATA.series[s];
+  S[s] = {
+    label: d.label, warp: d.warp, pen: d.pen.map(p => ({ tag: p.tag, body: p.body, P: b64(p.P, Float32Array), d: b64(p.d, Int16Array), n: p.n })),
+    mv: d.meshes.map(m => ({ Gf: m.Gf, G12: m.G12, lift: b64(m.lift, Int16Array), depth_f: b64(m.depth_f, Int16Array), depth_12: b64(m.depth_12, Int16Array), move: b64(m.move, Int16Array) })),
+    pcd: { P: b64(d.pcd.P, Float32Array), body: b64(d.pcd.body, Uint8Array), rf: b64(d.pcd.rf, Int16Array), r12: b64(d.pcd.r12, Int16Array), n: d.pcd.n },
+    jig: { P: b64(d.jigpts.P, Float32Array), n: d.jigpts.n }, metrics: d.metrics, penetration: d.penetration, fit: d.fit,
+  };
+}
+function polyF(x, z, w) { const u = x / 100, v = z / 100; let f = 0, k = 0; for (let i = 0; i <= w.deg; i++) for (let j = 0; j <= w.deg - i; j++) f += w.coef[k++] * Math.pow(u, i) * Math.pow(v, j); return f; }
+function applyG(G, x, y, z) { return [G[0] * x + G[1] * y + G[2] * z + G[3], G[4] * x + G[5] * y + G[6] * z + G[7], G[8] * x + G[9] * y + G[10] * z + G[11]]; }
+
+// ---------- 객체 만들기
+function meshObj(nv, F, material, kind) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(nv * 3), 3));
+  g.setIndex(new THREE.BufferAttribute(F, 1));
+  const o = new THREE.Mesh(g, material); o.userData.kind = kind; scene.add(o); return o;
+}
+function pointsObj(n, size, kind) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const o = new THREE.Points(g, new THREE.PointsMaterial({ size, vertexColors: true, sizeAttenuation: true })); o.userData.kind = kind; scene.add(o); return o;
+}
+const finalMat = mat({ vertexColors: true, transparent: true, opacity: 0.8 });
+const designMat = mat({ color: 0x9a9a9a, transparent: true, opacity: 0.3, depthWrite: false });
+const r12Mat = mat({ color: 0x00b5e2, transparent: true, opacity: 0.32, depthWrite: false });
+const jigMat = mat({ color: 0xc9ced6, transparent: true, opacity: 0.45 });
+const finalObjs = meshes.map((m, i) => { const o = meshObj(m.nv, m.F, finalMat, 'final'); o.userData.i = i; return o; });
+const designObjs = meshes.map((m, i) => { const o = meshObj(m.nv, m.F, designMat, 'design'); o.userData.i = i;
+  o.geometry.attributes.position.array.set(m.V); o.geometry.computeVertexNormals(); return o; });
+const r12Objs = meshes.map((m, i) => { const o = meshObj(m.nv, m.F, r12Mat, 'r12'); o.userData.i = i; return o; });
+const jigObj = meshObj(J.nv, J.F, jigMat, 'jig');
+const magObjs = DATA.magnets.map(m => { const V = b64(m.V, Float32Array); const o = meshObj(m.nv, b64(m.F, Uint32Array), mat({ color: 0x5b6b82 }), 'magnet'); o.userData.V = V; return o; });
+let pcdObj = null, jigPtsObj = null, penObjs = [];
+
+let series = Object.keys(DATA.series)[0], colorMode = 'body', pcdMode = 'rf', exag = 1, errRange = 0.2, ptSize = 0.12;
+const bodyOn = {1: true, 2: true, 3: true, 4: true, 5: true};
+
+function buildSeries() {
+  const d = S[series];
+  // 최종 CAD 위치 (설계 + 과장 × (실제 − 설계)), R12 위치
+  meshes.forEach((m, i) => {
+    const mv = d.mv[i]; const pf = finalObjs[i].geometry.attributes.position.array; const p12 = r12Objs[i].geometry.attributes.position.array;
+    for (let k = 0; k < m.nv; k++) {
+      const x = m.V[3 * k], y = m.V[3 * k + 1], z = m.V[3 * k + 2]; const w = mv.lift[k] / 1000;
+      const q = applyG(mv.Gf, x, y + w, z);
+      pf[3 * k] = x + exag * (q[0] - x); pf[3 * k + 1] = y + exag * (q[1] - y); pf[3 * k + 2] = z + exag * (q[2] - z);
+      const r = applyG(mv.G12, x, y, z); p12[3 * k] = r[0]; p12[3 * k + 1] = r[1]; p12[3 * k + 2] = r[2];
+    }
+    finalObjs[i].geometry.attributes.position.needsUpdate = true; finalObjs[i].geometry.computeVertexNormals(); finalObjs[i].geometry.computeBoundingSphere();
+    r12Objs[i].geometry.attributes.position.needsUpdate = true; r12Objs[i].geometry.computeVertexNormals(); r12Objs[i].geometry.computeBoundingSphere();
+  });
+  // 지그 (CAD + 그 시리즈 휨)
+  const pj = jigObj.geometry.attributes.position.array;
+  for (let k = 0; k < J.nv; k++) { const x = J.V[3 * k], y = J.V[3 * k + 1], z = J.V[3 * k + 2]; pj[3 * k] = x; pj[3 * k + 1] = y + polyF(x, z, d.warp); pj[3 * k + 2] = z; }
+  jigObj.geometry.attributes.position.needsUpdate = true; jigObj.geometry.computeVertexNormals(); jigObj.geometry.computeBoundingSphere();
+  for (const o of magObjs) { const V = o.userData.V, p = o.geometry.attributes.position.array;
+    for (let k = 0; k < V.length / 3; k++) { const x = V[3 * k], y = V[3 * k + 1], z = V[3 * k + 2]; p[3 * k] = x; p[3 * k + 1] = y + polyF(x, z, d.warp); p[3 * k + 2] = z; }
+    o.geometry.attributes.position.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingSphere(); }
+  // PCD
+  if (pcdObj) { scene.remove(pcdObj); pcdObj.geometry.dispose(); }
+  pcdObj = pointsObj(d.pcd.n, ptSize, 'pcd'); pcdObj.geometry.attributes.position.array.set(d.pcd.P);
+  if (jigPtsObj) { scene.remove(jigPtsObj); jigPtsObj.geometry.dispose(); }
+  jigPtsObj = pointsObj(d.jig.n, ptSize, 'jigpts'); jigPtsObj.geometry.attributes.position.array.set(d.jig.P);
+  const jc = jigPtsObj.geometry.attributes.color.array; for (let k = 0; k < d.jig.n; k++) { jc[3 * k] = 0.54; jc[3 * k + 1] = 0.57; jc[3 * k + 2] = 0.62; }
+  for (const o of penObjs) { scene.remove(o); o.geometry.dispose(); }
+  penObjs = d.pen.map(p => { const o = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ size: ptSize * 1.6, color: p.tag === 'final' ? 0xd1121f : 0xff8c00, sizeAttenuation: true }));
+    o.geometry.setAttribute('position', new THREE.BufferAttribute(p.P, 3)); o.userData = { kind: 'pen', tag: p.tag, body: p.body, d: p.d }; scene.add(o); return o; });
+  colorAll(); tables(); if (section) setSection(section.src); else applyVisibility();
+}
+
+function colorAll() {
+  const d = S[series];
+  meshes.forEach((m, i) => {
+    const col = finalObjs[i].geometry.attributes.color.array, mv = d.mv[i];
+    for (let k = 0; k < m.nv; k++) {
+      let c;
+      if (colorMode === 'body') c = hex(BODY_COLOR[m.body]);
+      else if (colorMode === 'depth') c = ramp(DEP_STOPS, mv.depth_f[k] / 1000);
+      else if (colorMode === 'move') c = ramp(MOVE_STOPS, mv.move[k] / 1000);
+      else c = m.body === 1 ? ramp(LIFT_STOPS, Math.max(-1, Math.min(1, mv.lift[k] / 1000))) : [0.86, 0.87, 0.89];
+      col[3 * k] = c[0]; col[3 * k + 1] = c[1]; col[3 * k + 2] = c[2];
+    }
+    finalObjs[i].geometry.attributes.color.needsUpdate = true;
+  });
+  const pc = pcdObj.geometry.attributes.color.array;
+  for (let k = 0; k < d.pcd.n; k++) {
+    let c;
+    if (pcdMode === 'body') c = hex(BODY_COLOR[d.pcd.body[k]] || '#888888');
+    else { const v = (pcdMode === 'rf' ? d.pcd.rf[k] : d.pcd.r12[k]); c = v === -32768 ? NAN_RGB : ramp(ERR_STOPS, Math.max(-1, Math.min(1, (v / 1000) / errRange))); }
+    pc[3 * k] = c[0]; pc[3 * k + 1] = c[1]; pc[3 * k + 2] = c[2];
+  }
+  pcdObj.geometry.attributes.color.needsUpdate = true;
+  const lm = $('lgMesh');
+  if (colorMode === 'depth') legend(lm, '최종 CAD: 지그 침투 깊이 (mm, 허용 0.1)', DEP_STOPS, ['0', '0.1', '0.3', '≥0.6']);
+  else if (colorMode === 'move') legend(lm, '최종 CAD: 설계 위치 대비 이동 (mm)', MOVE_STOPS, ['0', '0.25', '0.5', '0.75', '≥1.0']);
+  else if (colorMode === 'lift') legend(lm, 'COVER_REAR 들뜸 휨 w (mm, 강체 자세 기준)', LIFT_STOPS, ['−1', '0', '+1']);
+  else lm.innerHTML = `<div class="t">최종 CAD: 부품별</div>` + [1, 2, 3, 4, 5].map(b => `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px;font-size:11.5px"><span class="sw" style="background:${BODY_COLOR[b]}"></span>${NAMES[b]}</span>`).join('');
+  const lp = $('lgPcd');
+  if (pcdMode === 'body') lp.innerHTML = '<div class="t">PCD: 부품별 (위와 같은 색)</div>';
+  else legend(lp, `PCD: ${pcdMode === 'rf' ? '최종 CAD' : 'R12'} 대비 부호 오차 (mm, + = 측정이 CAD 밖)`, ERR_STOPS, [`−${errRange.toFixed(2)}`, '0', `+${errRange.toFixed(2)}`]);
+  if (section) buildSlab();
+}
+
+function applyVisibility() {
+  meshes.forEach((m, i) => {
+    finalObjs[i].visible = $('tFinal').checked && bodyOn[m.body];
+    designObjs[i].visible = $('tDesign').checked && bodyOn[m.body];
+    r12Objs[i].visible = $('tR12').checked && bodyOn[m.body];
+  });
+  jigObj.visible = $('tJig').checked; for (const o of magObjs) o.visible = $('tMag').checked;
+  if (pcdObj) pcdObj.visible = $('tPcd').checked && !section;
+  if (jigPtsObj) jigPtsObj.visible = $('tJigPts').checked && !section;
+  for (const o of penObjs) o.visible = (o.userData.tag === 'final' ? $('tPenF').checked : $('tPen12').checked) && bodyOn[o.userData.body];
+  if (slab) for (const o of slab) o.visible = o.userData.kind === 'slab-pcd' ? $('tPcd').checked : $('tJigPts').checked || $('tJig').checked;
+}
+
+function tables() {
+  const d = S[series]; const M = d.metrics;
+  const rows = [['product_val', '제품 val'], ['product_all', '제품 all'], ['rim_val', '테두리 val'], ['rim_all', '테두리 all'], ['body_COVER_REAR', 'COVER_REAR'],
+                ['body_TEMPLE_L', 'TEMPLE_L'], ['body_TEMPLE_R', 'TEMPLE_R'], ['body_SPK_R', 'SPK_R'], ['body_SPK_L', 'SPK_L']];
+  const f = (x, p = 4) => x == null ? '–' : x.toFixed(p);
+  let h = `<table><tr><th>${d.label}</th><th>모델</th><th>RMSE</th><th>RMS</th><th>비율</th><th>최대</th></tr>`;
+  for (const [k, nm] of rows) for (const [mk, ml] of [['R12', 'R12'], ['final', '최종']]) {
+    const r = M[mk][k]; if (!r) continue;
+    h += `<tr${mk === 'final' ? ' style="font-weight:600"' : ''}><td>${mk === 'R12' ? nm : ''}</td><td>${ml}</td><td>${f(r.rmse)}</td><td>${f(r.rms)}</td><td>${f(r.ratio, 3)}</td><td>${f(r.max, 2)}</td></tr>`;
+  }
+  $('metrics').innerHTML = h + '</table><div class="hint">RMSE = 대응점(0.3 mm 이내) p2pl, RMS = 전체 점, 비율 = 대응점 비율, 최대 = 최대 오차(p2s).</div>';
+  let p = `<table><tr><th>부품</th><th>R12</th><th>최종</th></tr>`;
+  for (const b of [1, 2, 3, 4, 5]) { const r = d.penetration[NAMES[b]]; const lim = b === 1 ? 0.147 : 0.11;
+    p += `<tr><td>${NAMES[b]}</td><td class="${r.r12 > 0.12 ? 'bad' : ''}">${r.r12.toFixed(3)}</td><td class="${r.final <= lim ? 'good' : 'bad'}">${r.final.toFixed(3)}</td></tr>`; }
+  $('pentab').innerHTML = p + '</table>';
+  $('sub').innerHTML = `${DATA.meta.description}<br>${d.label} · COVER_REAR 들뜸 ${d.fit.lift_min.toFixed(2)} ~ +${d.fit.lift_max.toFixed(2)} mm · 생성 ${DATA.meta.created}`;
+}
+
+// ---------- 단면
+let section = null, slab = null, secFlip = false;
+function buildSlab() {
+  if (slab) for (const o of slab) { scene.remove(o); o.geometry.dispose(); }
+  slab = [];
+  if (!section) return;
+  const n = section.n, c = section.c.clone().addScaledVector(n, section.off), w = 0.15, d = S[series];
+  const pick = (pos, N) => { const idx = []; for (let i = 0; i < N; i++) { const t = n.x * (pos[3 * i] - c.x) + n.y * (pos[3 * i + 1] - c.y) + n.z * (pos[3 * i + 2] - c.z); if (Math.abs(t) < w) idx.push(i); } return idx; };
+  const mk = (pos, col, idx, kind) => {
+    const P = new Float32Array(idx.length * 3), C = new Float32Array(idx.length * 3);
+    idx.forEach((i, k) => { for (let a = 0; a < 3; a++) { P[3 * k + a] = pos[3 * i + a]; C[3 * k + a] = col[3 * i + a]; } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3));
+    const o = new THREE.Points(g, new THREE.PointsMaterial({ size: ptSize * 2.2, vertexColors: true, sizeAttenuation: true })); o.userData = { kind, idx }; scene.add(o); slab.push(o);
+  };
+  mk(d.pcd.P, pcdObj.geometry.attributes.color.array, pick(d.pcd.P, d.pcd.n), 'slab-pcd');
+  mk(d.jig.P, jigPtsObj.geometry.attributes.color.array, pick(d.jig.P, d.jig.n), 'slab-jig');
+  applyVisibility();
+}
+function setSection(cl) {
+  section = cl;
+  if (!cl) { clipping.length = 0; buildSlab(); applyVisibility(); return; }
+  let n = new THREE.Vector3(...cl.normal).normalize();
+  if (secFlip) n = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), n).normalize();
+  section = Object.assign({}, cl, { n, c: new THREE.Vector3(...cl.center), off: +$('sSec').value, src: cl });
+  const cpos = section.c.clone().addScaledVector(n, section.off);
+  clip.normal.copy(n).negate(); clip.constant = n.dot(cpos);
+  clipping.length = 0; clipping.push(clip);
+  buildSlab();
+  animateTo(cpos.clone().addScaledVector(n, 20).add(new THREE.Vector3(0, 3, 0)), cpos);
+}
+
+// ---------- 카메라
+const center0 = new THREE.Vector3(0, 18, 0);
+function animateTo(pos, target) {
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), T = 450, s = performance.now();
+  function step(now) { const u = Math.min(1, (now - s) / T), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0, target, e); if (u < 1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+function setView(v) {
+  const d = 330;
+  if (v === 'top') animateTo(new THREE.Vector3(0.01, d, 0.01), center0);
+  else if (v === 'front') animateTo(new THREE.Vector3(0, 40, -d), center0);
+  else if (v === 'iso') animateTo(new THREE.Vector3(d * 0.55, d * 0.6, -d * 0.6), center0);
+  else animateTo(new THREE.Vector3(d * 0.45, d * 0.75, -d * 0.45), center0);
+}
+camera.up.set(0, 1, 0); camera.position.set(150, 250, -150); controls.target.copy(center0);
+
+// ---------- 고르기
+const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.15;
+renderer.domElement.addEventListener('click', ev => {
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1), camera);
+  const objs = [...finalObjs, ...designObjs, ...r12Objs, jigObj, pcdObj, jigPtsObj, ...penObjs, ...(slab || [])].filter(o => o && o.visible);
+  let hits = ray.intersectObjects(objs, false);
+  if (clipping.length) hits = hits.filter(h => clip.distanceToPoint(h.point) >= -1e-6);
+  const el = $('pick'); if (!hits.length) { el.style.display = 'none'; return; }
+  const h = hits[0], o = h.object, p = h.point, d = S[series], k = o.userData.kind;
+  const xyz = `(${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})`;
+  const nearV = face => { const ids = [face.a, face.b, face.c], pos = o.geometry.attributes.position, v = new THREE.Vector3(); let best = ids[0], bd = 1e9;
+    for (const i of ids) { v.fromBufferAttribute(pos, i); const dd = v.distanceTo(p); if (dd < bd) { bd = dd; best = i; } } return best; };
+  let t = '';
+  if (k === 'final') { const i = o.userData.i, v = nearV(h.face), mv = d.mv[i], m = meshes[i];
+    t = `<b>최종 CAD · ${NAMES[m.body]}</b> ${m.name}<br>${xyz}<br>지그 침투 <b>${(mv.depth_f[v] / 1000).toFixed(3)}</b> mm · 설계 대비 이동 <b>${(mv.move[v] / 1000).toFixed(3)}</b> mm` +
+        (m.body === 1 ? ` · 들뜸 휨 <b>${(mv.lift[v] / 1000).toFixed(3)}</b> mm` : ''); }
+  else if (k === 'design') t = `<b>설계 CAD</b> · ${NAMES[meshes[o.userData.i].body]}<br>${xyz}`;
+  else if (k === 'r12') { const i = o.userData.i, v = nearV(h.face); t = `<b>R12 CAD</b> · ${NAMES[meshes[i].body]}<br>${xyz}<br>R12 지그 침투 <b>${(d.mv[i].depth_12[v] / 1000).toFixed(3)}</b> mm`; }
+  else if (k === 'pcd' || k === 'slab-pcd') { const i = k === 'pcd' ? h.index : o.userData.idx[h.index];
+    const f = v => v === -32768 ? '–' : (v / 1000).toFixed(3);
+    t = `<b>PCD 측정점</b> · ${NAMES[d.pcd.body[i]]}<br>${xyz}<br>최종 CAD 대비 오차 <b>${f(d.pcd.rf[i])}</b> mm · R12 대비 ${f(d.pcd.r12[i])} mm`; }
+  else if (k === 'jigpts' || k === 'slab-jig') t = `<b>PCD 지그 측정점</b><br>${xyz}`;
+  else if (k === 'pen') t = `<b>침투 꼭짓점 (${o.userData.tag === 'final' ? '최종' : 'R12'})</b> · ${NAMES[o.userData.body]}<br>${xyz}<br>깊이 <b>${(o.userData.d[h.index] / 1000).toFixed(3)}</b> mm`;
+  else if (k === 'jig') t = `<b>지그 (CAD + 휨)</b><br>${xyz}`;
+  el.innerHTML = t; el.style.display = 'block';
+});
+
+// ---------- UI
+function seg(ids, f) { ids.forEach(id => $(id).addEventListener('click', () => { ids.forEach(j => $(j).classList.toggle('on', j === id)); f(id); })); }
+$('seriesSeg').innerHTML = Object.keys(DATA.series).map((s, i) => `<button id="sv_${s}"${i ? '' : ' class="on"'}>${DATA.series[s].label}</button>`).join('');
+seg(Object.keys(DATA.series).map(s => 'sv_' + s), id => { series = id.slice(3); buildSeries(); });
+$('colorMode').addEventListener('change', e => { colorMode = e.target.value; colorAll(); });
+$('pcdMode').addEventListener('change', e => { pcdMode = e.target.value; colorAll(); });
+for (const id of ['tFinal', 'tDesign', 'tR12', 'tPcd', 'tJigPts', 'tJig', 'tMag', 'tPenF', 'tPen12']) $(id).addEventListener('change', applyVisibility);
+$('bodyToggles').innerHTML = '<div class="hint" style="margin-top:4px">부품</div>' + [1, 2, 3, 4, 5].map(b => `<label class="row"><input type="checkbox" data-b="${b}" checked><span class="sw" style="background:${BODY_COLOR[b]}"></span>${NAMES[b]}</label>`).join('');
+$('bodyToggles').querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => { bodyOn[+inp.dataset.b] = inp.checked; applyVisibility(); }));
+$('sExag').addEventListener('input', e => { exag = +e.target.value; $('vExag').textContent = '×' + exag; buildSeries(); });
+$('sOp').addEventListener('input', e => { const v = +e.target.value; finalMat.opacity = v; finalMat.transparent = v < 1; finalMat.needsUpdate = true; $('vOp').textContent = v.toFixed(2); });
+$('sJigOp').addEventListener('input', e => { const v = +e.target.value; jigMat.opacity = v; jigMat.transparent = v < 1; jigMat.needsUpdate = true; $('vJigOp').textContent = v.toFixed(2); });
+$('sRange').addEventListener('input', e => { errRange = +e.target.value; $('vRange').textContent = errRange.toFixed(2) + ' mm'; colorAll(); });
+$('sPt').addEventListener('input', e => { ptSize = +e.target.value; $('vPt').textContent = ptSize.toFixed(2) + ' mm';
+  for (const o of [pcdObj, jigPtsObj]) if (o) o.material.size = ptSize; for (const o of penObjs) o.material.size = ptSize * 1.6; if (slab) for (const o of slab) o.material.size = ptSize * 2.2; });
+$('sSec').addEventListener('input', e => { $('vSec').textContent = (+e.target.value).toFixed(1) + ' mm'; if (section) setSection(section.src); });
+$('secOff').addEventListener('click', () => { document.querySelectorAll('.cl').forEach(x => x.classList.remove('on')); setSection(null); });
+$('secFlip').addEventListener('click', () => { secFlip = !secFlip; if (section) setSection(section.src); });
+$('sections').innerHTML = DATA.sections.map((c, i) => `<button class="cl" data-i="${i}">${c.name}<span class="v">(${c.center.map(v => v.toFixed(0)).join(', ')})</span></button>`).join('');
+document.querySelectorAll('.cl').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.cl').forEach(x => x.classList.remove('on')); btn.classList.add('on'); setSection(DATA.sections[+btn.dataset.i]); }));
+$('vTop').onclick = () => setView('top'); $('vFront').onclick = () => setView('front'); $('vIso').onclick = () => setView('iso'); $('vFit').onclick = () => setView('fit');
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize', resize); resize();
+buildSeries(); setView('fit');
+$('status').textContent = '준비됨'; setTimeout(() => { $('status').style.display = 'none'; }, 1500);
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+window.__viewer = { scene, camera, controls, S, setSection, setView };
+</script>
+</body>
+</html>

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정합 결과 3D</title>
+<style>
+:root {
+  --bg: #f4f5f7; --panel: #ffffff; --panel-2: #f7f8fa; --line: #e2e5ea; --text: #1d2330; --muted: #5d6676;
+  --accent: #2f6fdb; --accent-soft: #e6eefc; --warn: #b4321f; --warn-soft: #fdecea; --ok: #23824a; --ok-soft: #e7f5ec;
+  --viewport: #e9ecf1; --viewport-2: #d9dee6; --shadow: 0 1px 2px rgba(20,30,50,.06), 0 4px 16px rgba(20,30,50,.06);
+  --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151a; --panel: #1a1e25; --panel-2: #20252d; --line: #2c323c; --text: #e6e9ef; --muted: #9aa3b2;
+    --accent: #6fa0ff; --accent-soft: #1f2b42; --warn: #ff8a78; --warn-soft: #3a1f1c; --ok: #6ad391; --ok-soft: #17301f;
+    --viewport: #171b21; --viewport-2: #0f1216; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151a; --panel: #1a1e25; --panel-2: #20252d; --line: #2c323c; --text: #e6e9ef; --muted: #9aa3b2;
+  --accent: #6fa0ff; --accent-soft: #1f2b42; --warn: #ff8a78; --warn-soft: #3a1f1c; --ok: #6ad391; --ok-soft: #17301f;
+  --viewport: #171b21; --viewport-2: #0f1216; --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 16px rgba(0,0,0,.3);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: clip; }
+body { background: var(--bg); color: var(--text); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; overflow: hidden; }
+.app { display: grid; grid-template-columns: 330px 1fr; height: 100vh; }
+aside { background: var(--panel); border-right: 1px solid var(--line); overflow-y: auto; padding: 14px 14px 40px; }
+h1 { font-size: 15px; margin: 0 0 2px; letter-spacing: -.01em; }
+.sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+.banner { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 10px; font-size: 12px; margin: 8px 0 12px; }
+.banner b { font-weight: 650; }
+section { border-top: 1px solid var(--line); padding: 10px 0 6px; }
+section h2 { font-size: 12px; text-transform: none; color: var(--muted); font-weight: 600; margin: 0 0 6px; letter-spacing: .01em; }
+label.row { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; user-select: none; }
+label.row input[type=checkbox] { accent-color: var(--accent); width: 15px; height: 15px; margin: 0; }
+.sw { width: 12px; height: 12px; border-radius: 3px; flex: none; border: 1px solid rgba(0,0,0,.15); }
+.hint { color: var(--muted); font-size: 11.5px; }
+select, input[type=range] { width: 100%; }
+select { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px; font: inherit; }
+.ctl { margin: 6px 0; }
+.ctl .lab { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.ctl .lab b { color: var(--text); font-weight: 600; font-family: var(--mono); }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.seg button, .btn { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 4px; font: inherit; font-size: 12px; cursor: pointer; }
+.seg button:hover, .btn:hover, .mk:hover { border-color: var(--accent); }
+.bodies { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+.mk { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; color: var(--text); font: inherit; font-size: 12px; cursor: pointer; }
+.mk .no { flex: none; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: #fff; }
+.mk .v { margin-left: auto; font-family: var(--mono); color: var(--muted); }
+table { border-collapse: collapse; width: 100%; font-size: 11.5px; }
+th, td { padding: 3px 4px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; }
+td.bad { color: var(--warn); font-weight: 600; }
+td.good { color: var(--ok); font-weight: 600; }
+tr.hl td { background: var(--accent-soft); }
+.tblwrap { overflow-x: auto; }
+main { position: relative; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, var(--viewport), var(--viewport-2)); }
+canvas { display: block; }
+.overlay { position: absolute; pointer-events: none; }
+.legend { right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 8px; z-index: 4; }
+#tags { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.lg { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; box-shadow: var(--shadow); min-width: 210px; }
+.lg .t { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+.lg canvas { width: 100%; height: 10px; border-radius: 3px; }
+.lg .ticks { display: flex; justify-content: space-between; font-size: 10.5px; font-family: var(--mono); color: var(--muted); }
+.lg .extra { display: flex; gap: 10px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.lg .extra span { display: inline-flex; align-items: center; gap: 4px; }
+.lg .sw { display: inline-block; }
+.pick { z-index: 6; left: 12px; top: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; box-shadow: var(--shadow); font-size: 12px; min-width: 220px; display: none; pointer-events: auto; }
+.pick .t { font-weight: 650; margin-bottom: 3px; }
+.pick dl { display: grid; grid-template-columns: auto auto; gap: 1px 12px; margin: 0; }
+.pick dt { color: var(--muted); }
+.pick dd { margin: 0; font-family: var(--mono); text-align: right; }
+.topbar { right: 12px; top: 12px; display: flex; gap: 6px; pointer-events: auto; }
+.status { left: 50%; top: 45%; transform: translate(-50%, -50%); color: var(--muted); font-size: 14px; }
+.tag { position: absolute; transform: translate(-50%, -50%); width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); pointer-events: auto; cursor: pointer; }
+.toggle-panel { display: none; }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  aside { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; max-height: 58vh; border-right: 0; border-top: 1px solid var(--line); border-radius: 12px 12px 0 0; box-shadow: var(--shadow); padding: 12px 16px 30px; transition: transform .2s; }
+  aside.collapsed { transform: translateY(calc(100% - 44px)); }
+  .toggle-panel { display: block; position: sticky; top: -12px; background: var(--panel); margin: -12px -16px 6px; padding: 10px 16px; border: 0; width: calc(100% + 32px); text-align: left; font: inherit; font-weight: 650; color: var(--text); }
+  .legend { bottom: auto; top: 56px; right: 16px; }
+  .lg { min-width: 170px; }
+  .pick { left: 16px; top: 56px; }
+  .topbar { right: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="panel">
+    <button class="toggle-panel" id="togglePanel">설정 · 지표 ▾</button>
+    <h1 id="title">정합 결과 3D</h1>
+    <div class="sub" id="subtitle"></div>
+    <div class="banner" id="banner" hidden></div>
+
+    <section>
+      <h2>레이어</h2>
+      <label class="row"><input type="checkbox" id="lyCorr" checked><span class="sw" style="background:linear-gradient(90deg,#440154,#21918c,#fde725)"></span>보정 CAD (R12 자세 + 휨)</label>
+      <label class="row"><input type="checkbox" id="lyNom" checked><span class="sw" style="background:#8a94a6"></span>기존 CAD (설계 위치)</label>
+      <label class="row"><input type="checkbox" id="lyRig"><span class="sw" style="background:#d9c7a4"></span>강체만 (R12 자세, 휨 없음)</label>
+      <label class="row"><input type="checkbox" id="lyPts" checked><span class="sw" style="background:linear-gradient(90deg,#1a9850,#fee08b,#d73027 80%,#6a3d9a 80%)"></span>측정 점군 (제품, 원본 PCD)</label>
+      <label class="row"><input type="checkbox" id="lyPen" checked><span class="sw" style="background:#e3122d"></span>지그 속 꼭짓점 (0.1 mm 초과) <span class="hint" id="penCount"></span></label>
+      <label class="row"><input type="checkbox" id="lyFlip"><span class="sw" style="background:#ff00d4"></span>뒤집힌 삼각형 꼭짓점 <span class="hint" id="flipCount"></span></label>
+      <label class="row"><input type="checkbox" id="lyJig" checked><span class="sw" style="background:#b9bec7"></span>지그 메쉬</label>
+      <label class="row"><input type="checkbox" id="lyJigPts"><span class="sw" style="background:#7d8590"></span>지그 측정점 (표본)</label>
+      <label class="row"><input type="checkbox" id="lyMag" checked><span class="sw" style="background:#d4a017"></span>자석 (실물 확인)</label>
+    </section>
+
+    <section>
+      <h2>부품</h2>
+      <div class="bodies" id="bodyList"></div>
+    </section>
+
+    <section>
+      <h2>표시</h2>
+      <div class="ctl"><div class="lab">보정 CAD 색</div>
+        <select id="corrMode">
+          <option value="disp">휨 변위 |d| (mm)</option>
+          <option value="shift">기존 CAD 대비 총 이동 (mm)</option>
+          <option value="strain">국소 변형률 (%)</option>
+          <option value="exc">지그 침투 초과 (mm)</option>
+          <option value="solid">단색</option>
+        </select></div>
+      <div class="ctl"><div class="lab">휨 과장 <b id="exagV">×1</b></div><input type="range" id="exag" min="1" max="10" step="0.5" value="1">
+        <div class="hint">휨 변위 d 만 키움 (강체 자세·지그는 그대로)</div></div>
+      <div class="ctl"><div class="lab">기존 CAD 표시</div>
+        <select id="nomStyle"><option value="ghost">반투명</option><option value="wire">와이어프레임</option><option value="solid">불투명</option></select></div>
+      <div class="ctl"><div class="lab">점군 색</div>
+        <select id="ptMode">
+          <option value="err">정합 오차 (|p2pl|, 대응 없음 = 보라)</option>
+          <option value="p2s">최근접 거리 p2s (0–1 mm, 넘으면 자주)</option>
+          <option value="body">부품별</option>
+        </select></div>
+      <div class="ctl"><label class="row"><input type="checkbox" id="ptRim">본딩 윤곽(rim) 점만</label>
+        <label class="row"><input type="checkbox" id="ptBad">대응 없는 점만 (p2s &gt; 0.3 mm)</label></div>
+      <div class="ctl"><div class="lab">점 크기 <b id="ptSizeV">0.25 mm</b></div><input type="range" id="ptSize" min="0.05" max="1" step="0.05" value="0.25"></div>
+      <div class="ctl"><div class="lab">지그</div>
+        <select id="jigMode"><option value="warp">휜 지그 (측정 높이 다항식)</option><option value="flat">평판 CAD 지그</option></select></div>
+      <div class="ctl"><div class="lab">지그 불투명도 <b id="jigOpV">1.0</b></div><input type="range" id="jigOp" min="0.1" max="1" step="0.05" value="1"></div>
+    </section>
+
+    <section>
+      <h2>시점</h2>
+      <div class="seg"><button data-view="top">위</button><button data-view="front">정면</button><button data-view="side">측면</button><button data-view="iso">등각</button></div>
+    </section>
+
+    <section>
+      <h2>주요 지점 <span class="hint">눌러서 이동</span></h2>
+      <div id="markerList"></div>
+    </section>
+
+    <section>
+      <h2>정합 오차 (원본 PCD 좌표)</h2>
+      <div class="tblwrap"><table id="tblMethods"></table></div>
+      <div class="hint" style="margin-top:4px">RMSE·비율: 대응점(p2s ≤ 0.3 mm) 기준 / RMS(전체): 전체 점 p2pl / 최대: 전체 점 p2s</div>
+    </section>
+
+    <section>
+      <h2>부품별 결과 (R12+Y3NP)</h2>
+      <div class="tblwrap"><table id="tblBodies"></table></div>
+      <div class="hint" id="limitsHint" style="margin-top:4px"></div>
+    </section>
+
+    <section>
+      <h2>표시 정보</h2>
+      <div class="hint" id="metaInfo"></div>
+    </section>
+  </aside>
+
+  <main id="view">
+    <div class="overlay status" id="status">3D 데이터 준비 중…</div>
+    <div class="overlay pick" id="pick"></div>
+    <div class="overlay topbar"><button class="btn" id="resetView">전체 보기</button></div>
+    <div class="overlay legend" id="legend"></div>
+    <div id="tags"></div>
+  </main>
+</div>
+
+<script id="viewer-data" type="application/json">__VIEWER_DATA__</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (id) => document.getElementById(id);
+const DATA = JSON.parse($('viewer-data').textContent);
+const dec = (s, T) => { const bin = atob(s); const u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return new T(u8.buffer); };
+const fmt = (v, d = 3) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : Number(v).toFixed(d);
+
+// ---------- colour maps ----------
+const hex = (h) => [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255];
+const ERR = [[0, '#1a9850'], [1 / 3, '#fee08b'], [2 / 3, '#fc8d59'], [1, '#d73027']].map(([t, c]) => [t, hex(c)]);
+const SEQ = [[0, '#440154'], [0.25, '#3b528b'], [0.5, '#21918c'], [0.75, '#5ec962'], [1, '#fde725']].map(([t, c]) => [t, hex(c)]);
+const EXC = [[0, '#fdd49e'], [0.35, '#fc8d59'], [0.7, '#d7301f'], [1, '#7f0000']].map(([t, c]) => [t, hex(c)]);
+function ramp(stops, t) {
+  t = Math.min(1, Math.max(0, t));
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) {
+    const [t0, c0] = stops[i - 1], [t1, c1] = stops[i], u = (t - t0) / ((t1 - t0) || 1);
+    return [c0[0] + (c1[0] - c0[0]) * u, c0[1] + (c1[1] - c0[1]) * u, c0[2] + (c1[2] - c0[2]) * u];
+  }
+  return stops[stops.length - 1][1];
+}
+const BODY_COL = { 1: '#4c78a8', 2: '#f58518', 3: '#54a24b', 4: '#b279a2', 5: '#e45756' };
+const MARK_COL = { point: '#d62728', deform: '#7b3fe4', excess: '#e6550d' };
+const RIGBASE = hex('#d9c7a4'), SOLID = hex('#c9ced6'), NONEXC = hex('#d4d8de'), NONCORR = hex('#6a3d9a'), FAR = hex('#c51bdb');
+const CORR_MODES = {
+  disp: { title: '휨 변위 |d| (mm)', stops: SEQ, lo: 0, hi: 1.0, ticks: ['0', '0.25', '0.5', '0.75', '≥1.0'] },
+  shift: { title: '기존 CAD 대비 총 이동 |G(v+d) − v| (mm)', stops: SEQ, lo: 0, hi: 2.0, ticks: ['0', '0.5', '1.0', '1.5', '≥2.0'] },
+  strain: { title: '국소 변형률 (%) — 한계 1 %', stops: SEQ, lo: 0, hi: 0.05, ticks: ['0', '1.25', '2.5', '3.75', '≥5'] },
+  exc: { title: '지그 침투 초과 (mm, 허용 0.1 mm 넘는 깊이)', stops: EXC, lo: 0, hi: 0.5, ticks: ['0', '0.125', '0.25', '0.375', '≥0.5'] },
+};
+
+// ---------- scene ----------
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+view.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1, 0.5, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.12; controls.screenSpacePanning = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7280, 1.4));
+const headLight = new THREE.DirectionalLight(0xffffff, 1.6); scene.add(headLight);
+
+const M4 = (a) => new THREE.Matrix4().set(...a);
+const meta = DATA.meta;
+const groups = { corr: new THREE.Group(), nom: new THREE.Group(), rig: new THREE.Group(), pts: null, pen: null, flip: null, jig: null, jigpts: null, mag: new THREE.Group() };
+scene.add(groups.corr, groups.nom, groups.rig, groups.mag);
+
+const matCorr = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.0, flatShading: true, side: THREE.DoubleSide });
+const matRig = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, metalness: 0.0, flatShading: true, side: THREE.DoubleSide });
+const matNom = new THREE.MeshStandardMaterial({ color: 0x8a94a6, roughness: 0.7, flatShading: true, side: THREE.DoubleSide, transparent: true, opacity: 0.28, depthWrite: false });
+const matJig = new THREE.MeshStandardMaterial({ color: 0xb9bec7, roughness: 0.85, flatShading: true, side: THREE.DoubleSide });
+const matMag = new THREE.MeshStandardMaterial({ color: 0xd4a017, roughness: 0.4, metalness: 0.3, flatShading: true });
+
+const parts = DATA.parts.map((p, i) => {
+  const V0 = dec(p.V0, Float32Array), D = dec(p.D, Float32Array), F = dec(p.F, Uint32Array);
+  const P = { i, body: p.body, name: p.name, V0, D, F, G: M4(p.G), Ginv: M4(p.G).invert(),
+    strain: dec(p.strain, Float32Array), exc: dec(p.exc, Float32Array), excR: dec(p.excR, Float32Array), shift: dec(p.shift, Float32Array) };
+  const n = V0.length / 3;
+  const idx = new THREE.BufferAttribute(F, 1);
+  // 보정 CAD
+  const gC = new THREE.BufferGeometry();
+  P.posC = new Float32Array(V0); gC.setAttribute('position', new THREE.BufferAttribute(P.posC, 3)); gC.setIndex(idx);
+  P.colC = new Float32Array(n * 3); gC.setAttribute('color', new THREE.BufferAttribute(P.colC, 3));
+  P.meshC = new THREE.Mesh(gC, matCorr); P.meshC.matrixAutoUpdate = false; P.meshC.matrix.copy(P.G); P.meshC.userData = { part: P, layer: 'corr' };
+  // 기존 CAD (설계 위치) / 강체만 (같은 위치 버퍼, 다른 변환)
+  const gN = new THREE.BufferGeometry(); const posN = new THREE.BufferAttribute(V0, 3);
+  gN.setAttribute('position', posN); gN.setIndex(idx);
+  P.meshN = new THREE.Mesh(gN, matNom); P.meshN.userData = { part: P, layer: 'nom' };
+  P.wireN = new THREE.LineSegments(new THREE.WireframeGeometry(gN), new THREE.LineBasicMaterial({ color: 0x6b7385, transparent: true, opacity: 0.35 }));
+  P.wireN.visible = false;
+  const gR = new THREE.BufferGeometry(); gR.setAttribute('position', posN); gR.setIndex(idx);
+  P.colR = new Float32Array(n * 3); gR.setAttribute('color', new THREE.BufferAttribute(P.colR, 3));
+  P.meshR = new THREE.Mesh(gR, matRig); P.meshR.matrixAutoUpdate = false; P.meshR.matrix.copy(P.G); P.meshR.userData = { part: P, layer: 'rig' };
+  groups.corr.add(P.meshC); groups.nom.add(P.meshN, P.wireN); groups.rig.add(P.meshR);
+  return P;
+});
+
+// 원본 해상도 점 집합 (침투 남은 꼭짓점, 뒤집힌 삼각형) — 휨 과장을 따라 움직임
+function makeVertexCloud(src, color, size) {
+  if (!src.n) return null;
+  const body = dec(src.body, Int8Array), v0 = dec(src.v0, Float32Array), d = dec(src.d, Float32Array);
+  const pos = new Float32Array(src.n * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const Gs = {}; parts.forEach((p) => { Gs[p.body] = p.G; });
+  const obj = new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: false, depthTest: false, transparent: true, opacity: 0.95 }));
+  obj.renderOrder = 10; obj.frustumCulled = false;
+  const tmp = new THREE.Vector3();
+  obj.userData.update = (s) => {
+    for (let k = 0; k < src.n; k++) {
+      if (!bodyOn[body[k]]) { pos[3 * k] = pos[3 * k + 1] = pos[3 * k + 2] = 1e9; continue; }
+      tmp.set(v0[3 * k] + s * d[3 * k], v0[3 * k + 1] + s * d[3 * k + 1], v0[3 * k + 2] + s * d[3 * k + 2]).applyMatrix4(Gs[body[k]]);
+      pos[3 * k] = tmp.x; pos[3 * k + 1] = tmp.y; pos[3 * k + 2] = tmp.z;
+    }
+    g.attributes.position.needsUpdate = true;
+  };
+  obj.userData.e = src.e ? dec(src.e, Float32Array) : null; obj.userData.body = body;
+  scene.add(obj);
+  return obj;
+}
+
+// 측정 점군
+const PT = DATA.points;
+const ptX = dec(PT.X, Float32Array), ptP2pl = dec(PT.p2pl, Float32Array), ptP2s = dec(PT.p2s, Float32Array), ptBody = dec(PT.body, Int8Array), ptRim = dec(PT.rim, Uint8Array);
+const ptGeo = new THREE.BufferGeometry();
+const ptMat = new THREE.PointsMaterial({ size: 0.25, vertexColors: true, sizeAttenuation: true });
+const worldPointSize = (v) => v / Math.tan(THREE.MathUtils.degToRad(35 / 2));   // three 점 셰이더에 fov 보정이 없어 world 지름으로 맞춤
+ptMat.size = worldPointSize(0.25);
+groups.pts = new THREE.Points(ptGeo, ptMat); groups.pts.userData = { layer: 'pts' }; scene.add(groups.pts);
+let ptMap = new Uint32Array(0);
+
+// 지그
+const JG = DATA.jig;
+const jigV = dec(JG.V, Float32Array), jigF = dec(JG.F, Uint32Array), jigW = dec(JG.w, Float32Array);
+const jigPos = new Float32Array(jigV);
+const jigGeo = new THREE.BufferGeometry(); jigGeo.setAttribute('position', new THREE.BufferAttribute(jigPos, 3)); jigGeo.setIndex(new THREE.BufferAttribute(jigF, 1));
+groups.jig = new THREE.Mesh(jigGeo, matJig); scene.add(groups.jig);
+function cloud(src, color, size) {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(dec(src.X, Float32Array), 3));
+  const o = new THREE.Points(g, new THREE.PointsMaterial({ color, size, sizeAttenuation: true })); scene.add(o); return o;
+}
+groups.jigpts = cloud(DATA.jigpts, 0x7d8590, 0.2);
+DATA.magnets.forEach((m) => {
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(dec(m.V, Float32Array), 3)); g.setIndex(new THREE.BufferAttribute(dec(m.F, Uint32Array), 1));
+  const mesh = new THREE.Mesh(g, matMag); mesh.matrixAutoUpdate = false; mesh.matrix.copy(M4(m.G)); groups.mag.add(mesh);
+});
+if (DATA.magpts.n) groups.mag.add(cloud(DATA.magpts, 0xb8860b, 0.25));
+
+// ---------- state ----------
+const bodyOn = { 1: true, 2: true, 3: true, 4: true, 5: true };
+const state = { corrMode: 'disp', ptMode: 'err', exag: 1, rimOnly: false, badOnly: false };
+groups.pen = makeVertexCloud(DATA.pen, 0xe3122d, 4);
+groups.flip = makeVertexCloud(DATA.flip, 0xff00d4, 5);
+$('penCount').textContent = `(${DATA.pen.n.toLocaleString()})`;
+$('flipCount').textContent = `(${DATA.flip.n.toLocaleString()})`;
+
+function colorCorr() {
+  const mode = CORR_MODES[state.corrMode];
+  for (const P of parts) {
+    const n = P.V0.length / 3, c = P.colC;
+    for (let k = 0; k < n; k++) {
+      let rgb;
+      if (state.corrMode === 'solid') rgb = SOLID;
+      else if (state.corrMode === 'exc') rgb = P.exc[k] > meta.exc_min ? ramp(EXC, P.exc[k] / mode.hi) : NONEXC;
+      else {
+        const v = state.corrMode === 'disp' ? Math.hypot(P.D[3 * k], P.D[3 * k + 1], P.D[3 * k + 2]) : state.corrMode === 'shift' ? P.shift[k] : P.strain[k];
+        rgb = Number.isFinite(v) ? ramp(mode.stops, (v - mode.lo) / (mode.hi - mode.lo)) : SOLID;
+      }
+      c[3 * k] = rgb[0]; c[3 * k + 1] = rgb[1]; c[3 * k + 2] = rgb[2];
+    }
+    P.meshC.geometry.attributes.color.needsUpdate = true;
+    const r = P.colR;
+    for (let k = 0; k < n; k++) {
+      const rgb = P.excR[k] > meta.exc_min ? ramp(EXC, P.excR[k] / 0.5) : RIGBASE;
+      r[3 * k] = rgb[0]; r[3 * k + 1] = rgb[1]; r[3 * k + 2] = rgb[2];
+    }
+    P.meshR.geometry.attributes.color.needsUpdate = true;
+  }
+  drawLegends();
+}
+
+function applyExag() {
+  const s = state.exag;
+  for (const P of parts) {
+    const V0 = P.V0, D = P.D, pos = P.posC;
+    for (let k = 0; k < V0.length; k++) pos[k] = V0[k] + s * D[k];
+    P.meshC.geometry.attributes.position.needsUpdate = true;
+    P.meshC.geometry.computeBoundingBox(); P.meshC.geometry.computeBoundingSphere();
+  }
+  groups.pen && groups.pen.userData.update(s);
+  groups.flip && groups.flip.userData.update(s);
+  placeMarkers();
+}
+
+function buildPoints() {
+  const keep = [];
+  for (let k = 0; k < PT.n; k++) {
+    if (!bodyOn[ptBody[k]]) continue;
+    if (state.rimOnly && !ptRim[k]) continue;
+    if (state.badOnly && ptP2s[k] <= meta.tau) continue;
+    keep.push(k);
+  }
+  ptMap = Uint32Array.from(keep);
+  const pos = new Float32Array(keep.length * 3), col = new Float32Array(keep.length * 3);
+  keep.forEach((k, j) => {
+    pos[3 * j] = ptX[3 * k]; pos[3 * j + 1] = ptX[3 * k + 1]; pos[3 * j + 2] = ptX[3 * k + 2];
+    let rgb;
+    if (state.ptMode === 'err') rgb = ptP2s[k] <= meta.tau ? ramp(ERR, Math.abs(ptP2pl[k]) / meta.tau) : NONCORR;
+    else if (state.ptMode === 'p2s') rgb = ptP2s[k] > 1.0 ? FAR : ramp(SEQ, ptP2s[k] / 1.0);
+    else rgb = hex(BODY_COL[ptBody[k]]);
+    col[3 * j] = rgb[0]; col[3 * j + 1] = rgb[1]; col[3 * j + 2] = rgb[2];
+  });
+  ptGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  ptGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  ptGeo.computeBoundingSphere();
+  drawLegends();
+}
+
+function applyVisibility() {
+  for (const P of parts) {
+    const on = bodyOn[P.body];
+    P.meshC.visible = on; P.meshR.visible = on;
+    const style = $('nomStyle').value;
+    P.meshN.visible = on && style !== 'wire'; P.wireN.visible = on && style === 'wire';
+  }
+  groups.corr.visible = $('lyCorr').checked; groups.nom.visible = $('lyNom').checked; groups.rig.visible = $('lyRig').checked;
+  groups.pts.visible = $('lyPts').checked; groups.jig.visible = $('lyJig').checked; groups.jigpts.visible = $('lyJigPts').checked;
+  groups.mag.visible = $('lyMag').checked;
+  if (groups.pen) groups.pen.visible = $('lyPen').checked;
+  if (groups.flip) groups.flip.visible = $('lyFlip').checked;
+  placeMarkers();
+}
+
+function setNomStyle() {
+  const s = $('nomStyle').value;
+  if (s === 'solid') { matNom.transparent = false; matNom.opacity = 1; matNom.depthWrite = true; }
+  else { matNom.transparent = true; matNom.opacity = 0.28; matNom.depthWrite = false; }
+  matNom.needsUpdate = true; applyVisibility();
+}
+
+function setJig() {
+  const warp = $('jigMode').value === 'warp';
+  for (let k = 0; k < jigW.length; k++) jigPos[3 * k + 1] = jigV[3 * k + 1] + (warp ? jigW[k] : 0);
+  jigGeo.attributes.position.needsUpdate = true; jigGeo.computeBoundingSphere();
+  const op = parseFloat($('jigOp').value);
+  matJig.transparent = op < 0.999; matJig.opacity = op; matJig.depthWrite = op >= 0.999; matJig.needsUpdate = true;
+  $('jigOpV').textContent = op.toFixed(2);
+}
+
+// ---------- legends ----------
+function legendBox(title, stops, ticks, extra = '') {
+  const div = document.createElement('div'); div.className = 'lg';
+  div.innerHTML = `<div class="t">${title}</div>`;
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 10; div.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  for (let x = 0; x < 256; x++) { const c = ramp(stops, x / 255); ctx.fillStyle = `rgb(${c.map((v) => Math.round(v * 255)).join(',')})`; ctx.fillRect(x, 0, 1, 10); }
+  const tk = document.createElement('div'); tk.className = 'ticks'; tk.innerHTML = ticks.map((t) => `<span>${t}</span>`).join(''); div.appendChild(tk);
+  if (extra) { const ex = document.createElement('div'); ex.className = 'extra'; ex.innerHTML = extra; div.appendChild(ex); }
+  return div;
+}
+function drawLegends() {
+  const L = $('legend'); L.innerHTML = '';
+  if ($('lyCorr').checked && state.corrMode !== 'solid') {
+    const m = CORR_MODES[state.corrMode];
+    const extra = state.corrMode === 'exc' ? `<span><i class="sw" style="background:#d4d8de"></i>침투 없음</span>` : '';
+    L.appendChild(legendBox('보정 CAD · ' + m.title, m.stops, m.ticks, extra));
+  }
+  if ($('lyRig').checked) L.appendChild(legendBox('강체만 · 지그 침투 초과 (mm, 허용 0.1 mm 넘는 깊이)', EXC, ['0', '0.125', '0.25', '0.375', '≥0.5'], `<span><i class="sw" style="background:#d9c7a4"></i>침투 없음</span>`));
+  if ($('lyPts').checked) {
+    if (state.ptMode === 'err') L.appendChild(legendBox('측정점 · 정합 오차 |p2pl| (mm)', ERR, ['0', '0.1', '0.2', '0.3'], `<span><i class="sw" style="background:#6a3d9a"></i>대응 없음 (p2s &gt; 0.3)</span>`));
+    else if (state.ptMode === 'p2s') L.appendChild(legendBox('측정점 · 최근접 거리 p2s (mm)', SEQ, ['0', '0.25', '0.5', '0.75', '1.0'], `<span><i class="sw" style="background:#c51bdb"></i>&gt; 1 mm</span>`));
+    else {
+      const div = document.createElement('div'); div.className = 'lg';
+      div.innerHTML = '<div class="t">측정점 · 부품</div><div class="extra" style="flex-wrap:wrap">' + Object.entries(DATA.bodies).map(([b, n]) => `<span><i class="sw" style="background:${BODY_COL[b]}"></i>${n}</span>`).join('') + '</div>';
+      L.appendChild(div);
+    }
+  }
+}
+
+// ---------- markers ----------
+const tags = $('tags');
+const markerObjs = DATA.markers.map((m, i) => {
+  const el = document.createElement('div'); el.className = 'tag'; el.textContent = i + 1; el.style.background = MARK_COL[m.kind];
+  el.title = `${m.label}: ${fmt(m.value, 2)} ${m.unit}`; tags.appendChild(el);
+  el.addEventListener('click', () => flyTo(markerPos(m)));
+  return { m, el };
+});
+function markerPos(m) {
+  if (m.kind === 'point') return new THREE.Vector3(...m.pos);
+  const s = state.exag;
+  return new THREE.Vector3(m.v0[0] + s * m.d[0], m.v0[1] + s * m.d[1], m.v0[2] + s * m.d[2]).applyMatrix4(M4(m.G));
+}
+function placeMarkers() {
+  const w = renderer.domElement.clientWidth, h = renderer.domElement.clientHeight;
+  const placed = [];
+  for (const { m, el } of markerObjs) {
+    const p = markerPos(m).project(camera);
+    const vis = bodyOn[m.body] && p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05;
+    el.style.display = vis ? 'grid' : 'none';
+    if (!vis) continue;
+    let x = (p.x + 1) / 2 * w, y = (1 - p.y) / 2 * h;
+    for (let guard = 0; guard < 8 && placed.some(([a, b]) => Math.hypot(a - x, b - y) < 18); guard++) x += 20;   // 겹치면 옆으로
+    placed.push([x, y]);
+    el.style.left = `${x}px`; el.style.top = `${y}px`;
+  }
+}
+$('markerList').innerHTML = DATA.markers.map((m, i) => `<button class="mk" data-i="${i}"><span class="no" style="background:${MARK_COL[m.kind]}">${i + 1}</span>${m.label}<span class="v">${fmt(m.value, 2)} ${m.unit}</span></button>`).join('');
+const isNarrow = () => window.matchMedia('(max-width: 760px)').matches;
+document.querySelectorAll('.mk').forEach((b) => b.addEventListener('click', () => { if (isNarrow()) $('panel').classList.add('collapsed'); flyTo(markerPos(DATA.markers[+b.dataset.i])); }));
+
+// ---------- camera ----------
+const bbox = new THREE.Box3();
+parts.forEach((P) => { P.meshC.updateMatrixWorld(true); bbox.expandByObject(P.meshC); });
+const center = bbox.getCenter(new THREE.Vector3()); const size = bbox.getSize(new THREE.Vector3()).length();
+let anim = null;
+function animateTo(pos, target, up) {
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), u0 = camera.up.clone(); const start = performance.now();
+  anim = (now) => {
+    const t = Math.min(1, (now - start) / 600), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0, target, e);
+    if (up) camera.up.lerpVectors(u0, up, e).normalize();
+    if (t >= 1) anim = null;
+  };
+}
+const radius = size / 2;
+function fitDist() {
+  const vf = THREE.MathUtils.degToRad(camera.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  return radius / Math.sin(Math.min(vf, hf) / 2) * 1.05;
+}
+function setView(v, instant = false) {
+  const d = fitDist();
+  const cfg = { top: [new THREE.Vector3(0, d, 0.001), new THREE.Vector3(0, 0, -1)], front: [new THREE.Vector3(0, d * 0.35, d), new THREE.Vector3(0, 1, 0)],
+    side: [new THREE.Vector3(d, d * 0.35, 0), new THREE.Vector3(0, 1, 0)], iso: [new THREE.Vector3(d * 0.6, d * 0.7, d * 0.6), new THREE.Vector3(0, 1, 0)] }[v];
+  const dir = cfg[0].clone().normalize().multiplyScalar(d);
+  if (instant) { camera.position.copy(center).add(dir); controls.target.copy(center); camera.up.copy(cfg[1]); return; }
+  animateTo(center.clone().add(dir), center.clone(), cfg[1]);
+}
+function flyTo(p) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  animateTo(p.clone().add(dir.multiplyScalar(28)), p.clone(), null);
+}
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+$('resetView').addEventListener('click', () => setView('iso'));
+
+// ---------- picking ----------
+const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.25;
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 4) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
+  ray.params.Points.threshold = Math.max(0.05, parseFloat($('ptSize').value) / 2);
+  const targets = [];
+  if (groups.pts.visible) targets.push(groups.pts);
+  if (groups.corr.visible) parts.forEach((P) => P.meshC.visible && targets.push(P.meshC));
+  if (groups.rig.visible) parts.forEach((P) => P.meshR.visible && targets.push(P.meshR));
+  if (groups.nom.visible && $('nomStyle').value !== 'wire') parts.forEach((P) => P.meshN.visible && targets.push(P.meshN));
+  const hits = ray.intersectObjects(targets, false);
+  let hit = hits[0];
+  if (hit && hit.object === groups.pts) {   // 앞쪽 깊이 군(첫 hit + 0.5 mm) 안에서 ray 에 가장 가까운 점
+    const near = hits.filter((h) => h.object === groups.pts && h.distance < hits[0].distance + 0.5);
+    hit = near.reduce((a, b) => (b.distanceToRay < a.distanceToRay ? b : a), near[0]);
+  }
+  showPick(hit);
+});
+function showPick(hit) {
+  const box = $('pick');
+  if (!hit) { box.style.display = 'none'; return; }
+  let html = '';
+  if (hit.object === groups.pts) {
+    const k = ptMap[hit.index];
+    html = `<div class="t">측정점 · ${DATA.bodies[ptBody[k]]}</div><dl>
+      <dt>p2pl (부호, mm)</dt><dd>${fmt(ptP2pl[k])}</dd><dt>p2s 최근접 거리 (mm)</dt><dd>${fmt(ptP2s[k])}</dd>
+      <dt>대응점 (≤ 0.3 mm)</dt><dd>${ptP2s[k] <= meta.tau ? '예' : '아니오'}</dd><dt>본딩 윤곽</dt><dd>${ptRim[k] ? '예' : '아니오'}</dd></dl>`;
+  } else {
+    const { part: P, layer } = hit.object.userData;
+    const local = hit.point.clone().applyMatrix4(layer === 'nom' ? new THREE.Matrix4() : P.Ginv);
+    const pos = layer === 'corr' ? P.posC : P.V0;
+    let best = -1, bd = Infinity;
+    for (const v of [hit.face.a, hit.face.b, hit.face.c]) { const dd = (pos[3 * v] - local.x) ** 2 + (pos[3 * v + 1] - local.y) ** 2 + (pos[3 * v + 2] - local.z) ** 2; if (dd < bd) { bd = dd; best = v; } }
+    const k = best, dn = Math.hypot(P.D[3 * k], P.D[3 * k + 1], P.D[3 * k + 2]);
+    const name = { corr: '보정 CAD', nom: '기존 CAD (설계 위치)', rig: '강체만' }[layer];
+    html = `<div class="t">${name} · ${DATA.bodies[P.body]}</div><dl>
+      <dt>휨 변위 |d|</dt><dd>${fmt(dn)} mm</dd><dt>기존 대비 총 이동</dt><dd>${fmt(P.shift[k])} mm</dd>
+      <dt>국소 변형률</dt><dd>${fmt(P.strain[k] * 100, 2)} %</dd>
+      <dt>침투 초과 (보정 후)</dt><dd>${fmt(P.exc[k])} mm</dd><dt>침투 초과 (강체만)</dt><dd>${fmt(P.excR[k])} mm</dd></dl>
+      <div class="hint" style="margin-top:4px">${P.name} · 표시 메쉬의 최근접 꼭짓점 값</div>`;
+  }
+  box.innerHTML = html; box.style.display = 'block';
+}
+
+// ---------- panel: text & tables ----------
+const bodyNames = DATA.bodies;
+$('title').textContent = meta.title || '정합 결과 3D';
+document.title = meta.tab_title || '정합 결과 3D';
+$('subtitle').textContent = `${meta.exp} · 시리즈 ${meta.series} (기존 PCD${meta.pcd_filter ? ', 적합은 ' + meta.pcd_filter + ' 필터' : ''}) · ${meta.timestamp}`;
+const pb = DATA.tables.per_body;
+const failed = Object.entries(pb).filter(([, v]) => !v.shape_ok).map(([k]) => k);
+const reportOnly = meta.mode === 'monotone';   // 사용자 지시: 실제 휨은 일어남, 지그를 파고들지만 않으면 됨 → 형상 지표는 참고
+{
+  const b = $('banner'); b.hidden = false;
+  if (reportOnly) {
+    const np = Object.values(pb).map((v) => (v.new_pen ? v.new_pen.max : 0));
+    const npMax = Math.max(...np);
+    b.style.background = 'var(--ok-soft)'; b.style.color = 'var(--ok)';
+    b.innerHTML = `<b>휨이 지그를 더 파고든 곳: 없음</b> (전 부품, 최대 ${fmt(npMax, 3)} mm)<br>남은 지그 속 부분은 강체 정합 단계에서 생긴 것.` +
+      (failed.length ? `<br><span style="color:var(--muted)">참고: 변형률 p99 1 % 초과 — ${failed.map((n) => `${n} ${fmt(pb[n].shape.strain_p99 * 100, 2)} %`).join(', ')} (판정 기준 아님)</span>` : '');
+  } else if (failed.length) {
+    b.innerHTML = `<b>형상 검사 실패: ${failed.join(' · ')}</b><br>변형률 한계 1 %·변위 3 mm·뒤집힘 0 을 넘는 휨 — 물리적으로 불가능한 형상이라 이 결과는 채택하지 않음. 원인 확인용 시각화.`;
+  } else {
+    b.style.background = 'var(--ok-soft)'; b.style.color = 'var(--ok)';
+    b.innerHTML = `<b>형상 검사 통과 (전 부품)</b>`;
+  }
+}
+$('bodyList').innerHTML = Object.entries(bodyNames).map(([b, n]) => `<label class="row"><input type="checkbox" data-body="${b}" checked><span class="sw" style="background:${BODY_COL[b]}"></span>${n}${pb[n] && !pb[n].shape_ok && !reportOnly ? ' <span class="hint" style="color:var(--warn)">✕</span>' : ''}</label>`).join('');
+document.querySelectorAll('[data-body]').forEach((c) => c.addEventListener('change', () => { bodyOn[c.dataset.body] = c.checked; applyVisibility(); buildPoints(); applyExag(); }));
+
+const SETS_ = [['product_all', '제품 전체'], ['product_val', '제품 val'], ['rim_all', '윤곽 전체'], ['rim_val', '윤곽 val']];
+let th = '<tr><th>방법 / 집합</th><th>RMSE</th><th>비율</th><th>RMS(전체)</th><th>최대</th></tr>';
+for (const M of DATA.tables.methods) {
+  th += `<tr><td colspan="5" style="font-weight:650;padding-top:6px">${M.name}</td></tr>`;
+  for (const [k, lab] of SETS_) { const v = M.m[k]; th += `<tr class="${M.exp === meta.exp ? 'hl' : ''}"><td>${lab}</td><td>${fmt(v.rmse, 4)}</td><td>${fmt(v.ratio, 3)}</td><td>${fmt(v.rms_all, 4)}</td><td>${fmt(v.max, 2)}</td></tr>`; }
+}
+$('tblMethods').innerHTML = th;
+let tb = '<tr><th>부품</th><th>RMSE</th><th>비율</th><th>최대</th><th>침투 강체→휨 (mm)</th><th>휨이 더 넣음</th><th>변형률 p99</th><th>최대 변위</th><th>뒤집힘</th><th>형상</th></tr>';
+for (const [n, v] of Object.entries(pb)) {
+  tb += `<tr><td>${n}</td><td>${fmt(v.metrics.rmse, 4)}</td><td>${fmt(v.metrics.ratio, 3)}</td><td>${fmt(v.metrics.max, 2)}</td>
+    <td>${fmt(DATA.tables.check[n].max_exc_rigid, 2)} → ${fmt(DATA.tables.check[n].max_exc_after, 2)}</td>
+    <td>${v.new_pen ? fmt(v.new_pen.max, 2) : '–'}</td>
+    <td class="${v.shape.strain_p99 > meta.strain_limit && !reportOnly ? 'bad' : ''}">${fmt(v.shape.strain_p99 * 100, 1)} %</td>
+    <td class="${v.shape.max_disp > meta.max_disp_limit ? 'bad' : ''}">${fmt(v.shape.max_disp, 2)}</td>
+    <td class="${v.shape.flipped > 0 ? 'bad' : ''}">${v.shape.flipped}</td><td class="${v.shape_ok ? 'good' : (reportOnly ? '' : 'bad')}">${v.shape_ok ? '통과' : (reportOnly ? '참고 &gt;1 %' : '실패')}</td></tr>`;
+}
+$('tblBodies').innerHTML = tb;
+$('limitsHint').textContent = `침투 = 휜 지그 기준 허용 ${meta.tol} mm 를 넘는 깊이(최대). 휨이 더 넣음 = 휨이 강체 직후보다 지그 쪽으로 더 넣은 깊이. 형상 지표${reportOnly ? "(참고)" : " 한계"}: 변형률 p99 ≤ ${meta.strain_limit * 100} %, 최대 변위 ≤ ${meta.max_disp_limit} mm, 뒤집힌 삼각형 0. 적합 시간 합 ${fmt(meta.fit_time_s, 0)} s.`;
+const simp = Object.entries(meta.simplification).map(([k, v]) => `${k} ${fmt(v.median_abs_diff, 3)}/${fmt(v.p95_abs_diff, 3)}`).join(', ');
+$('metaInfo').innerHTML = `좌표: 지그 기준 CAD 좌표계 W (Y 위, mm). 보정 CAD = G·(v + d), G = T_jig·T_WC⁻¹ (본딩 경로 A안 변환과 같음). 기존 CAD = 설계 위치.<br>
+  측정점 ${meta.n_points.toLocaleString()}개 (원본 PCD, 지표 표와 같은 정의). 표시 메쉬는 단순화본 — 측정점 거리 차 중앙/95 % (mm): ${simp}.<br>
+  침투·변형률·변위는 원본 해상도에서 계산 후 표시 꼭짓점으로 옮김. 점 클릭 = 값 보기.`;
+
+// ---------- controls wiring ----------
+['lyCorr', 'lyNom', 'lyRig', 'lyPts', 'lyPen', 'lyFlip', 'lyJig', 'lyJigPts', 'lyMag'].forEach((id) => $(id).addEventListener('change', () => { applyVisibility(); drawLegends(); }));
+$('corrMode').addEventListener('change', (e) => { state.corrMode = e.target.value; colorCorr(); });
+$('ptMode').addEventListener('change', (e) => { state.ptMode = e.target.value; buildPoints(); });
+$('ptRim').addEventListener('change', (e) => { state.rimOnly = e.target.checked; buildPoints(); });
+$('ptBad').addEventListener('change', (e) => { state.badOnly = e.target.checked; buildPoints(); });
+$('ptSize').addEventListener('input', (e) => { ptMat.size = worldPointSize(parseFloat(e.target.value)); $('ptSizeV').textContent = `${e.target.value} mm`; });
+$('exag').addEventListener('input', (e) => { state.exag = parseFloat(e.target.value); $('exagV').textContent = `×${state.exag}`; applyExag(); });
+$('nomStyle').addEventListener('change', setNomStyle);
+$('jigMode').addEventListener('change', setJig);
+$('jigOp').addEventListener('input', setJig);
+$('togglePanel').addEventListener('click', () => $('panel').classList.toggle('collapsed'));
+
+function resize() {
+  const w = view.clientWidth, h = view.clientHeight;
+  renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
+  camera.aspect = w / Math.max(h, 1); camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(view);
+resize();
+setView('iso', true);
+colorCorr(); applyExag(); buildPoints(); setJig(); setNomStyle();
+$('status').remove();
+renderer.setAnimationLoop((now) => {
+  if (anim) anim(now);
+  controls.update();
+  headLight.position.copy(camera.position);
+  renderer.render(scene, camera);
+  placeMarkers();
+});
+window.__viewer = { parts, groups, state, camera, controls, DATA };
+</script>
+<script>
+  window.addEventListener('error', (e) => { const s = document.getElementById('status'); if (s) s.textContent = '3D 로딩 실패: ' + (e.message || '') + ' (인터넷 연결 필요: three.js CDN)'; });
+</script>
+</body>
+</html>

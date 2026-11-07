@@ -1,0 +1,65 @@
+preview_path:
+  ros__parameters:
+    id: all
+    id_real: '1'
+    csv_file: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1019/part1_path.csv
+    start_pose_file: ''
+    label_path_dir: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/part1_path
+    output_dir: captures/path_preview_part1
+    reference_dir: src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/fin_json
+    csv_x_axis: +x
+    csv_z_axis: +z
+    csv_to_base_yaw_deg: 90.0
+    csv_coordinate_mode: base_link_absolute
+    required_tool_link: dispenser_tcp
+    check_moveit: true
+    step_between_labels: false
+    max_step_m: 0.0001
+    max_joint_step_rad: 0.05
+    scale: 0.05
+    target_tcp_speed_mm_s: 3.3
+    default_approach_speed_m_s: 0.1
+    default_retreat_speed_m_s: 0.08
+    tcp_acceleration_mm_s2: 0.4
+    planned_tcp_speed_tolerance_mm_s: 0.02
+    use_lead_segments: false
+    lead_distance_factor: 1.1
+    max_process_duration_sec: 300.0
+    service_timeout_sec: 30.0
+    use_sim_time: false
+    joint_corridor_enabled: true
+    joint_corridor_apply_to_approach: true
+    joint_corridor_names:
+    - j1
+    - j2
+    - j3
+    joint_corridor_min_rad:
+    - 0.95794
+    - -1.500131
+    - 1.300652
+    joint_corridor_max_rad:
+    - 1.620655
+    - -0.903241
+    - 2.165689
+    orientation_mode: surface_normal
+    preferred_direction_base:
+    - 0.0
+    - 0.0
+    - -1.0
+    target_max_tilt_deg: 1.0
+    max_tilt_deg: 2.0
+    cone_soft_transition_deg: 0.5
+    max_surface_normal_deviation_deg: 80.0
+    tangent_smoothing_window: 151
+    normal_smoothing_window: 151
+    roll_reference_mode: base_vector
+    roll_reference_base:
+    - 0.0
+    - -1.0
+    - 0.0
+    roll_offset_deg: 0.0
+    max_orientation_step_deg: 65.0
+    start_orientation: surface_normal
+    start_blend_distance_m: 0.02
+    path_offset_m: 0.0
+    offset_direction: base_z

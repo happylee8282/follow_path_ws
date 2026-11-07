@@ -1,0 +1,18 @@
+[Unit]
+Description=AIglass 로봇·카메라·본딩 대시보드 (tmux 세션 aiglass, jet 권한) — 데스크톱 로그인 없이 부팅 때
+# 2026-11-06: 작업자는 operator 계정으로 대시보드 화면만 쓰고 코드는 jet 에만 (~/aiglass_ws/security/README.md)
+Wants=network-online.target
+After=network-online.target local-fs.target dispense.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+User=jet
+Group=jet
+Environment=HOME=/home/jet USER=jet LOGNAME=jet LANG=ko_KR.UTF-8
+WorkingDirectory=/home/jet
+# 인자 없이 = tmux 세션 aiglass 에 robot·camera·bonding 창 (이미 있으면 그대로). jet 이 로그인할 때의 GNOME 자동 시작도 같은 것을 부르지만 세션이 있으면 아무것도 안 한다
+ExecStart=/home/jet/aiglass_ws/autostart.sh
+
+[Install]
+WantedBy=multi-user.target

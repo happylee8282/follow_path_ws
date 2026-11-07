@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fairino5_v6_robot">
+  <xacro:arg name="initial_positions_file" default="initial_positions.yaml"/>
+  <xacro:arg name="use_mock_hardware" default="true"/>
+  <xacro:arg name="read_only" default="true"/>
+  <xacro:arg name="controller_ip" default="192.168.58.2"/>
+  <xacro:arg name="fallback_to_initial_positions" default="false"/>
+  <xacro:include filename="$(find fairino_description)/urdf/fairino5_v6.urdf"/>
+  <xacro:include filename="fairino5_v6_robot.ros2_control.xacro"/>
+  <xacro:fairino5_v6_robot_ros2_control
+      name="Fairino5System"
+      initial_positions_file="$(arg initial_positions_file)"
+      use_mock_hardware="$(arg use_mock_hardware)"
+      read_only="$(arg read_only)"
+      controller_ip="$(arg controller_ip)"
+      fallback_to_initial_positions="$(arg fallback_to_initial_positions)"/>
+</robot>

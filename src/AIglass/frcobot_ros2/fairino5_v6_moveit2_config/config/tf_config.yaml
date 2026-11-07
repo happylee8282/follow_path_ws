@@ -1,0 +1,16 @@
+# tf_connect.py reads the fixed camera transforms from this FR5 cell URDF.
+# It publishes base_link -> camera_mount_link and
+# base_link -> zivid_link -> zivid_optical_frame on /tf_static.
+# The URDF places the mount link frame at base_link (its visual geometry is offset).
+# The optical frame is an identity placeholder until camera calibration is applied.
+tf_connect:
+  ros__parameters:
+    urdf_package: fairino5_v6_moveit2_config
+    urdf_file: urdf/fr5_bonding_cell.urdf
+    base_frame: base_link
+    mount_frame: camera_mount_link
+    mount_joint: base_to_camera_mount
+    camera_frame: zivid_link
+    camera_joint: base_to_zivid
+    optical_frame: zivid_optical_frame
+    optical_joint: zivid_to_optical
