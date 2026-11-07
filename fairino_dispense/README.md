@@ -94,3 +94,9 @@ sudo /home/jet/aiglass_ws/src/fairino_dispense/system/install.sh
 ```
 
 로그: `journalctl -u dispense.service -f`
+
+## 경로 실행기와의 데이터 흐름
+
+[dispense_node.py](fairino_dispense/dispense_node.py)는 토출 요청·최근 true 수신 시간·로봇 인터록·마지막 전송 상태를 관리한다. 실행기는 도포 구간에서 `dispense/cmd=true`를 반복 발행하고 구간 종료 시 false를 보낸다. 노드는 연결 확인 후 XML-RPC `SetDO`로 출력을 요청하고, 성공한 전송 상태와 인터록 상태를 구분해 발행한다. `dispense/state`는 마지막 정상 전송을 뜻하며 실제 토출 유량의 측정값은 아니다.
+
+입력 기본값과 시작 절차는 [설정](config/dispense.yaml), [런치](launch/dispense.launch.py)에 있다. 움직임·토출 구간의 상위 제어는 [MoveIt 실행 패키지](../frcobot_ros2/fairino5_v6_moveit2_config/README.md)에 있다.

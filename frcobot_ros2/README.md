@@ -26,3 +26,14 @@ RViz 없이 관절/EE 목표를 보내는 노드도 포함합니다.
 
 자세한 사용법 및 검증 제한은 [작업공간 README](../../README.md),
 삭제 이유는 [삭제 기록](../../docs/DELETIONS.md)을 참고하세요.
+
+## 패키지별 기술 문서
+
+| 패키지 | 입력 | 처리·출력 |
+| --- | --- | --- |
+| [fairino_description](fairino_description/README.md) | URDF 및 STL, 관절 상태 | FR5·공구 기하와 링크 좌표 |
+| [fairino_msgs](fairino_msgs/README.md) | 로봇 상태와 원격 명령 | 드라이버와 클라이언트 간 ROS 메시지·서비스 |
+| [fairino_hardware_v3_9_7](fairino_hardware_v3_9_7/README.md) | 관절 목표와 로봇 상태 | ros2_control ↔ FR5 ServoJ·피드백 |
+| [fairino5_v6_moveit2_config](fairino5_v6_moveit2_config/README.md) | CSV, label 설정, 모델, 초기 자세 | 미리보기, 검증, 관절 궤적 실행, 기록 |
+
+공정 데이터 흐름은 CSV → MoveIt IK·Cartesian 경로 → FollowJointTrajectory → ros2_control → FR5 SDK다. 토출 출력은 [fairino_dispense](../fairino_dispense/README.md)가 담당한다.

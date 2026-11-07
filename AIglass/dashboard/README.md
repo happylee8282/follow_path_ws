@@ -210,3 +210,16 @@ dashboard/
 - 리포트(.md)는 브라우저의 다운로드 폴더에 저장돼요.
 - 글꼴은 인터넷이 되면 IBM Plex Sans KR, 안 되면 시스템 글꼴(Noto Sans CJK 등)을 써요.
 - 정합 모드 이름: **Origin**(정합 없음 · CAD 경로 그대로) · **Swift**(빠른 정합 · 경로당 약 10초) · **Precise**(정밀 정합 · 스캔당 처음 약 3분). 정밀도가 높을수록 경로가 실제 부품에 더 정확히 맞지만, 정합에 시간이 더 걸려요. 설정 파일·기록의 값은 그대로 `none` · `ag` · `c8`.
+
+## 구성별 입력·출력
+
+| 구성 | 입력 | 처리와 출력 |
+| --- | --- | --- |
+| [serve.py](serve.py) | 브라우저 요청 및 서버 설정 | 정적 화면과 작업 API를 제공하고 실행 모드에 맞춰 백엔드를 구성 |
+| [ctl.py](ctl.py), [engine.py](engine.py) | 촬영·경로 보정·승인 요청 | 단계별 작업 상태와 결과를 연결 |
+| [live.py](live.py), [events.py](events.py) | 상태·작업 이벤트 | 브라우저가 표시하는 갱신 데이터 |
+| [logbook.py](logbook.py), [export.py](export.py) | 기록된 실행 자료 | 이력 조회와 내보내기 |
+
+운영 화면의 입력은 경로·촬영 선택과 ROS/FR5 상태이며, 출력은 진행 상태, 비교 자료, 작업 기록이다. 수치 정합은 [error_compensator](../error_compensator/README.md)와 [sg_fast](../sg_fast/README.md)에 있다.
+
+장비 조작 없이 화면을 확인할 때는 이 폴더에서 `python3 -s -u serve.py --port 8090 --passive`를 실행한다. 시연 데이터 모드는 `--no-live`다.

@@ -94,3 +94,7 @@ sudo /home/jet/aiglass_ws/src/fairino_dispense/system/install.sh
 ```
 
 로그: `journalctl -u dispense.service -f`
+
+## AIglass 내부 사본과 공정 흐름
+
+이 디렉터리는 AIglass 공정 자료에 포함된 ROS 패키지 사본이다. 경로 실행기가 도포 구간에서 Boolean 명령을 보내면 디스펜서 노드가 FR5 제어박스 DO를 제어한다. 로봇 E-stop 상태, 명령 타임아웃, 연결 상태를 함께 보고 OFF 및 차단 상태를 관리한다. 실제 빌드 대상으로는 [최상위 패키지와 인터페이스 설명](../../fairino_dispense/README.md)을 참조한다.

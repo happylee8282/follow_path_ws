@@ -430,3 +430,12 @@ ros2 run fairino5_v6_moveit2_config initial_pose_move --plan-only
 2. 실제 실행 전에는 같은 `result.json`으로 `check_only:=true`를 먼저 통과시킨다.
 3. 실제 실행은 `result.json`으로 선택한다. `execution_trajectory.json`만 단독으로 선택하지 않는다.
 4. 전체 최신 결과만 실행할 때는 인자 없이 `execute_path.launch.py`를 실행하고, 부분 실행 결과는 항상 `preview_result:=.../result.json`으로 지정한다.
+
+## 구현과 데이터 형식
+
+1. [path_preview_data.py](scripts/path_preview_data.py)와 [label_path_config.py](scripts/label_path_config.py)가 경로 행과 label별 설정을 읽는다. 작업 좌표계 및 mm 값을 ROS Pose의 m 단위와 자세로 바꿀 때 [path_preview_orientation.py](scripts/path_preview_orientation.py)의 자세 구성을 사용한다.
+2. [preview_path.py](scripts/preview_path.py)는 시작 포즈의 `/compute_ik`와 `/compute_cartesian_path`를 호출한다. [kinematics.yaml](config/kinematics.yaml)은 KDL IK 플러그인을 지정한다. 경로 충족 여부, 충돌 및 노즐 기울기를 검토하고 관절 궤적과 작업 구간 정보를 실행 묶음에 저장한다.
+3. [execute_path.py](scripts/execute_path.py)는 실행 묶음과 현재 로봇 상태를 대조하고, 도포 구간을 나눠 `FollowJointTrajectory` action을 실행한다. 설정에 따라 토출 명령과 로봇 피드백을 기록한다. `check_only` 단계에서는 실행 전 검증 결과를 확인한다.
+4. 반복 실험은 [repeat_path.py](scripts/repeat_path.py)와 [path_repeatability.py](scripts/path_repeatability.py)의 반복 및 궤적 분석 흐름을 참조한다.
+
+입력은 경로 CSV, label YAML, 초기 관절·TCP/TF·장애물 설정이다. 출력은 RViz 미리보기, 관절 궤적 묶음, 검증 결과와 실기 실행 기록이다. 실기 명령 전에는 기존 문서의 `mode:=read_only` 및 `check_only:=true` 절차를 사용한다.

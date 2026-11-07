@@ -563,3 +563,12 @@ python3 make_dash.py ../pcd/BONDING_FIXING_JIG_ASM_mesh_0.05mm.pcd assign_jig005
 - 브라우저는 `DecompressionStream`을 지원해야 합니다 (Chrome/Edge 80+, Firefox 113+, Safari 16.4+).
 - 지그 조립체의 포인트 클라우드는 **스캔이 아니라 STP 메시에서 합성**한 것입니다. 실물 편차 검증 용도로는 쓸 수 없고,
   면 선택·경로 생성·면적 계산 용도로만 쓰세요. 실측 PCD 가 생기면 `assign.py brep_mesh_jig_lin025.npz <스캔.pcd> assign_jig005.npz` 로 바꿔 끼우면 됩니다.
+
+## 구현과 입력·출력 요약
+
+1. STEP B-rep의 면을 삼각형으로 분할하고 CAD 면 ID를 샘플 점과 연결한다. [STEP → PCD 절차](README_STP_PCD.md)에 샘플링과 대시보드 재생성 방법이 있다.
+2. 브라우저에서 선택한 면을 작업 그룹으로 묶고, [template.html](work/template.html)에서 외곽 오프셋, 중심선 등 선택한 방식으로 경로를 계산한다. 좁은 랜드는 사용 가능한 폭에 맞춰 경로가 가운데로 가도록 하고, 옆면 모드에서는 윗모서리 아래의 도포선을 연결한다.
+3. 급한 곡률·짧은 꼬리를 정리하고 작업 순서와 접근·후퇴를 구성한다. 니들의 직경과 법선을 기준으로 주변 형상과 간섭하는 구간은 이동 또는 기울임을 검토하고, 남은 간섭은 검사 결과에 반영한다.
+4. CSV 행은 `seq,label,type,x,y,z,nx,ny,nz,s_mm,speed_mm_s,dispense`다. `type`은 접근, 도포 시작, 본 경로, 도포 끝, 후퇴를 구분한다. 좌표와 프레임은 헤더의 설정과 함께 보관한다. 좌표·길이는 mm 계열, 속도는 mm/s다.
+
+현장 조정은 [recenter_on_land.py](work/recenter_on_land.py)의 랜드 중심 재배치와 [field_adjust.py](work/field_adjust.py)의 규칙 기반 후처리 단계로 구분한다. 내보낸 CSV와 실측 PCD는 [오차 보정](../error_compensator/README.md)에서 사용한다.
