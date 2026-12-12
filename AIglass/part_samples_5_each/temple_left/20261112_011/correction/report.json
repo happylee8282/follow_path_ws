@@ -1,0 +1,281 @@
+{
+ "created": "2026-11-12 15:33:17",
+ "scan": "/media/jet/data/AIglass_dashboard/scans/20261112_011.pcd",
+ "path": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1103/path4.csv",
+ "cad": "/home/jet/aiglass_ws/src/AIglass/path_generator/pcd/BONDING_FIXING_JIG_1015_mesh_0.1mm_no_magnet.pcd",
+ "out_csv": "/media/jet/data/AIglass_dashboard/out/20261112_011__bonding_path1103-path4__precise/path4_corrected.csv",
+ "failed": [],
+ "fitness": 0.9589961723769458,
+ "frame": {
+  "kind": "robot_base",
+  "R": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "t": [
+   -640.0,
+   0.0,
+   10.0
+  ]
+ },
+ "jig": {
+  "scale": 1.003999226890054,
+  "rotation_deg": 179.6807221565275,
+  "T_scan_to_jig": [
+   [
+    1.0023025258836389,
+    -0.005873641260381004,
+    0.05804820877231932,
+    -4.6927801573445
+   ],
+   [
+    -0.005549944198636341,
+    -1.0039673775628768,
+    -0.005757647500527169,
+    -4.759148288269982
+   ],
+   [
+    0.05808005098760419,
+    0.005427036363650122,
+    -1.002303198912205,
+    468.2507775381447
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_known": true,
+  "coarse": {
+   "plane_inlier_ratio": 0.6667932553547015,
+   "plate_top_mm": 10.0,
+   "inplane_deg": 167.75,
+   "corr": 0.835289121757278,
+   "peak_ratio": 1.4537922258159013
+  },
+  "plate_rms_mm": 0.12055807143683774,
+  "all_rms_mm": 0.14418318244692477
+ },
+ "plate_flatness": {
+  "points": 844293,
+  "pv_mm": 0.4207810716111465,
+  "max_mm": 0.12941374084727014,
+  "min_mm": -0.29136733076387633,
+  "resid_sigma_mm": 0.09705411855779107
+ },
+ "dome_at_path_mm": [
+  -0.08426034209222366,
+  0.0808490525161797
+ ],
+ "zones": [
+  {
+   "name": "JIG",
+   "status": "reference",
+   "n": 0,
+   "path_points": 16,
+   "dome_at_path_mm": -0.0812175644453009
+  },
+  {
+   "name": "AG_COVER_REAR",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_LEFT",
+   "status": "ok",
+   "n": 54923,
+   "rms_mm": 0.130122110942349,
+   "rot_deg": 0.6025070853166669,
+   "shift_mm": [
+    -0.02184119219015912,
+    -0.294449605158718,
+    0.27065702330076746
+   ],
+   "center": [
+    -48.7730807513584,
+    -12.086385622131626,
+    30.588863495169385
+   ],
+   "max_disp_mm": 0.6951237378492003,
+   "n_free": 0,
+   "T_cad_to_actual": [
+    [
+     0.9999453683739347,
+     -0.000907919776531761,
+     0.010413258337217549,
+     -0.3540089512500225
+    ],
+    [
+     0.0008959716159843526,
+     0.9999989350572924,
+     0.0011520065730236389,
+     -0.2860017522973746
+    ],
+    [
+     -0.010414293177244367,
+     -0.0011426136531315022,
+     0.999945116959754,
+     -0.24941139820386768
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "inplane": "free",
+   "note": "",
+   "path_points": 1007,
+   "dome_at_path_mm": 0.03523237765571532
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_RIGHT",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_L",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_R",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  }
+ ],
+ "path_summary": {
+  "points": 1023,
+  "labels": 3,
+  "classes": {
+   "ok": 722,
+   "local": 0,
+   "over": 0,
+   "mismatch": 293,
+   "no_scan": 8
+  },
+  "rigid_mean_mm": 0.4143430600929052,
+  "rigid_max_mm": 0.6979945539378434,
+  "h_min_mm": -0.08254774209597465,
+  "h_max_mm": 0.07078939979290631,
+  "move_max_mm": 0.6818985928457053,
+  "local": true,
+  "local_mode": "bend",
+  "inplane": "lock",
+  "cad_surface": "points",
+  "radius_mm": 1.0,
+  "tol_mm": 0.1,
+  "limit_mm": 1.0,
+  "smooth_mm": 1.5,
+  "field_radius_mm": 8.0,
+  "field_filled": 0,
+  "field_trust_median": null,
+  "bend": {
+   "AG_TEMPLE_LOWER_LEFT": {
+    "n": 54958,
+    "rms_before": 0.1972247094969763,
+    "rms_after": 0.18841597557554265,
+    "max_mm": 0.09109260477095832,
+    "spacing": 15.0,
+    "smooth": 10.0,
+    "comps": "z"
+   }
+  },
+  "bend_dz_min_mm": -0.08673253229503564,
+  "bend_dz_max_mm": 0.07113469425629618
+ },
+ "labels": [
+  {
+   "label": 2,
+   "zone": "AG_TEMPLE_LOWER_LEFT",
+   "points": 487,
+   "length_before_mm": 147.89848484852524,
+   "length_after_mm": 148.08620852131824,
+   "rigid_mean_mm": 0.45304690169901496,
+   "rigid_max_mm": 0.6979945539378434,
+   "h_min_mm": -0.04608111283060239,
+   "h_max_mm": 0.07078939979290631,
+   "h_raw_median_mm": 0.024504807243501,
+   "mismatch_dz_mm": -1.1423980112109922,
+   "field_filled": 0,
+   "move_max_mm": 0.6818985928457053,
+   "ok": 482,
+   "local": 0,
+   "over": 0,
+   "mismatch": 3,
+   "no_scan": 2
+  },
+  {
+   "label": 3,
+   "zone": "AG_TEMPLE_LOWER_LEFT",
+   "points": 489,
+   "length_before_mm": 150.07987592950792,
+   "length_after_mm": 150.39293562355002,
+   "rigid_mean_mm": 0.38169028781077,
+   "rigid_max_mm": 0.6658875497254695,
+   "h_min_mm": -0.08254774209597465,
+   "h_max_mm": 0.0,
+   "h_raw_median_mm": -0.07956514095672172,
+   "mismatch_dz_mm": -1.17785783836012,
+   "field_filled": 0,
+   "move_max_mm": 0.623582409959488,
+   "ok": 195,
+   "local": 0,
+   "over": 0,
+   "mismatch": 288,
+   "no_scan": 6
+  },
+  {
+   "label": 4,
+   "zone": "AG_TEMPLE_LOWER_LEFT",
+   "points": 47,
+   "length_before_mm": 13.686410000000002,
+   "length_after_mm": 13.687528093790702,
+   "rigid_mean_mm": 0.35303316187564304,
+   "rigid_max_mm": 0.39228556849848417,
+   "h_min_mm": -0.03679650528974321,
+   "h_max_mm": 0.044467986540003224,
+   "h_raw_median_mm": -0.004926789513264224,
+   "mismatch_dz_mm": -1.7925764040230467,
+   "field_filled": 0,
+   "move_max_mm": 0.42005286815786386,
+   "ok": 45,
+   "local": 0,
+   "over": 0,
+   "mismatch": 2,
+   "no_scan": 0
+  }
+ ],
+ "warnings": [
+  "니들 축 위에 실측은 있는데 CAD 면 높이와 맞지 않는 점 293 개 (경로 [2, 3, 4], 실측이 경로점보다 중앙 -1.18 mm · 100% 가 아래) — 그 자리 실물 형상이 CAD 와 다르다(랜드가 안 보이고 아래 면이 보임, 들뜸·이물 등). 이웃 측정이 없으면 강체 보정만. 실물 확인",
+  "니들 축 위에 실측이 없는 점 8 개 (경로 [2, 3]) — 카메라 그늘·가림. 그 점은 부품 강체 보정만 (이웃 측정이 가까우면 이어 받음)",
+  "지그 판이 실측에서 P-V 0.42mm 휘어 보인다(판은 평평 → 카메라 깊이 왜곡). 경로 위치에서 돔 값 -0.08 ~ +0.08 mm — 부품별 정합이 부품마다 평균 높이·기울기는 흡수하지만 남은 휨은 국소 높이에 섞인다"
+ ],
+ "robot_check": {
+  "ok": true,
+  "points": 1029,
+  "labels": 3
+ },
+ "nn": "GPU (Warp 1.18.0, Orin)",
+ "time_s": 14.253557682037354
+}

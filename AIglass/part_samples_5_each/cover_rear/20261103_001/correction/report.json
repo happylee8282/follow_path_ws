@@ -1,0 +1,459 @@
+{
+ "created": "2026-11-03 11:56:59",
+ "scan": "/media/jet/새 볼륨/AIglass_dashboard/scans/20261103_001.pcd",
+ "path": "/home/jet/aiglass_ws/src/frcobot_ros2/fairino5_v6_moveit2_config/path_div/bonding_path1030/path1.csv",
+ "cad": "/home/jet/unicon/src/AIglass/path_generator/pcd/BONDING_FIXING_JIG_1015_mesh_0.1mm_no_magnet.pcd",
+ "out_csv": "/media/jet/새 볼륨/AIglass_dashboard/out/20261103_001__bonding_path1030-path1__bend__c8/path1_corrected.csv",
+ "failed": [],
+ "fitness": 0.9706251188230305,
+ "frame": {
+  "kind": "robot_base",
+  "R": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "t": [
+   -640.0,
+   0.0,
+   10.0
+  ]
+ },
+ "jig": {
+  "scale": 1.0040911803841512,
+  "rotation_deg": 179.68754177451547,
+  "T_scan_to_jig": [
+   [
+    1.0024486184640318,
+    -0.006174916177579449,
+    0.0570765825428458,
+    -4.745939837279625
+   ],
+   [
+    -0.005863435600740978,
+    -1.0040581933329467,
+    -0.00564473641289832,
+    -4.761289185398695
+   ],
+   [
+    0.057109421180100546,
+    0.005302201091554474,
+    -1.0024517440760294,
+    468.2889861210497
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_known": true,
+  "coarse": {
+   "plane_inlier_ratio": 0.6689660640659689,
+   "plate_top_mm": 10.0,
+   "inplane_deg": 168.0,
+   "corr": 0.9432062300452596,
+   "peak_ratio": 1.4242280667549614
+  },
+  "plate_rms_mm": 0.12530380122007956,
+  "all_rms_mm": 0.15083098230259254
+ },
+ "plate_flatness": {
+  "points": 801347,
+  "pv_mm": 0.46349479143541716,
+  "max_mm": 0.13723674063453076,
+  "min_mm": -0.32625805080088643,
+  "resid_sigma_mm": 0.07449010647227575
+ },
+ "dome_at_path_mm": [
+  -0.159491490361595,
+  0.10811901635000958
+ ],
+ "zones": [
+  {
+   "name": "JIG",
+   "status": "reference",
+   "n": 0
+  },
+  {
+   "name": "AG_COVER_REAR",
+   "status": "ok",
+   "n": 32868,
+   "rms_mm": 0.1531588656425849,
+   "rot_deg": 0.3367550628271779,
+   "shift_mm": [
+    0.0037687147908248564,
+    0.0073388739461393016,
+    0.4454640292252243
+   ],
+   "center": [
+    -0.6114322464881673,
+    69.38089283832785,
+    26.522088782328535
+   ],
+   "max_disp_mm": 0.7734119633293228,
+   "n_free": 0,
+   "T_cad_to_actual": [
+    [
+     0.9999920700861397,
+     -2.067743692246407e-05,
+     -0.003982378344849523,
+     0.11081947724798916
+    ],
+    [
+     3.4630085126342067e-06,
+     0.9999906574780129,
+     -0.004322608552274519,
+     0.12263379165272123
+    ],
+    [
+     0.003982430519857962,
+     0.004322560483350937,
+     0.9999827277098451,
+     0.14845400719486332
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "inplane": "lock",
+   "note": "",
+   "path_points": 1621,
+   "dome_at_path_mm": 0.020005985649731287
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_LEFT",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_RIGHT",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_L",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_R",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  }
+ ],
+ "path_summary": {
+  "points": 1621,
+  "labels": 12,
+  "classes": {
+   "ok": 1196,
+   "local": 96,
+   "over": 0,
+   "mismatch": 250,
+   "no_scan": 79
+  },
+  "rigid_mean_mm": 0.45217984188149823,
+  "rigid_max_mm": 0.7771125230437612,
+  "h_min_mm": -0.056417309638598825,
+  "h_max_mm": 0.1824620350081772,
+  "move_max_mm": 0.7663289377986298,
+  "local": true,
+  "local_mode": "bend",
+  "inplane": "lock",
+  "cad_surface": "points",
+  "radius_mm": 1.0,
+  "tol_mm": 0.1,
+  "limit_mm": 1.0,
+  "smooth_mm": 1.5,
+  "field_radius_mm": 8.0,
+  "field_filled": 0,
+  "field_trust_median": null,
+  "bend": {
+   "AG_COVER_REAR": {
+    "n": 32888,
+    "rms_before": 0.3087479167556523,
+    "rms_after": 0.30423632077365437,
+    "max_mm": 0.18962758083519643,
+    "spacing": 15.0,
+    "smooth": 10.0,
+    "comps": "z"
+   }
+  },
+  "bend_dz_min_mm": -0.05700217751519639,
+  "bend_dz_max_mm": 0.18350351914101623
+ },
+ "labels": [
+  {
+   "label": 1,
+   "zone": "AG_COVER_REAR",
+   "points": 8,
+   "length_before_mm": 1.6891606682684337,
+   "length_after_mm": 1.6894070203117115,
+   "rigid_mean_mm": 0.16300438203534848,
+   "rigid_max_mm": 0.16645906971152954,
+   "h_min_mm": 0.16639240430607877,
+   "h_max_mm": 0.17397073219243156,
+   "h_raw_median_mm": -0.4868217046813023,
+   "mismatch_dz_mm": null,
+   "field_filled": 0,
+   "move_max_mm": 0.3402785882881177,
+   "ok": 0,
+   "local": 8,
+   "over": 0,
+   "mismatch": 0,
+   "no_scan": 0
+  },
+  {
+   "label": 2,
+   "zone": "AG_COVER_REAR",
+   "points": 17,
+   "length_before_mm": 4.765150324968725,
+   "length_after_mm": 4.766347732777156,
+   "rigid_mean_mm": 0.19111078673278528,
+   "rigid_max_mm": 0.2019064506828355,
+   "h_min_mm": 0.12683460946238292,
+   "h_max_mm": 0.14946868123325666,
+   "h_raw_median_mm": -0.17105756539447797,
+   "mismatch_dz_mm": -0.6976859476845868,
+   "field_filled": 0,
+   "move_max_mm": 0.3364688695248343,
+   "ok": 0,
+   "local": 2,
+   "over": 0,
+   "mismatch": 1,
+   "no_scan": 14
+  },
+  {
+   "label": 4,
+   "zone": "AG_COVER_REAR",
+   "points": 16,
+   "length_before_mm": 4.024234771232657,
+   "length_after_mm": 4.025317076010439,
+   "rigid_mean_mm": 0.16602842294484454,
+   "rigid_max_mm": 0.1678267347359379,
+   "h_min_mm": 0.07176662216985713,
+   "h_max_mm": 0.15691120173859271,
+   "h_raw_median_mm": 0.2847611404519666,
+   "mismatch_dz_mm": null,
+   "field_filled": 0,
+   "move_max_mm": 0.3301507849797828,
+   "ok": 9,
+   "local": 7,
+   "over": 0,
+   "mismatch": 0,
+   "no_scan": 0
+  },
+  {
+   "label": 5,
+   "zone": "AG_COVER_REAR",
+   "points": 61,
+   "length_before_mm": 20.417987663702956,
+   "length_after_mm": 20.42683725571745,
+   "rigid_mean_mm": 0.17635771012384283,
+   "rigid_max_mm": 0.2188351371420254,
+   "h_min_mm": -0.009615704437285844,
+   "h_max_mm": 0.057975726034775486,
+   "h_raw_median_mm": 0.2238432984492132,
+   "mismatch_dz_mm": -3.7228484461590168,
+   "field_filled": 0,
+   "move_max_mm": 0.3268820177111587,
+   "ok": 2,
+   "local": 0,
+   "over": 0,
+   "mismatch": 56,
+   "no_scan": 3
+  },
+  {
+   "label": 6,
+   "zone": "AG_COVER_REAR",
+   "points": 489,
+   "length_before_mm": 145.02049135593288,
+   "length_after_mm": 144.98430036994083,
+   "rigid_mean_mm": 0.4971928972908154,
+   "rigid_max_mm": 0.7619658743906447,
+   "h_min_mm": -0.056417309638598825,
+   "h_max_mm": 0.0757075331745587,
+   "h_raw_median_mm": 0.04607402569905234,
+   "mismatch_dz_mm": 0.9941633000295044,
+   "field_filled": 0,
+   "move_max_mm": 0.7447902979683656,
+   "ok": 473,
+   "local": 0,
+   "over": 0,
+   "mismatch": 9,
+   "no_scan": 7
+  },
+  {
+   "label": 7,
+   "zone": "AG_COVER_REAR",
+   "points": 20,
+   "length_before_mm": 6.567570987102172,
+   "length_after_mm": 6.569103284651577,
+   "rigid_mean_mm": 0.7719648400700714,
+   "rigid_max_mm": 0.7771125230437612,
+   "h_min_mm": -0.0008658798953566337,
+   "h_max_mm": 0.0013147492794610702,
+   "h_raw_median_mm": null,
+   "mismatch_dz_mm": -1.3494405385094908,
+   "field_filled": 0,
+   "move_max_mm": 0.7663289377986298,
+   "ok": 0,
+   "local": 0,
+   "over": 0,
+   "mismatch": 8,
+   "no_scan": 12
+  },
+  {
+   "label": 8,
+   "zone": "AG_COVER_REAR",
+   "points": 58,
+   "length_before_mm": 16.25288587514981,
+   "length_after_mm": 16.254730992682195,
+   "rigid_mean_mm": 0.7091039531216868,
+   "rigid_max_mm": 0.7461542352383672,
+   "h_min_mm": 0.0018741338470031229,
+   "h_max_mm": 0.03199228915821053,
+   "h_raw_median_mm": -0.264519668581763,
+   "mismatch_dz_mm": -3.444565601834709,
+   "field_filled": 0,
+   "move_max_mm": 0.7625031258057915,
+   "ok": 27,
+   "local": 0,
+   "over": 0,
+   "mismatch": 17,
+   "no_scan": 14
+  },
+  {
+   "label": 10,
+   "zone": "AG_COVER_REAR",
+   "points": 306,
+   "length_before_mm": 91.58566684431108,
+   "length_after_mm": 91.5855115292731,
+   "rigid_mean_mm": 0.5977560236698398,
+   "rigid_max_mm": 0.7129596479217611,
+   "h_min_mm": -0.04439950211867664,
+   "h_max_mm": 0.06989350576242863,
+   "h_raw_median_mm": -0.2272747960855526,
+   "mismatch_dz_mm": -0.9307377807979484,
+   "field_filled": 0,
+   "move_max_mm": 0.7128967872782873,
+   "ok": 270,
+   "local": 0,
+   "over": 0,
+   "mismatch": 36,
+   "no_scan": 0
+  },
+  {
+   "label": 11,
+   "zone": "AG_COVER_REAR",
+   "points": 43,
+   "length_before_mm": 13.63435353091513,
+   "length_after_mm": 13.620139344290079,
+   "rigid_mean_mm": 0.42768647471313165,
+   "rigid_max_mm": 0.4364647431033594,
+   "h_min_mm": 0.04839896358318718,
+   "h_max_mm": 0.057774930523625465,
+   "h_raw_median_mm": 0.13809742843811107,
+   "mismatch_dz_mm": null,
+   "field_filled": 0,
+   "move_max_mm": 0.5173383841171708,
+   "ok": 26,
+   "local": 0,
+   "over": 0,
+   "mismatch": 0,
+   "no_scan": 17
+  },
+  {
+   "label": 12,
+   "zone": "AG_COVER_REAR",
+   "points": 263,
+   "length_before_mm": 81.3134499399049,
+   "length_after_mm": 81.30722924340698,
+   "rigid_mean_mm": 0.38897422768939754,
+   "rigid_max_mm": 0.46323834360715144,
+   "h_min_mm": 0.009763780125651388,
+   "h_max_mm": 0.1824620350081772,
+   "h_raw_median_mm": -0.07118487913178184,
+   "mismatch_dz_mm": -1.071121488232896,
+   "field_filled": 0,
+   "move_max_mm": 0.5344092437889718,
+   "ok": 151,
+   "local": 42,
+   "over": 0,
+   "mismatch": 58,
+   "no_scan": 12
+  },
+  {
+   "label": 13,
+   "zone": "AG_COVER_REAR",
+   "points": 42,
+   "length_before_mm": 13.346262705881344,
+   "length_after_mm": 13.33573758450728,
+   "rigid_mean_mm": 0.29484031131773275,
+   "rigid_max_mm": 0.3087418453616602,
+   "h_min_mm": 0.07939716472434646,
+   "h_max_mm": 0.09525112385721003,
+   "h_raw_median_mm": 0.16743043322205442,
+   "mismatch_dz_mm": -1.626938232688961,
+   "field_filled": 0,
+   "move_max_mm": 0.43288907291471035,
+   "ok": 32,
+   "local": 0,
+   "over": 0,
+   "mismatch": 10,
+   "no_scan": 0
+  },
+  {
+   "label": 14,
+   "zone": "AG_COVER_REAR",
+   "points": 298,
+   "length_before_mm": 88.91678415433739,
+   "length_after_mm": 88.90750074220728,
+   "rigid_mean_mm": 0.3333365795420693,
+   "rigid_max_mm": 0.4241615550025781,
+   "h_min_mm": -0.006272286028657696,
+   "h_max_mm": 0.11753820107748715,
+   "h_raw_median_mm": 0.12444087798212707,
+   "mismatch_dz_mm": -0.9653306757573005,
+   "field_filled": 0,
+   "move_max_mm": 0.4319717511224516,
+   "ok": 206,
+   "local": 37,
+   "over": 0,
+   "mismatch": 55,
+   "no_scan": 0
+  }
+ ],
+ "warnings": [
+  "니들 축 위에 실측은 있는데 CAD 면 높이와 맞지 않는 점 250 개 (경로 [2, 5, 6, 7, 8, 10, 12, 13, 14], 실측이 경로점보다 중앙 -1.09 mm · 98% 가 아래) — 그 자리 실물 형상이 CAD 와 다르다(랜드가 안 보이고 아래 면이 보임, 들뜸·이물 등). 이웃 측정이 없으면 강체 보정만. 실물 확인",
+  "니들 축 위에 실측이 없는 점 79 개 (경로 [2, 5, 6, 7, 8, 11, 12]) — 카메라 그늘·가림. 그 점은 부품 강체 보정만 (이웃 측정이 가까우면 이어 받음)",
+  "지그 판이 실측에서 P-V 0.46mm 휘어 보인다(판은 평평 → 카메라 깊이 왜곡). 경로 위치에서 돔 값 -0.16 ~ +0.11 mm — 부품별 정합이 부품마다 평균 높이·기울기는 흡수하지만 남은 휨은 국소 높이에 섞인다"
+ ],
+ "robot_check": {
+  "ok": true,
+  "points": 1645,
+  "labels": 12
+ },
+ "nn": "GPU (Warp 1.18.0, Orin)",
+ "time_s": 8.659047842025757
+}

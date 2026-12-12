@@ -1,0 +1,933 @@
+{
+ "inputs": {
+  "cad": "data/CAD/BONDING_FIXING_JIG_1028_1.step",
+  "cad_sha256": "437b5009f9d65f715c12ce1553a7173a46ac89589185a340a409874e8d18906f",
+  "pcd": "/media/jet/data/AIglass_dashboard/scans/20261112_011.pcd",
+  "pcd_sha256": "989fdd07c752ea44f29f896a75880ae773cf715b62a6bef22818058bad79556c"
+ },
+ "sensor_validity": {
+  "sor_removed": 35321,
+  "radius_removed": 14233,
+  "valid": 1085332,
+  "radius_mm": 0.53
+ },
+ "init": {
+  "method": "AG plane + search_inplane (1 mm voxels)",
+  "theta_deg": 357.25,
+  "corr": 0.8175278933184505,
+  "peak_ratio": 1.4261914260807755,
+  "plane_normal": [
+   0.05782322230600102,
+   0.0059630119799989325,
+   -0.9983090290337341
+  ],
+  "plane_d": 456.4986904102377,
+  "n_vox1": 48691,
+  "time_s": 1.775569663999704,
+  "threads": 4,
+  "plane_info": {
+   "inlier_ratio": 0.6667932553547015,
+   "n_vox2": 13166
+  }
+ },
+ "jig_icp": {
+  "stage1": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.3,
+   "trim": null,
+   "schedule": [
+    [
+     1.0,
+     40
+    ],
+    [
+     0.5,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.013201464882955292,
+     0.01599390043807917,
+     0.9496882036300698,
+     89.1052472119072,
+     2159.2042103727094,
+     4396.793536576219
+    ],
+    "cond": 333053.4585031558,
+    "src_center": [
+     2.2610615009896504,
+     11.271920459165571,
+     3.408030894705483
+    ]
+   },
+   "iterations": 92,
+   "final": {
+    "it": 91,
+    "d_max": 0.5,
+    "n_corr": 86733,
+    "n_valid": 86733,
+    "rmse": 0.11554293390820584,
+    "step_rot": 6.350884474462729e-06,
+    "step_trans": 0.0005605301745415746,
+    "disp_rms": 0.0007806440665395168
+   },
+   "time_s": 6.3017237186431885
+  },
+  "stage2": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.3,
+   "trim": null,
+   "schedule": [
+    [
+     0.5,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.013450030879568099,
+     0.016298965995486817,
+     0.9495641158713505,
+     91.8963940851502,
+     2156.784911484871,
+     4403.817673294477
+    ],
+    "cond": 327420.6366309763,
+    "src_center": [
+     2.173860569646777,
+     11.243600348047075,
+     3.4918028373512207
+    ]
+   },
+   "iterations": 15,
+   "final": {
+    "it": 14,
+    "d_max": 0.5,
+    "n_corr": 86644,
+    "n_valid": 86644,
+    "rmse": 0.11577279073264286,
+    "step_rot": 7.602947895287485e-06,
+    "step_trans": 0.00011175481730747272,
+    "disp_rms": 0.0006495246521904928
+   },
+   "time_s": 1.1180691719055176
+  },
+  "n_cand": 100000,
+  "n_s1": 87678,
+  "n_s2": 87555,
+  "T1": [
+   [
+    0.9983113541136748,
+    -0.004513708793781942,
+    0.05791430462890211,
+    -4.699723758577864
+   ],
+   [
+    0.05793842462033989,
+    0.0054097970219003375,
+    -0.9983055008606816,
+    466.4464664481789
+   ],
+   [
+    0.004192755685408886,
+    0.999975179956537,
+    0.005662178967120119,
+    4.659648637533618
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "method": "det: C = lowest-splitmix64 valid points; SG schedule on C&jig0(T0), then (0.5,60) on C&jig0(T1)",
+  "iterations": 107,
+  "converged": true,
+  "final": {
+   "it": 14,
+   "d_max": 0.5,
+   "n_corr": 86644,
+   "n_valid": 86644,
+   "rmse": 0.11577279073264286,
+   "step_rot": 7.602947895287485e-06,
+   "step_trans": 0.00011175481730747272,
+   "disp_rms": 0.0006495246521904928
+  },
+  "kernel": "tukey",
+  "kparam": 0.3,
+  "mode": "p2pl"
+ },
+ "body_icp": {
+  "COVER_REAR": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.5,
+   "trim": null,
+   "schedule": [
+    [
+     3.0,
+     30
+    ],
+    [
+     1.5,
+     30
+    ],
+    [
+     0.75,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.004432203109156784,
+     0.04956557076055918,
+     0.23271402806520325,
+     725.3310003840518,
+     845.4050943480073,
+     3839.8433912744067
+    ],
+    "cond": 866350.9538498851,
+    "src_center": [
+     -1.327292281454703,
+     27.433767388660844,
+     -72.83429408090302
+    ]
+   },
+   "iterations": 103,
+   "final": {
+    "it": 102,
+    "d_max": 0.75,
+    "n_corr": 27155,
+    "n_valid": 27155,
+    "rmse": 0.24625564778153927,
+    "step_rot": 1.6320368696910323e-05,
+    "step_trans": 0.0010862532167512458,
+    "disp_rms": 0.0006994002548715077
+   },
+   "time_s": 4.616806268692017,
+   "n_src": 28888,
+   "nan_retries": 0,
+   "task": {
+    "wall_s": 4.616933216000689,
+    "cpu_s": 10.668973408,
+    "pid": 39851
+   }
+  },
+  "TEMPLE_L": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.5,
+   "trim": null,
+   "schedule": [
+    [
+     3.0,
+     30
+    ],
+    [
+     1.5,
+     30
+    ],
+    [
+     0.75,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.0062648668163503346,
+     0.0257141814477345,
+     0.1797018523336982,
+     425.1794896543933,
+     694.8303700106225,
+     2031.6083498629434
+    ],
+    "cond": 324285.9600080818,
+    "src_center": [
+     -48.47476419966932,
+     30.895627792190936,
+     9.832953288115641
+    ]
+   },
+   "iterations": 37,
+   "final": {
+    "it": 36,
+    "d_max": 0.75,
+    "n_corr": 29605,
+    "n_valid": 29605,
+    "rmse": 0.1719318324481099,
+    "step_rot": 1.4227553797204264e-05,
+    "step_trans": 0.0006839479923240612,
+    "disp_rms": 0.00027990260367386036
+   },
+   "time_s": 3.039975643157959,
+   "n_src": 30000,
+   "nan_retries": 0,
+   "task": {
+    "wall_s": 3.040095839998685,
+    "cpu_s": 4.146112448000011,
+    "pid": 39852
+   }
+  },
+  "TEMPLE_R": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.5,
+   "trim": null,
+   "schedule": [
+    [
+     3.0,
+     30
+    ],
+    [
+     1.5,
+     30
+    ],
+    [
+     0.75,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.006463580919760267,
+     0.017783514149104084,
+     0.10011599237132572,
+     185.32590570640843,
+     763.0041465659159,
+     2279.9276941425815
+    ],
+    "cond": 352734.4551643895,
+    "src_center": [
+     48.247974657932915,
+     30.016378749697317,
+     3.879740955019395
+    ]
+   },
+   "iterations": 18,
+   "final": {
+    "it": 17,
+    "d_max": 0.75,
+    "n_corr": 8788,
+    "n_valid": 8788,
+    "rmse": 0.07289306370748087,
+    "step_rot": 1.4110989898508784e-06,
+    "step_trans": 9.196473565355308e-05,
+    "disp_rms": 4.7281738628028956e-05
+   },
+   "time_s": 0.9369256496429443,
+   "n_src": 8791,
+   "nan_retries": 0,
+   "task": {
+    "wall_s": 0.9370162240011268,
+    "cpu_s": 0.8624510400000034,
+    "pid": 39839
+   }
+  },
+  "SPK_R": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.5,
+   "trim": null,
+   "schedule": [
+    [
+     3.0,
+     30
+    ],
+    [
+     1.5,
+     30
+    ],
+    [
+     0.75,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.005248027328086644,
+     0.009668319321636924,
+     0.3990362612577829,
+     13.785995210775843,
+     182.3042457491296,
+     593.9722136590884
+    ],
+    "cond": 113180.0915898893,
+    "src_center": [
+     20.22198310638169,
+     33.47781156421164,
+     -0.08118523258582096
+    ]
+   },
+   "iterations": 79,
+   "final": {
+    "it": 78,
+    "d_max": 0.75,
+    "n_corr": 5665,
+    "n_valid": 5665,
+    "rmse": 0.24256466427488182,
+    "step_rot": 0.0001257985597359853,
+    "step_trans": 0.003135273561509402,
+    "disp_rms": 0.0009173283048742894
+   },
+   "time_s": 1.6218645572662354,
+   "n_src": 5987,
+   "nan_retries": 0,
+   "task": {
+    "wall_s": 1.621962111999892,
+    "cpu_s": 2.1372427200000033,
+    "pid": 39779
+   }
+  },
+  "SPK_L": {
+   "mode": "p2pl",
+   "kernel": "tukey",
+   "kparam": 0.5,
+   "trim": null,
+   "schedule": [
+    [
+     3.0,
+     30
+    ],
+    [
+     1.5,
+     30
+    ],
+    [
+     0.75,
+     60
+    ]
+   ],
+   "converged": true,
+   "hessian": {
+    "eig": [
+     0.004045905391486119,
+     0.007186380648642121,
+     0.39015142003109043,
+     10.465808909820106,
+     140.5047116381162,
+     541.3168702380123
+    ],
+    "cond": 133793.75389674614,
+    "src_center": [
+     -20.244465118242747,
+     33.58633864823169,
+     0.12866775617715928
+    ]
+   },
+   "iterations": 69,
+   "final": {
+    "it": 68,
+    "d_max": 0.75,
+    "n_corr": 7162,
+    "n_valid": 7162,
+    "rmse": 0.21932216696907644,
+    "step_rot": 7.737755505171385e-05,
+    "step_trans": 0.002895800392604956,
+    "disp_rms": 0.00046019955653244356
+   },
+   "time_s": 2.4746875762939453,
+   "n_src": 7371,
+   "nan_retries": 0,
+   "task": {
+    "wall_s": 2.474789695999789,
+    "cpu_s": 2.6190319039999963,
+    "pid": 39864
+   }
+  }
+ },
+ "magnet_fit": {
+  "MAGNET_3X5:1": {
+   "n_near": 959,
+   "n_top_band_unexplained": 24,
+   "y_top_cad": 18.5,
+   "y_meas_max": 20.11857554207745,
+   "present": true,
+   "n_fit": 24,
+   "shift_mm": [
+    1.0000000000000027,
+    -0.39999999999999997,
+    -2.1
+   ],
+   "shift_norm_mm": 2.3600847442411905,
+   "cost_zero": 0.25,
+   "cost_best": 0.007076619576943035,
+   "median_dist_zero": 0.9417804677325411,
+   "median_dist_best": 0.05630182700262388,
+   "at_grid_edge": true,
+   "fitted": true,
+   "accepted": false
+  },
+  "MAGNET_3X5:2": {
+   "n_near": 833,
+   "n_top_band_unexplained": 16,
+   "y_top_cad": 18.5,
+   "y_meas_max": 19.756355023360072,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:3": {
+   "n_near": 1165,
+   "n_top_band_unexplained": 9,
+   "y_top_cad": 28.0,
+   "y_meas_max": 29.892265305887236,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:4": {
+   "n_near": 1083,
+   "n_top_band_unexplained": 15,
+   "y_top_cad": 28.0,
+   "y_meas_max": 30.276204485440246,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:5": {
+   "n_near": 1110,
+   "n_top_band_unexplained": 53,
+   "y_top_cad": 24.5,
+   "y_meas_max": 26.9890803582324,
+   "present": true,
+   "n_fit": 53,
+   "shift_mm": [
+    0.3200000000000021,
+    -0.14999999999999997,
+    0.5000000000000023
+   ],
+   "shift_norm_mm": 0.6122907805936684,
+   "cost_zero": 0.022409190276050067,
+   "cost_best": 0.015000987558699224,
+   "median_dist_zero": 0.06941838753320932,
+   "median_dist_best": 0.10153642274950321,
+   "at_grid_edge": false,
+   "fitted": true,
+   "accepted": true
+  },
+  "MAGNET_3X5:6": {
+   "n_near": 1072,
+   "n_top_band_unexplained": 45,
+   "y_top_cad": 24.5,
+   "y_meas_max": 27.42084102337691,
+   "present": true,
+   "n_fit": 45,
+   "shift_mm": [
+    -0.019999999999998214,
+    -0.33,
+    -0.9999999999999991
+   ],
+   "shift_norm_mm": 1.0532331175955294,
+   "cost_zero": 0.11170753059237788,
+   "cost_best": 0.00439371017800356,
+   "median_dist_zero": 0.30070472822543537,
+   "median_dist_best": 0.045203561336292365,
+   "at_grid_edge": false,
+   "fitted": true,
+   "accepted": true
+  },
+  "MAGNET_3X5:7": {
+   "n_near": 1130,
+   "n_top_band_unexplained": 109,
+   "y_top_cad": 24.5,
+   "y_meas_max": 26.05366112134942,
+   "present": true,
+   "n_fit": 109,
+   "shift_mm": [
+    -0.11999999999999836,
+    -0.22999999999999998,
+    0.22000000000000203
+   ],
+   "shift_norm_mm": 0.3401470270338997,
+   "cost_zero": 0.05218167091197089,
+   "cost_best": 0.003828117109706451,
+   "median_dist_zero": 0.20383468974298577,
+   "median_dist_best": 0.04989989177267158,
+   "at_grid_edge": false,
+   "fitted": true,
+   "accepted": true
+  },
+  "MAGNET_3X5:8": {
+   "n_near": 1142,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 24.5,
+   "y_meas_max": 28.296264295613128,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:9": {
+   "n_near": 1016,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 30.5,
+   "y_meas_max": 31.54369691758251,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:10": {
+   "n_near": 1225,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 30.5,
+   "y_meas_max": 32.65712753726109,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:11": {
+   "n_near": 1130,
+   "n_top_band_unexplained": 43,
+   "y_top_cad": 33.0,
+   "y_meas_max": 34.76814913067676,
+   "present": true,
+   "n_fit": 43,
+   "shift_mm": [
+    -0.1999999999999984,
+    -0.039999999999999994,
+    0.12000000000000188
+   ],
+   "shift_norm_mm": 0.23664319132398426,
+   "cost_zero": 0.0032198437775996687,
+   "cost_best": 0.0012611577350285313,
+   "median_dist_zero": 0.033761313790071905,
+   "median_dist_best": 0.020017083284446194,
+   "at_grid_edge": false,
+   "fitted": true,
+   "accepted": true
+  },
+  "MAGNET_3X5:12": {
+   "n_near": 1145,
+   "n_top_band_unexplained": 106,
+   "y_top_cad": 33.0,
+   "y_meas_max": 36.02120289608962,
+   "present": true,
+   "n_fit": 106,
+   "shift_mm": [
+    -2.1,
+    -0.01999999999999999,
+    -0.5999999999999988
+   ],
+   "shift_norm_mm": 2.1841245385737507,
+   "cost_zero": 0.25,
+   "cost_best": 0.10701559325756958,
+   "median_dist_zero": 1.3832306649660937,
+   "median_dist_best": 0.26467453609443914,
+   "at_grid_edge": true,
+   "fitted": true,
+   "accepted": false
+  },
+  "MAGNET_3X5:13": {
+   "n_near": 974,
+   "n_top_band_unexplained": 55,
+   "y_top_cad": 21.5,
+   "y_meas_max": 22.70260850221098,
+   "present": true,
+   "n_fit": 55,
+   "shift_mm": [
+    -0.19999999999999846,
+    -0.14999999999999997,
+    -0.39999999999999863
+   ],
+   "shift_norm_mm": 0.47169905660282835,
+   "cost_zero": 0.017040089022911882,
+   "cost_best": 0.0017012232176544999,
+   "median_dist_zero": 0.11834048660276514,
+   "median_dist_best": 0.03343806932419079,
+   "at_grid_edge": false,
+   "fitted": true,
+   "accepted": true
+  },
+  "MAGNET_3X5:14": {
+   "n_near": 1051,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 21.5,
+   "y_meas_max": 25.14101224037529,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:15": {
+   "n_near": 553,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 29.0,
+   "y_meas_max": 34.73176076389899,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:16": {
+   "n_near": 1224,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 29.0,
+   "y_meas_max": 33.77098485909852,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:17": {
+   "n_near": 1107,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 29.0,
+   "y_meas_max": 32.17599659056316,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:18": {
+   "n_near": 1051,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 28.5,
+   "y_meas_max": 25.14101224037529,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:20": {
+   "n_near": 1225,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 37.5,
+   "y_meas_max": 32.65712753726109,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:23": {
+   "n_near": 1142,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 31.5,
+   "y_meas_max": 28.296264295613128,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:26": {
+   "n_near": 1107,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 36.0,
+   "y_meas_max": 32.17599659056316,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:29": {
+   "n_near": 1130,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 31.5,
+   "y_meas_max": 26.05366112134942,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5:30": {
+   "n_near": 1016,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 37.5,
+   "y_meas_max": 31.54369691758251,
+   "present": false,
+   "fitted": false
+  },
+  "MAGNET_3X5(미러):1": {
+   "n_near": 974,
+   "n_top_band_unexplained": 0,
+   "y_top_cad": 28.5,
+   "y_meas_max": 22.70260850221098,
+   "present": false,
+   "fitted": false
+  }
+ },
+ "magnet_relabel_from_v6_rule": {
+  "COVER_REAR": 45,
+  "TEMPLE_L": 0,
+  "TEMPLE_R": 317,
+  "SPK_R": 0,
+  "SPK_L": 0
+ },
+ "magnet_relabel_valid_good_corr": {
+  "COVER_REAR": 0,
+  "TEMPLE_L": 0,
+  "TEMPLE_R": 36,
+  "SPK_R": 0,
+  "SPK_L": 0
+ },
+ "magnet_rule": {
+  "min_top": 20,
+  "top_band": [
+   -1.0,
+   0.5
+  ],
+  "top_xz": 1.5,
+  "inside": 1.0,
+  "margin": 0.1,
+  "fit_max_median": 0.15,
+  "present": [
+   "MAGNET_3X5:1",
+   "MAGNET_3X5:5",
+   "MAGNET_3X5:6",
+   "MAGNET_3X5:7",
+   "MAGNET_3X5:11",
+   "MAGNET_3X5:12",
+   "MAGNET_3X5:13"
+  ],
+  "accepted": [
+   "MAGNET_3X5:5",
+   "MAGNET_3X5:6",
+   "MAGNET_3X5:7",
+   "MAGNET_3X5:11",
+   "MAGNET_3X5:13"
+  ]
+ },
+ "label_counts": {
+  "magnet": 610,
+  "unknown": 12437,
+  "jig": 997364,
+  "COVER_REAR": 32780,
+  "TEMPLE_L": 55486,
+  "TEMPLE_R": 7774,
+  "SPK_R": 6477,
+  "SPK_L": 7725
+ },
+ "label_counts_valid": {
+  "magnet": 610,
+  "unknown": 6669,
+  "jig": 973558,
+  "COVER_REAR": 28903,
+  "TEMPLE_L": 54421,
+  "TEMPLE_R": 7724,
+  "SPK_R": 6047,
+  "SPK_L": 7400
+ },
+ "unknown_height_stats": {
+  "n": 12437,
+  "y_W_pct": [
+   5.47,
+   9.27,
+   29.39
+  ]
+ },
+ "rim_definition": {
+  "bodies": [
+   "COVER_REAR",
+   "TEMPLE_L",
+   "TEMPLE_R"
+  ],
+  "width_mm": 2.0,
+  "rule": "CAD 상면(+Y) 직교투영 footprint 의 외곽 윤곽선(구멍 채움)으로부터 RIM_WIDTH 이내 band, 해당 하우징 body 표면"
+ },
+ "rim_band_area_mm2": {
+  "COVER_REAR": 888.74,
+  "TEMPLE_L": 591.4300000000001,
+  "TEMPLE_R": 591.46
+ },
+ "rim_band_visible_area_mm2": {
+  "COVER_REAR": 885.85,
+  "TEMPLE_L": 590.71,
+  "TEMPLE_R": 590.77
+ },
+ "eval_sets": {
+  "product_all": 104495,
+  "product_dev": 54370,
+  "product_val": 50125,
+  "rim_all": 42315,
+  "rim_dev": 22281,
+  "rim_val": 20034,
+  "jig": 973558,
+  "per_body": {
+   "COVER_REAR": {
+    "all": 28903,
+    "rim": 21358
+   },
+   "TEMPLE_L": {
+    "all": 54421,
+    "rim": 17974
+   },
+   "TEMPLE_R": {
+    "all": 7724,
+    "rim": 2983
+   },
+   "SPK_R": {
+    "all": 6047,
+    "rim": 0
+   },
+   "SPK_L": {
+    "all": 7400,
+    "rim": 0
+   }
+  }
+ },
+ "bodies": {
+  "1": {
+   "name": "COVER_REAR",
+   "parts": [
+    "AG_COVER_REAR:1"
+   ]
+  },
+  "2": {
+   "name": "TEMPLE_L",
+   "parts": [
+    "AG_TEMPLE_LOWER_LEFT:1"
+   ]
+  },
+  "3": {
+   "name": "TEMPLE_R",
+   "parts": [
+    "AG_TEMPLE_LOWER_RIGHT:1"
+   ]
+  },
+  "4": {
+   "name": "SPK_R",
+   "parts": [
+    "L01603F-001:1",
+    "AG_FPCB_SPK_R_AF0:1",
+    "AG_TAPE_SPEAKER:1",
+    "AG_BRACKET_SPK_UPPER:1",
+    "AG_PAD-CONN_SPK-RT:1"
+   ]
+  },
+  "5": {
+   "name": "SPK_L",
+   "parts": [
+    "AG_FPCB_SPK_L_AF0:1",
+    "AG_BRACKET_SPK_UPPER_L:1",
+    "L01603F-001:2",
+    "AG_TAPE_SPEAKER:2"
+   ]
+  }
+ },
+ "sgfast": {
+  "options": {
+   "init": "ag",
+   "jig_icp": "det",
+   "r12": "sg_par",
+   "r12_engine": "gpu_batch",
+   "r12_spk": false,
+   "jig_warp": "exact",
+   "heading_threads": 4,
+   "det_n": 100000,
+   "write": true,
+   "metrics": false,
+   "rim": true,
+   "tag": "",
+   "sg_blas_threads": 12,
+   "lab_blas_threads": 0,
+   "mag_split": true,
+   "plane": null
+  },
+  "flags": [
+   "init=ag (AIglass plane + heading; T0 differs from SG's)",
+   "jig_icp=det (deterministic variant, not SG's random sample)",
+   "[gpu_r12] 3 bodies interleaved: 290 rounds, 28.04 s (setup 0.02, waiting on the device 25.57); per body (starts x pts, launches, start-iterations, converged): 1: 19x14539, 290, 3748, 16; 2: 19x29426, 290, 3135, 18; 3: 19x3651, 214, 1477, 19; chunk 2 f32 1 canon 1 warm 1 ring 1 box 1 2ph 1 diet 15 split 1 morton 1 map cm hostb 1 overlap 1 streams True bvh sah; done at 1 17.00 s, 3 23.25 s, 2 28.04 s; host launch / step s 1 0.34 / 0.54, 2 0.37 / 0.53, 3 0.29 / 0.29; priority {1: -1}",
+   "R12 SPK (bodies 4,5) not fitted: their poses are the labeling-ICP poses"
+  ],
+  "series_config": {
+   "series": "d20261112_011_989fdd07",
+   "config_source": "default_v7",
+   "sensor_radius_mm": 0.53,
+   "magnet_bodies": true,
+   "cad_path": "/home/jet/aiglass_ws/sg_fast/sgfast/front/_sgroot/data/CAD/BONDING_FIXING_JIG_1028_1.step",
+   "cad_sha256": "437b5009f9d65f715c12ce1553a7173a46ac89589185a340a409874e8d18906f",
+   "pcd_path_sg": null,
+   "pcd_sha256_sg": null,
+   "f001": "v4",
+   "pcd_filter": null
+  },
+  "label_pass1_counts": "not computed (cropped pass 1)"
+ },
+ "files": {
+  "eval_sets": "/media/jet/data/AIglass_dashboard/c11_server/results/f002_d20261112_011_989fdd07/eval_sets.npz"
+ }
+}

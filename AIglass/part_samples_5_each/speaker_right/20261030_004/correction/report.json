@@ -1,0 +1,233 @@
+{
+ "created": "2026-10-30 14:46:35",
+ "scan": "/media/jet/새 볼륨/AIglass_dashboard/scans/20261030_004.pcd",
+ "path": "/home/jet/unicon/src/AIglass/path_generator/path/bonding_path1019/part3_path.csv",
+ "cad": "/home/jet/unicon/src/AIglass/path_generator/pcd/BONDING_FIXING_JIG_1015_mesh_0.1mm_no_magnet.pcd",
+ "out_csv": "/media/jet/새 볼륨/AIglass_dashboard/out/20261030_004__bonding_path1019-part3_path__bend_local/part3_path_corrected.csv",
+ "failed": [],
+ "fitness": 0.9566626610956156,
+ "frame": {
+  "kind": "robot_base",
+  "R": [
+   [
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "t": [
+   -640.0,
+   0.0,
+   10.0
+  ]
+ },
+ "jig": {
+  "scale": 1.003129050008371,
+  "rotation_deg": 179.67626088526112,
+  "T_scan_to_jig": [
+   [
+    1.0013249516196416,
+    -0.0063540350038684005,
+    0.059798482202351406,
+    -4.31852063962931
+   ],
+   [
+    -0.0060159030942315275,
+    -1.0030939525082183,
+    -0.00584998479448919,
+    -4.71922077776142
+   ],
+   [
+    0.059833445032824575,
+    0.005480844032141249,
+    -1.0013280232645108,
+    467.82572664362635
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "cam_known": true,
+  "coarse": {
+   "plane_inlier_ratio": 0.6701798874712734,
+   "plate_top_mm": 10.0,
+   "inplane_deg": 168.5,
+   "corr": 0.9472244683292473,
+   "peak_ratio": 1.4168619261281006
+  },
+  "plate_rms_mm": 0.12277711050416779,
+  "all_rms_mm": 0.1507740280180742
+ },
+ "plate_flatness": {
+  "points": 801968,
+  "pv_mm": 0.47184219354809676,
+  "max_mm": 0.13479052919358236,
+  "min_mm": -0.3370516643545144,
+  "resid_sigma_mm": 0.06818457585575155
+ },
+ "dome_at_path_mm": [
+  0.11298834134857154,
+  0.12692009727078798
+ ],
+ "zones": [
+  {
+   "name": "JIG",
+   "status": "reference",
+   "n": 0
+  },
+  {
+   "name": "AG_COVER_REAR",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_LEFT",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "AG_TEMPLE_LOWER_RIGHT",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_L",
+   "status": "skip",
+   "n": 0,
+   "note": "경로가 닿지 않는 부품 — 정합 생략 (지그 값 사용)"
+  },
+  {
+   "name": "SPEAKER_R",
+   "status": "ok",
+   "n": 7393,
+   "rms_mm": 0.13722019392302684,
+   "rot_deg": 1.1428785933100418,
+   "shift_mm": [
+    0.04602423803112643,
+    -0.11565513608459754,
+    0.13713549756863586
+   ],
+   "center": [
+    19.70736168538602,
+    -0.9638201290455882,
+    33.03432796829386
+   ],
+   "max_disp_mm": 0.3394493695940752,
+   "n_free": 0,
+   "T_cad_to_actual": [
+    [
+     0.999826338262166,
+     -0.01451896457814465,
+     0.011683021220824976,
+     -0.350487772273051
+    ],
+    [
+     0.014601661891997868,
+     0.9998687151356709,
+     -0.0070245258154962645,
+     -0.1714914135819465
+    ],
+    [
+     -0.011579498575475545,
+     0.007193897449879178,
+     0.9999070772087882,
+     0.3753401292600453
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "note": "",
+   "path_points": 128,
+   "dome_at_path_mm": 0.12054566557311541
+  }
+ ],
+ "path_summary": {
+  "points": 128,
+  "labels": 1,
+  "classes": {
+   "ok": 115,
+   "local": 13,
+   "over": 0,
+   "mismatch": 0,
+   "no_scan": 0
+  },
+  "rigid_mean_mm": 0.20437728115192044,
+  "rigid_max_mm": 0.2745000071689822,
+  "h_min_mm": -0.006377619785071233,
+  "h_max_mm": 0.11369615788127957,
+  "move_max_mm": 0.313141865817184,
+  "local": true,
+  "local_mode": "bend",
+  "radius_mm": 1.0,
+  "tol_mm": 0.1,
+  "limit_mm": 1.0,
+  "smooth_mm": 1.5,
+  "field_radius_mm": 8.0,
+  "field_filled": 0,
+  "field_trust_median": null,
+  "bend": {
+   "SPEAKER_R": {
+    "n": 7403,
+    "rms_before": 0.18999251265677855,
+    "rms_after": 0.18977064673185753,
+    "max_mm": 0.01795940326252421,
+    "spacing": 15.0,
+    "smooth": 10.0,
+    "comps": "z"
+   }
+  },
+  "bend_dz_min_mm": -0.009565838948293885,
+  "bend_dz_max_mm": 0.009913920941202033
+ },
+ "labels": [
+  {
+   "label": 1,
+   "zone": "SPEAKER_R",
+   "points": 128,
+   "length_before_mm": 38.20000274257645,
+   "length_after_mm": 38.199992098579465,
+   "rigid_mean_mm": 0.20437728115192044,
+   "rigid_max_mm": 0.2745000071689822,
+   "h_min_mm": -0.006377619785071233,
+   "h_max_mm": 0.11369615788127957,
+   "h_raw_median_mm": 0.010106158279549913,
+   "mismatch_dz_mm": null,
+   "field_filled": 0,
+   "move_max_mm": 0.313141865817184,
+   "ok": 115,
+   "local": 13,
+   "over": 0,
+   "mismatch": 0,
+   "no_scan": 0
+  }
+ ],
+ "warnings": [
+  "지그 판이 실측에서 P-V 0.47mm 휘어 보인다(판은 평평 → 카메라 깊이 왜곡). 경로 위치에서 돔 값 +0.11 ~ +0.13 mm — 부품별 정합이 부품마다 평균 높이·기울기는 흡수하지만 남은 휨은 국소 높이에 섞인다"
+ ],
+ "robot_check": {
+  "ok": true,
+  "points": 130,
+  "labels": 1
+ },
+ "time_s": 26.37131094932556
+}
